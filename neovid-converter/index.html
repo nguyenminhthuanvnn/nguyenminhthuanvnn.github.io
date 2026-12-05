@@ -3,18 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeoVid Converter for iPhone &amp; iPad — NetSoftTouch</title>
-<meta name="description" content="NeoVid Converter is a video and audio converter for iPhone and iPad by NetSoftTouch. Convert, compress, trim, merge, change speed and make GIFs on your device, with no ads and no data collected.">
+<title>NeoVid Converter — Video Converter &amp; MP3 for iPhone and iPad</title>
+<meta name="description" content="NeoVid Converter converts, compresses, cuts, merges, rotates and crops video and audio on your iPhone or iPad. 13 tools, no ads, no tracking, and your files are never uploaded. By NetSoftTouch.">
 <link rel="canonical" href="https://nguyenminhthuanvnn.github.io/neovid-converter/">
+<meta name="apple-itunes-app" content="app-id=6820818162">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NeoVid Converter — Video Converter &amp; MP3">
+<meta property="og:description" content="Convert video to MP3, compress to the size you need, cut, merge, rotate and crop, all on your iPhone or iPad. No ads, no tracking, nothing uploaded.">
+<meta property="og:url" content="https://nguyenminhthuanvnn.github.io/neovid-converter/">
+<meta property="og:image" content="https://nguyenminhthuanvnn.github.io/neovid-converter/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="514">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./icon.png">
+<link rel="apple-touch-icon" href="./icon.png">
 <style>
   :root {
     --bg: #ffffff; --surface: #f6f7f9; --border: #e3e6ea;
-    --fg: #16191d; --muted: #5c636d; --accent: #1a56db;
+    --fg: #16191d; --muted: #5c636d; --accent: #c2410c;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #101317; --surface: #171b21; --border: #272d36;
-      --fg: #e9ecf1; --muted: #9aa3af; --accent: #7aa2f7;
+      --fg: #e9ecf1; --muted: #9aa3af; --accent: #ff8a50;
     }
   }
   * { box-sizing: border-box; }
@@ -26,11 +37,16 @@
   .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
   .back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
   header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin: 24px 0 36px; }
-  h1 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .brand img { width: 72px; height: 72px; border-radius: 16px; flex: none; }
+  h1 { font-size: 1.9rem; margin: 0; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 2px 0 0; font-size: 1rem; }
   h2 { font-size: 1.15rem; margin: 40px 0 12px; letter-spacing: -0.01em; }
-  .tag { color: var(--muted); margin: 0; }
+  h3 { font-size: 0.8rem; margin: 22px 0 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .tag { color: var(--fg); margin: 0; font-size: 1.05rem; }
   .meta { color: var(--muted); font-size: 0.88rem; margin-top: 14px; }
   a { color: var(--accent); }
+  code { font-size: 0.85em; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
   .item {
     border: 1px solid var(--border); background: var(--surface);
@@ -40,10 +56,27 @@
   .item span { color: var(--muted); font-size: 0.88rem; }
   ul { padding-left: 20px; color: var(--muted); }
   li { margin: 6px 0; }
+  li strong { color: var(--fg); }
   .note {
-    border-left: 3px solid var(--border); padding: 2px 0 2px 16px;
-    color: var(--muted); font-size: 0.94rem;
+    border-left: 3px solid var(--accent); background: var(--surface);
+    padding: 12px 16px; margin: 24px 0; border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
   }
+  table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-weight: 600; }
+  td { color: var(--muted); }
+  .badge { display: inline-block; margin-top: 18px; line-height: 0; }
+  .badge img { height: 50px; width: auto; }
+  .shots {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -20px 8px; padding: 0 20px 12px;
+  }
+  .shots img {
+    flex: none; width: 210px; height: auto; aspect-ratio: 598 / 1300;
+    border-radius: 18px; border: 1px solid var(--border); scroll-snap-align: start;
+  }
+  .end { text-align: center; margin-top: 48px; }
   footer {
     margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
     color: var(--muted); font-size: 0.9rem;
@@ -57,34 +90,80 @@
   <a class="back" href="../">&larr; NetSoftTouch</a>
 
   <header>
-    <h1>NeoVid Converter</h1>
-    <p class="tag">A video and audio converter for iPhone and iPad that does all its work on your device. Your files are never uploaded, there are no ads, and no account is needed.</p>
-    <p class="meta">By NetSoftTouch &middot; iPhone and iPad (iOS and iPadOS 17 or later) &middot; App ID <code>com.neovid.converter</code> &middot; Looking for the Android app? See <a href="./android/">NeoVid Converter for Android</a>.</p>
+    <div class="brand">
+      <img src="./icon.png" alt="NeoVid Converter app icon" width="72" height="72">
+      <div>
+        <h1>NeoVid Converter</h1>
+        <p class="sub">Video converter &amp; MP3</p>
+      </div>
+    </div>
+    <p class="tag">Turn videos into MP3, change formats, compress a video to the size you need, cut, merge, rotate and crop. NeoVid Converter has 13 video and audio tools, and does all its work on your iPhone or iPad. Your files are never uploaded, there are no ads, and no account is needed.</p>
+    <p class="meta">By NetSoftTouch &middot; iPhone and iPad, iOS 17 or later &middot; Works offline &middot; Looking for the Android app? See <a href="./android/">NeoVid Converter for Android</a>.</p>
+    <a class="badge" href="https://apps.apple.com/us/app/neovid-video-converter-mp3/id6820818162"><img src="./img/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
   </header>
 
+  <div class="shots" aria-label="Screenshots">
+    <img src="./img/01_video_to_mp3.webp" width="598" height="1300" alt="Turn videos into MP3: pick the part you want, then the format and bitrate">
+    <img src="./img/02_video_compressor.webp" width="598" height="1300" alt="Make a video fit a file size such as 10, 25, 50 or 100 MB">
+    <img src="./img/03_video_cutter.webp" width="598" height="1300" loading="lazy" alt="Keep only the part you need: set the start and end">
+    <img src="./img/04_audio_converter.webp" width="598" height="1300" loading="lazy" alt="Convert between audio formats: MP3, AAC, WAV, OGG, WMA and FLAC">
+    <img src="./img/05_ringtones.webp" width="598" height="1300" loading="lazy" alt="Cut a song into a ringtone of up to 29 seconds">
+    <img src="./img/06_audio_merger.webp" width="598" height="1300" loading="lazy" alt="Join audio tracks into one, with crossfades">
+    <img src="./img/07_media_player.webp" width="598" height="1300" loading="lazy" alt="Play your videos and music in the built-in player">
+    <img src="./img/08_all_in_one.webp" width="598" height="1300" loading="lazy" alt="13 video and audio tools in one app, converted on your iPhone">
+    <img src="./img/09_rotate_crop.webp" width="598" height="1300" loading="lazy" alt="Rotate, flip and crop to 9:16, 1:1, 4:5 or 16:9">
+  </div>
+
   <h2>What it does</h2>
+  <h3>Video tools</h3>
   <div class="grid">
-    <div class="item"><strong>Convert video</strong><span>MP4, MOV, MKV, WebM and more, with HEVC on supported devices</span></div>
-    <div class="item"><strong>Compress video</strong><span>Smaller files at a resolution and quality you choose, or made to fit a size such as 25 MB</span></div>
-    <div class="item"><strong>Rotate &amp; crop</strong><span>Rotate, flip and reframe to 9:16, 1:1, 4:5 or 16:9</span></div>
-    <div class="item"><strong>Cut &amp; merge</strong><span>Trim clips, or join several videos or songs into one</span></div>
-    <div class="item"><strong>Change speed</strong><span>Speed up or slow down video and audio</span></div>
+    <div class="item"><strong>Video to audio</strong><span>Save the soundtrack of a video as MP3, AAC, FLAC, WAV, OGG or WMA</span></div>
+    <div class="item"><strong>Convert video</strong><span>MP4, MKV, AVI, MOV and WEBM at the resolution you choose, with HEVC on supported devices</span></div>
+    <div class="item"><strong>Compress video</strong><span>By quality (Low, Medium, High, Ultra), or made to fit a size such as 25 MB</span></div>
+    <div class="item"><strong>Rotate &amp; crop</strong><span>Rotate, flip and reframe to 9:16, 1:1, 4:5 or 16:9. Rotation alone keeps the original quality</span></div>
+    <div class="item"><strong>Cut</strong><span>Trim a clip with a precise start and end</span></div>
+    <div class="item"><strong>Change speed</strong><span>Slow motion or fast motion, from 0.25&times; to 4&times;</span></div>
     <div class="item"><strong>Video to GIF</strong><span>Turn a clip into an animated GIF</span></div>
-    <div class="item"><strong>Video to audio</strong><span>Save the soundtrack of a video as MP3, AAC, WAV, FLAC and more</span></div>
-    <div class="item"><strong>Audio tools</strong><span>Convert, cut, merge and mix audio, and make ringtones</span></div>
+    <div class="item"><strong>Merge videos</strong><span>Join several clips into one video, with the aspect ratio matched</span></div>
+  </div>
+  <h3>Audio tools</h3>
+  <div class="grid">
+    <div class="item"><strong>Convert audio</strong><span>MP3, AAC, WAV, OGG, WMA and FLAC</span></div>
+    <div class="item"><strong>Ringtone maker</strong><span>Cut a song, fade in and out, and export an .m4r ringtone</span></div>
+    <div class="item"><strong>Merge audio</strong><span>Join tracks, reorder them and add crossfades</span></div>
+    <div class="item"><strong>Mix audio</strong><span>Blend tracks with a volume slider for each</span></div>
+    <div class="item"><strong>Audio speed</strong><span>Speed a song up or slow it down, from 0.25&times; to 4&times;</span></div>
+  </div>
+  <h3>And more</h3>
+  <div class="grid">
+    <div class="item"><strong>Player &amp; library</strong><span>Play everything the app makes, including MKV, AVI, WEBM, OGG and WMA</span></div>
     <div class="item"><strong>Share &amp; open in</strong><span>Send files from Photos, Files or another app straight to a tool</span></div>
-    <div class="item"><strong>Shortcuts &amp; Siri</strong><span>Convert to Audio, Compress Video and Convert Video actions</span></div>
+    <div class="item"><strong>Shortcuts &amp; Siri</strong><span>Convert to Audio, Compress Video and Convert Video actions for Shortcuts, Siri and Spotlight</span></div>
+    <div class="item"><strong>Background</strong><span>On iOS 26 or later, conversions keep running when you leave the app</span></div>
   </div>
 
   <p class="note">
-    <strong>Data Not Collected:</strong> NeoVid Converter has no ads, no analytics, no tracking and no crash-reporting service. Conversions run on your iPhone or iPad with the FFmpeg libraries built into the app. The app connects to the internet only to buy or restore Pro through the App Store, and to open links you tap.
+    <strong>Data Not Collected.</strong> NeoVid Converter has no ads, no analytics, no tracking and no crash-reporting service. Conversions run on your iPhone or iPad with the FFmpeg libraries built into the app. The app connects to the internet only to buy or restore Pro through the App Store, and to open links you tap. See the <a href="./privacy-policy.html">Privacy Policy</a>.
   </p>
 
-  <h2>Free use and Pro</h2>
+  <h2>Free and Pro</h2>
+  <table>
+    <tr><th>Free</th><td>All 13 tools. 3 conversions on the day you start, then 1 conversion a day, reset at midnight. Only conversions that finish count. Each Pro option can be tried 3 times for free; a try is used only when the conversion finishes.</td></tr>
+    <tr><th>Pro</th><td>Unlimited conversions, two conversions at once, hardware-accelerated encoding, 320 kbps audio, FLAC in the Audio Converter, Ultra compression, any target file size, advanced video settings (bitrate, frame rate, HEVC), 1440p and 4K output, GIFs above 480p or 15 FPS, speeds outside 0.5&times;&ndash;2&times;, and merging or mixing more than 3 files.</td></tr>
+  </table>
   <ul>
-    <li>Every tool is free to use. The free plan includes 3 conversions on the day you start, then 1 conversion a day, reset at midnight. Only conversions that finish count.</li>
-    <li>Some options are Pro: hardware-accelerated encoding, 320 kbps audio, FLAC in the Audio Converter, Ultra compression, advanced video settings (bitrate, frame rate, HEVC), a custom target file size, 1440p and 4K output, GIFs above 480p or 15 FPS, speeds outside 0.5&times;&ndash;2&times;, and merging or mixing more than 3 files. Each can be tried 3 times for free; a try is used only when the conversion finishes.</li>
-    <li><strong>NeoVid Pro</strong> (a monthly or yearly subscription, or a one-time lifetime purchase, through the App Store) removes the daily limit and unlocks all of these options. Prices are shown by the App Store in the app before you buy.</li>
+    <li><strong>Monthly Access:</strong> billed every month, renews automatically.</li>
+    <li><strong>Yearly Access:</strong> billed every year, renews automatically. Eligible new subscribers may get a free trial. A monthly subscriber can switch to Yearly in the app.</li>
+    <li><strong>Lifetime Pro:</strong> one-time purchase, no subscription.</li>
+  </ul>
+  <p class="meta">The App Store shows the price in your currency, and any free trial, before you buy. Payment is charged to your Apple Account. Subscriptions renew unless cancelled at least 24 hours before the end of the current period. Manage or cancel in <em>Settings &rarr; [your name] &rarr; Subscriptions</em>. Full details in the <a href="./terms-of-use.html#subscriptions">Terms of Use</a>.</p>
+
+  <h2>Requirements</h2>
+  <ul>
+    <li>iPhone or iPad with iOS 17 or iPadOS 17 or later. Conversions keep running in the background on iOS 26 or later; on earlier versions they continue when you return to the app.</li>
+    <li>Video formats: MP4, MKV, AVI, MOV, WEBM. Audio formats: MP3, AAC, M4A, WAV, FLAC, OGG, WMA.</li>
+    <li>No internet connection is needed to convert. The app&rsquo;s screens are in 12 languages and follow your device language.</li>
+    <li>All permissions are optional: Photos (add-only, to save videos and GIFs), Media Library (DRM-free music) and Notifications.</li>
   </ul>
 
   <h2>Legal &amp; Privacy</h2>
@@ -95,7 +174,7 @@
 
   <h2 id="support">Support</h2>
   <ul>
-    <li>Email <a href="mailto:nguyenminhthuanvnn@gmail.com">nguyenminhthuanvnn@gmail.com</a> with questions, feature suggestions or bug reports, or use <em>Settings &rarr; Feedback</em> in the app.</li>
+    <li>Email <a href="mailto:nguyenminhthuanvnn@gmail.com?subject=NeoVid%20Converter%20support">nguyenminhthuanvnn@gmail.com</a> with questions, feature suggestions or bug reports, or use <em>Settings &rarr; Feedback</em> in the app.</li>
     <li>Please include your device model, its iOS or iPadOS version and the app version shown in Settings.</li>
     <li>If a conversion fails, the bug button in its conversion log opens an email with the technical details, with file names and paths removed. After a crash or freeze, <em>Settings &rarr; Send diagnostic report</em> attaches the report iOS kept for the app.</li>
     <li>To cancel a subscription, go to <em>Settings &rarr; [your name] &rarr; Subscriptions</em> on your iPhone or iPad. To get Pro back on a new device, use <em>Restore purchases</em> in the app.</li>
@@ -107,6 +186,11 @@
     <li>The corresponding source for the FFmpeg libraries is published at <a href="https://github.com/nguyenminhthuanvnn/ffmpeg-kit-next/tree/neovid-8.1.1">github.com/nguyenminhthuanvnn/ffmpeg-kit-next</a>, branch <code>neovid-8.1.1</code>. To run the app with your own build of these libraries, see Section 6.1 of the <a href="./terms-of-use.html#lgpl">Terms of Use</a>.</li>
     <li>FFmpeg is a trademark of Fabrice Bellard. NetSoftTouch is not affiliated with, nor endorsed by, the FFmpeg project.</li>
   </ul>
+
+  <div class="end">
+    <p class="meta">Free to download. Every tool is free to use.</p>
+    <a class="badge" href="https://apps.apple.com/us/app/neovid-video-converter-mp3/id6820818162"><img src="./img/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
+  </div>
 
   <footer>
     <a href="../">NetSoftTouch</a>
