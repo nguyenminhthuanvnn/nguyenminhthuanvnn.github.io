@@ -3,18 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pagelark — NetSoftTouch</title>
-<meta name="description" content="Pagelark is an on-device document reader and text-to-speech audio player for Android, iPhone and iPad by NetSoftTouch. Read and listen to PDF, EPUB, DOCX, TXT, web articles, camera OCR, and pasted text with karaoke highlighting.">
+<title>Pagelark — Read Aloud &amp; Text to Speech for iPhone and iPad</title>
+<meta name="description" content="Pagelark reads your PDFs, EPUB books, Word documents, web articles, scanned pages and pasted text aloud, with word-by-word highlighting. On-device voices, no ads, no tracking, and your documents never leave your device. By NetSoftTouch.">
 <link rel="canonical" href="https://nguyenminhthuanvnn.github.io/pagelark/">
+<meta name="apple-itunes-app" content="app-id=6820415028">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pagelark — Read Aloud &amp; Text to Speech">
+<meta property="og:description" content="Listen to PDFs, EPUB books, Word documents, web articles and scanned pages, with every word highlighted as it is read. No ads, no tracking, nothing uploaded.">
+<meta property="og:url" content="https://nguyenminhthuanvnn.github.io/pagelark/">
+<meta property="og:image" content="https://nguyenminhthuanvnn.github.io/pagelark/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="514">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./icon.png">
+<link rel="apple-touch-icon" href="./icon.png">
 <style>
   :root {
     --bg: #ffffff; --surface: #f6f7f9; --border: #e3e6ea;
-    --fg: #16191d; --muted: #5c636d; --accent: #1a56db;
+    --fg: #16191d; --muted: #5c636d; --accent: #0e7490;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #101317; --surface: #171b21; --border: #272d36;
-      --fg: #e9ecf1; --muted: #9aa3af; --accent: #7aa2f7;
+      --fg: #e9ecf1; --muted: #9aa3af; --accent: #5ad8e6;
     }
   }
   * { box-sizing: border-box; }
@@ -26,9 +37,13 @@
   .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
   .back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
   header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin: 24px 0 36px; }
-  h1 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .brand img { width: 72px; height: 72px; border-radius: 16px; flex: none; }
+  h1 { font-size: 1.9rem; margin: 0; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 2px 0 0; font-size: 1rem; }
   h2 { font-size: 1.15rem; margin: 40px 0 12px; letter-spacing: -0.01em; }
-  .tag { color: var(--muted); margin: 0; }
+  h3 { font-size: 0.8rem; margin: 22px 0 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .tag { color: var(--fg); margin: 0; font-size: 1.05rem; }
   .meta { color: var(--muted); font-size: 0.88rem; margin-top: 14px; }
   a { color: var(--accent); }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
@@ -40,10 +55,27 @@
   .item span { color: var(--muted); font-size: 0.88rem; }
   ul { padding-left: 20px; color: var(--muted); }
   li { margin: 6px 0; }
+  li strong { color: var(--fg); }
   .note {
-    border-left: 3px solid var(--border); padding: 2px 0 2px 16px;
-    color: var(--muted); font-size: 0.94rem;
+    border-left: 3px solid var(--accent); background: var(--surface);
+    padding: 12px 16px; margin: 24px 0; border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
   }
+  table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-weight: 600; }
+  td { color: var(--muted); }
+  .badge { display: inline-block; margin-top: 18px; line-height: 0; }
+  .badge img { height: 50px; width: auto; }
+  .shots {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -20px 8px; padding: 0 20px 12px;
+  }
+  .shots img {
+    flex: none; width: 210px; height: auto; aspect-ratio: 598 / 1300;
+    border-radius: 18px; border: 1px solid var(--border); scroll-snap-align: start;
+  }
+  .end { text-align: center; margin-top: 48px; }
   footer {
     margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
     color: var(--muted); font-size: 0.9rem;
@@ -57,52 +89,108 @@
   <a class="back" href="../">&larr; NetSoftTouch</a>
 
   <header>
-    <h1>Pagelark</h1>
-    <p class="tag">An on-device document reader and text-to-speech audio player for Android, iPhone and iPad. Listen to your documents, articles, books, and notes with synchronized word-level highlighting and background playback.</p>
-    <p class="meta">By NetSoftTouch &middot; Android and iOS &middot; App ID <code>com.pagelark.reader</code></p>
+    <div class="brand">
+      <img src="./icon.png" alt="Pagelark app icon" width="72" height="72">
+      <div>
+        <h1>Pagelark</h1>
+        <p class="sub">Read aloud &amp; text to speech</p>
+      </div>
+    </div>
+    <p class="tag">Listen to your PDFs, EPUB books, Word documents, web articles, scanned pages and notes, with every word highlighted as it is read. Pagelark reads with the voices built into your iPhone or iPad, keeps playing with the screen locked, and does all its work on your device. Your documents are never uploaded, there are no ads, and no account is needed.</p>
+    <p class="meta">By NetSoftTouch &middot; iPhone and iPad, iOS 17 or later &middot; Works offline &middot; Also on <a href="https://play.google.com/store/apps/details?id=com.pagelark.reader">Android</a></p>
+    <a class="badge" href="https://apps.apple.com/app/id6820415028"><img src="./img/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
   </header>
 
+  <div class="shots" aria-label="Screenshots">
+    <img src="./img/01_read_aloud.webp" width="598" height="1300" alt="Read aloud with word-by-word highlighting, using private on-device voices">
+    <img src="./img/02_any_document.webp" width="598" height="1300" alt="Any document: PDF, EPUB, DOCX, web articles and scans. Paste, import or scan">
+    <img src="./img/03_scan_to_speech.webp" width="598" height="1300" loading="lazy" alt="Scan printed pages with the camera and listen to them, read on your device">
+    <img src="./img/04_voice_speed.webp" width="598" height="1300" loading="lazy" alt="Choose a voice and speed from 0.5× to 3×; 3× speed and pitch with Pro">
+    <img src="./img/05_export_audio.webp" width="598" height="1300" loading="lazy" alt="Save a document as an MP3 or M4A audio file; unlimited exports with Pro">
+    <img src="./img/06_offline_library.webp" width="598" height="1300" loading="lazy" alt="An offline library that keeps your reading and listening progress">
+    <img src="./img/07_listen_on_the_go.webp" width="598" height="1300" loading="lazy" alt="Listen on the go with background audio and a sleep timer">
+  </div>
+
   <h2>What it does</h2>
+  <h3>Bring in anything</h3>
   <div class="grid">
-    <div class="item"><strong>Multiple Formats</strong><span>PDF, EPUB, DOCX, and TXT files</span></div>
-    <div class="item"><strong>Web Articles</strong><span>Fetch and read articles via URL or Share</span></div>
-    <div class="item"><strong>Camera OCR</strong><span>Scan printed pages with on-device text recognition</span></div>
-    <div class="item"><strong>Pasted Text</strong><span>Instantly read or listen to text from your clipboard</span></div>
-    <div class="item"><strong>Karaoke Highlighting</strong><span>Word and sentence-level sync during playback</span></div>
-    <div class="item"><strong>Background Audio</strong><span>Keep listening with screen off or app minimized</span></div>
-    <div class="item"><strong>Reading Tools</strong><span>Sleep timer, voice selection, speed &amp; pitch controls</span></div>
+    <div class="item"><strong>Documents</strong><span>PDF, EPUB (DRM-free), DOCX and TXT, from Files, another app&rsquo;s Share menu, or dragged onto Home on iPad</span></div>
+    <div class="item"><strong>Web articles</strong><span>Paste a link or share it from Safari; Pagelark keeps the article text and drops the clutter</span></div>
+    <div class="item"><strong>Camera scan</strong><span>Photograph printed pages and listen to them. Text is recognised on your device</span></div>
+    <div class="item"><strong>Pasted text</strong><span>Paste or type anything and hear it straight away</span></div>
+  </div>
+  <h3>Listen</h3>
+  <div class="grid">
+    <div class="item"><strong>Word-by-word highlight</strong><span>The word and sentence being read are marked and kept in view as the text scrolls</span></div>
+    <div class="item"><strong>Voices &amp; speed</strong><span>Every voice installed on your device, 0.5&times;&ndash;1.5&times; free, up to 3&times; and other pitches with Pro</span></div>
+    <div class="item"><strong>Background playback</strong><span>Keep listening with the screen locked, with controls on the Lock Screen, in Control Center and over AirPlay</span></div>
+    <div class="item"><strong>Sleep timer</strong><span>Stop reading after a set time. Shake to extend it is Pro</span></div>
+    <div class="item"><strong>Skip citations &amp; links</strong><span>The Smart Academic Filter leaves out references and URLs in papers (Pro)</span></div>
+    <div class="item"><strong>Repeat sentence</strong><span>Hear a sentence again, or jump sentence by sentence</span></div>
+  </div>
+  <h3>And more</h3>
+  <div class="grid">
+    <div class="item"><strong>Audio export</strong><span>Save a document as an MP3 or M4A file to play anywhere</span></div>
+    <div class="item"><strong>Library &amp; search</strong><span>Reading progress, bookmarks and search across your documents, all stored on the device</span></div>
+    <div class="item"><strong>Quote cards</strong><span>Turn a passage into an image to save or share</span></div>
+    <div class="item"><strong>Made for iPad</strong><span>Two columns on Home, drag and drop, keyboard shortcuts in the Reader and trackpad support</span></div>
   </div>
 
   <p class="note">
-    <strong>100% On-Device Privacy:</strong> Pagelark parses documents, recognizes camera text, and generates text-to-speech entirely on your local device. Your document contents and reading history are never uploaded to any remote server or stored in the cloud.
+    <strong>Data Not Collected.</strong> Pagelark has no ads, no analytics, no tracking and no account. Documents are opened, scanned and read aloud on your iPhone or iPad, and are never uploaded. The app connects to the internet only to fetch a web article you ask for, to buy or restore Pro through the App Store, and to open links you tap. See the <a href="./privacy-policy.html">Privacy Policy</a>.
   </p>
 
-  <h2>No Ads, No Tracking, and Pro</h2>
+  <h2>Free and Pro</h2>
+  <table>
+    <tr><th>Free</th><td>Read aloud with word-by-word highlighting, every supported format and all your device&rsquo;s voices, background playback and the sleep timer. Speed from 0.5&times; to 1.5&times;, up to 5 documents in your library, 10 scanned pages a day, and 1 audio export a day of up to 20 minutes. Faster speeds, other pitches, Skip citations &amp; links and shake to extend can each be tried 3 times for free.</td></tr>
+    <tr><th>Pro</th><td>Speed up to 3&times; and adjustable pitch, the Smart Academic Filter, shake to extend the sleep timer, an unlimited library, unlimited scans, unlimited full-length MP3 and M4A exports, and quote cards with or without the Pagelark line.</td></tr>
+  </table>
   <ul>
-    <li>Pagelark has no ads, for everyone, on the free plan too.</li>
-    <li>No analytics, no tracking, no account, and no consent pop-ups. On iOS it collects no data; on Android only Google ML Kit&rsquo;s technical diagnostics leave the device (see the Privacy Policy).</li>
-    <li>Everything works offline except fetching a web article you ask for and buying or restoring Pro.</li>
-    <li>The free plan keeps 5 documents in your library, scans 10 pages a day and includes 1 audio export a day (up to 20 minutes). It reads at up to 1.5&times; with the normal voice pitch; faster speeds (up to 3&times;), other pitches, Skip citations &amp; links and shake to extend the sleep timer can each be tried 3 times for free.</li>
-    <li>An optional <strong>Pagelark Pro</strong> upgrade (monthly, yearly or a one-time lifetime purchase, through Google Play on Android or the App Store on iOS) removes all of these limits.</li>
+    <li><strong>Monthly:</strong> billed every month, renews automatically.</li>
+    <li><strong>Yearly:</strong> billed every year, renews automatically. Eligible new subscribers may get a free trial. A monthly subscriber can switch to Yearly in the app.</li>
+    <li><strong>Lifetime:</strong> one-time purchase, no subscription.</li>
+  </ul>
+  <p class="meta">The App Store shows the price in your currency, and any free trial, before you buy. Payment is charged to your Apple Account. Subscriptions renew unless cancelled at least 24 hours before the end of the current period. Manage or cancel in <em>Settings &rarr; [your name] &rarr; Subscriptions</em>. Full details in the <a href="./terms-of-use.html">Terms of Use</a>.</p>
+
+  <h2>Requirements</h2>
+  <ul>
+    <li>iPhone or iPad with iOS 17 or iPadOS 17 or later. The new look with Liquid Glass appears on iOS 26 and later.</li>
+    <li>Formats: PDF, EPUB (without DRM), DOCX, TXT, web pages and photos of printed pages.</li>
+    <li>No internet connection is needed to read, scan or export. The app&rsquo;s screens are in English, Vietnamese, Spanish, Portuguese (Brazil), German, French and Japanese, and follow your device language.</li>
+    <li>Permissions are asked only when needed: Camera (to scan a page) and Add to Photos (to save a quote card). Pagelark never asks to track you.</li>
   </ul>
 
   <h2>Legal &amp; Privacy</h2>
   <ul>
-    <li><a href="./privacy-policy.html">Privacy Policy</a> &mdash; Full details on data safety, local processing and permissions.</li>
-    <li><a href="./terms-of-use.html">Terms of Use</a> &mdash; Terms governing the use of the Pagelark application.</li>
+    <li><a href="./privacy-policy.html">Privacy Policy</a> &mdash; what stays on your device, permissions, purchases and diagnostic reports, for iOS and Android.</li>
+    <li><a href="./terms-of-use.html">Terms of Use</a> &mdash; your licence to use the app, Pagelark Pro, your responsibilities and the open-source components.</li>
   </ul>
 
   <h2 id="support">Support</h2>
   <ul>
-    <li>Email <a href="mailto:nguyenminhthuanvnn@gmail.com">nguyenminhthuanvnn@gmail.com</a> with questions, feature suggestions, or bug reports.</li>
-    <li>Please include your device model, its Android or iOS version, and the app version from Settings.</li>
-    <li>To cancel a subscription, use your store account: Google Play &rarr; Payments &amp; subscriptions on Android, or <em>Settings &rarr; [your name] &rarr; Subscriptions</em> on iOS. See the <a href="./terms-of-use.html">Terms of Use</a> for details.</li>
+    <li>Email <a href="mailto:nguyenminhthuanvnn@gmail.com?subject=Pagelark%20support">nguyenminhthuanvnn@gmail.com</a> with questions, feature suggestions or bug reports.</li>
+    <li>Please include your device model, its iOS, iPadOS or Android version and the app version shown in Settings.</li>
+    <li>After a crash or freeze on iPhone or iPad, <em>Settings &rarr; Send diagnostic report</em> attaches the technical report iOS kept for the app. It never contains your documents, and nothing is sent unless you send the email.</li>
+    <li>To cancel a subscription, go to <em>Settings &rarr; [your name] &rarr; Subscriptions</em> on iPhone or iPad, or <em>Google Play &rarr; Payments &amp; subscriptions</em> on Android. To get Pro back on a new device, use <em>Restore purchases</em> in the app.</li>
   </ul>
+
+  <h2>Licensing</h2>
+  <ul>
+    <li>Pagelark writes MP3 files with LAME 3.100, licensed under the GNU LGPL v2. It is unmodified and bundled as a separate library so that you can replace it; see Section 5.1 of the <a href="./terms-of-use.html">Terms of Use</a>. Source: <a href="https://lame.sourceforge.io">lame.sourceforge.io</a>.</li>
+    <li>Scanned pages that Apple&rsquo;s Vision framework cannot read are recognised with Tesseract OCR and the tessdata_fast language models (Apache License 2.0), bundled in the app.</li>
+    <li>Full notices are in the app under <em>Settings &rarr; Open-source licenses</em>.</li>
+  </ul>
+
+  <div class="end">
+    <p class="meta">Free to download, with no ads.</p>
+    <a class="badge" href="https://apps.apple.com/app/id6820415028"><img src="./img/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
+  </div>
 
   <footer>
     <a href="../">NetSoftTouch</a>
     <a href="./privacy-policy.html">Privacy Policy</a>
     <a href="./terms-of-use.html">Terms of Use</a>
+    <a href="https://play.google.com/store/apps/details?id=com.pagelark.reader">Android</a>
     <div style="margin-top:14px">&copy; 2026 NetSoftTouch</div>
   </footer>
 
