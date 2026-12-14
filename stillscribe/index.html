@@ -80,7 +80,130 @@
     color: var(--muted); font-size: 0.9rem;
   }
   footer a { margin-right: 16px; }
+  h3.q { text-transform: none; letter-spacing: 0; color: var(--fg); font-size: 1rem; margin: 22px 0 4px; }
+  p.a { color: var(--muted); margin: 0; }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Stillscribe: Voice Notes & AI",
+ "alternateName": "Stillscribe",
+ "description": "Stillscribe is a private voice recorder and transcription app for iPhone and iPad. It records meetings, lectures, interviews and voice memos, transcribes them on the device in 9 languages with no minute limits, and writes summaries and answers questions with Apple Intelligence on the device. No account, no servers, no upload.",
+ "url": "https://nguyenminhthuanvnn.github.io/stillscribe/",
+ "applicationCategory": "ProductivityApplication",
+ "operatingSystem": "iOS 26 or later, iPadOS 26 or later",
+ "downloadUrl": "https://apps.apple.com/app/id6824213275",
+ "image": "https://nguyenminhthuanvnn.github.io/stillscribe/icon.png",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD",
+  "description": "Free to download; optional Pro subscription or one-time purchase in the app"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Nguyen Minh Thuan",
+  "brand": {
+   "@type": "Brand",
+   "name": "NetSoftTouch"
+  }
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "NetSoftTouch",
+  "url": "https://nguyenminhthuanvnn.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is there a free transcription app for iPhone with no time limit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Stillscribe transcribes recordings on your iPhone or iPad for free, with no minute caps on recording or transcription, even on the free plan. No account is needed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Stillscribe work offline?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, after a one-time download. The first time you use a language, Apple’s speech model for it downloads once; after that, recording and transcription in that language work without internet. AI summaries also run on the device."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which languages does Stillscribe transcribe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "English, Spanish, French, German, Italian, Portuguese, Japanese, Korean and Chinese. The app’s screens are in 10 languages."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can Stillscribe summarize a meeting or lecture?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. On a device with Apple Intelligence, Stillscribe writes an overview, key points, decisions and action items on the device, using templates for meetings, lectures, interviews and voice memos. The free plan includes 3 summaries every 7 days; Pro is unlimited."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I ask questions about a recording?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Ask a question and Stillscribe answers from the transcript, with a link to the moment it was said. The free plan allows 2 questions per recording; Pro is unlimited."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is Stillscribe different from Otter.ai?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cloud transcription services such as Otter.ai upload your audio to their servers and limit free minutes. Stillscribe transcribes and summarizes on your iPhone or iPad: nothing is uploaded, there is no account, and transcription has no minute limit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which devices support the AI summaries?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "AI summaries, Ask and templates need Apple Intelligence: iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16 or later, or an iPad with M1 or later or iPad mini (A17 Pro). Recording, transcription, search and export work on every device with iOS 26 or iPadOS 26."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I transcribe an existing audio or video file?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Import audio and video from Files or Photos, or share a recording from Voice Memos and other apps into Stillscribe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I export the transcript?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Plain-text export is free. PDF, Markdown and SRT subtitles are part of Pro."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Stillscribe collect my data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Stillscribe has no account, no servers, no analytics and no ads. The developer never receives your audio, transcripts or summaries."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -151,6 +274,37 @@
     <li>The first time you use a language, Apple&rsquo;s speech model for it downloads once, which needs an internet connection. After that, recording and transcription in that language work offline. Recordings made before the download are transcribed once you are back online.</li>
     <li>AI summaries, Ask and templates need a device that supports Apple Intelligence, with Apple Intelligence turned on: iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16 or later, or an iPad with M1 or later or iPad mini (A17 Pro). Availability also depends on your language and region. The app shows you how to turn it on. Recording, transcription, search and export work on every supported device.</li>
   </ul>
+
+  <h2 id="who">Who it&rsquo;s for</h2>
+  <div class="grid">
+    <div class="item"><strong>Students</strong><span>Record a lecture, read the live transcript, then get the key points and search every class later.</span></div>
+    <div class="item"><strong>Professionals in meetings</strong><span>Summaries with decisions and action items, sent to Reminders, without sending the meeting to a cloud service.</span></div>
+    <div class="item"><strong>Journalists and researchers</strong><span>Transcribe interviews on the device, tap a line to hear that moment again, and export SRT or Markdown.</span></div>
+    <div class="item"><strong>Anyone with confidential conversations</strong><span>Doctors&rsquo; notes, legal or HR conversations: audio and text never leave the iPhone.</span></div>
+    <div class="item"><strong>People who hate minute caps</strong><span>Recording and transcription are free and unlimited, even on the free plan.</span></div>
+  </div>
+
+  <h2 id="faq">Questions and answers</h2>
+  <h3 class="q">Is there a free transcription app for iPhone with no time limit?</h3>
+  <p class="a">Stillscribe transcribes recordings on your iPhone or iPad for free, with no minute caps on recording or transcription, even on the free plan. No account is needed.</p>
+  <h3 class="q">Does Stillscribe work offline?</h3>
+  <p class="a">Yes, after a one-time download. The first time you use a language, Apple&rsquo;s speech model for it downloads once; after that, recording and transcription in that language work without internet. AI summaries also run on the device.</p>
+  <h3 class="q">Which languages does Stillscribe transcribe?</h3>
+  <p class="a">English, Spanish, French, German, Italian, Portuguese, Japanese, Korean and Chinese. The app&rsquo;s screens are in 10 languages.</p>
+  <h3 class="q">Can Stillscribe summarize a meeting or lecture?</h3>
+  <p class="a">Yes. On a device with Apple Intelligence, Stillscribe writes an overview, key points, decisions and action items on the device, using templates for meetings, lectures, interviews and voice memos. The free plan includes 3 summaries every 7 days; Pro is unlimited.</p>
+  <h3 class="q">Can I ask questions about a recording?</h3>
+  <p class="a">Yes. Ask a question and Stillscribe answers from the transcript, with a link to the moment it was said. The free plan allows 2 questions per recording; Pro is unlimited.</p>
+  <h3 class="q">How is Stillscribe different from Otter.ai?</h3>
+  <p class="a">Cloud transcription services such as Otter.ai upload your audio to their servers and limit free minutes. Stillscribe transcribes and summarizes on your iPhone or iPad: nothing is uploaded, there is no account, and transcription has no minute limit.</p>
+  <h3 class="q">Which devices support the AI summaries?</h3>
+  <p class="a">AI summaries, Ask and templates need Apple Intelligence: iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16 or later, or an iPad with M1 or later or iPad mini (A17 Pro). Recording, transcription, search and export work on every device with iOS 26 or iPadOS 26.</p>
+  <h3 class="q">Can I transcribe an existing audio or video file?</h3>
+  <p class="a">Yes. Import audio and video from Files or Photos, or share a recording from Voice Memos and other apps into Stillscribe.</p>
+  <h3 class="q">Can I export the transcript?</h3>
+  <p class="a">Plain-text export is free. PDF, Markdown and SRT subtitles are part of Pro.</p>
+  <h3 class="q">Does Stillscribe collect my data?</h3>
+  <p class="a">No. Stillscribe has no account, no servers, no analytics and no ads. The developer never receives your audio, transcripts or summaries.</p>
 
   <h2>Legal &amp; Privacy</h2>
   <ul>
