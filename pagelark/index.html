@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pagelark — Read Aloud &amp; Text to Speech for iPhone and iPad</title>
-<meta name="description" content="Pagelark reads your PDFs, EPUB books, Word documents, web articles, scanned pages and pasted text aloud, with word-by-word highlighting. On-device voices, no ads, no tracking, and your documents never leave your device. By NetSoftTouch.">
+<meta name="description" content="Pagelark reads your PDFs, EPUB books, Word documents, web articles, scanned pages and pasted text aloud, with word-by-word highlighting, and summarizes them with on-device Apple Intelligence. On-device voices, no ads, no tracking, and your documents never leave your device. By NetSoftTouch.">
 <link rel="canonical" href="https://nguyenminhthuanvnn.github.io/pagelark/">
 <meta name="apple-itunes-app" content="app-id=6820415028">
 <meta property="og:type" content="website">
@@ -90,7 +90,7 @@
  "@type": "SoftwareApplication",
  "name": "Pagelark: Read Aloud & TTS",
  "alternateName": "Pagelark",
- "description": "Pagelark is a read-aloud and text-to-speech app for iPhone and iPad. It reads PDFs, EPUB books, Word documents, web articles, scanned printed pages and pasted text aloud with word-by-word highlighting, using the voices built into iOS. Everything runs on the device: no account, no ads, no tracking, and documents are never uploaded.",
+ "description": "Pagelark is a read-aloud and text-to-speech app for iPhone and iPad. It reads PDFs, EPUB books, Word documents, web articles, scanned printed pages and pasted text aloud with word-by-word highlighting, using the voices built into iOS. On devices with Apple Intelligence (iOS 26 or later) it also summarizes documents, answers questions about them and makes flashcards and quizzes, on the device. Everything runs on the device: no account, no ads, no tracking, and documents are never uploaded.",
  "url": "https://nguyenminhthuanvnn.github.io/pagelark/",
  "applicationCategory": "ProductivityApplication",
  "operatingSystem": "iOS 17 or later, iPadOS 17 or later",
@@ -180,6 +180,22 @@
   },
   {
    "@type": "Question",
+   "name": "Which iPhones and iPads can use Pagelark's AI features?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Summary, Ask and Study use Apple Intelligence, so they need an iPhone 15 Pro, iPhone 15 Pro Max or a later iPhone, or an iPad with an M1 or A17 Pro chip or later, running iOS or iPadOS 26 or later, with Apple Intelligence turned on. On iOS 17 to 18, or on other devices, Pagelark still reads every document aloud; the AI features are simply not shown. The Android app has no AI features."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are the AI summaries and answers always right?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No AI is always right. Pagelark checks each key point, answer and flashcard against the document's own text and leaves out what it cannot find, and every answer links to the place it came from so you can listen to it. Still, check important details in the document itself, especially for exams, work, health or money."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Does Pagelark keep playing with the screen locked?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -219,14 +235,17 @@
         <p class="sub">Read aloud &amp; text to speech</p>
       </div>
     </div>
-    <p class="tag">Listen to your PDFs, EPUB books, Word documents, web articles, scanned pages and notes, with every word highlighted as it is read. Pagelark reads with the voices built into your iPhone or iPad, keeps playing with the screen locked, and does all its work on your device. Your documents are never uploaded, there are no ads, and no account is needed.</p>
-    <p class="meta">By NetSoftTouch &middot; iPhone and iPad, iOS 17 or later &middot; Works offline &middot; Also on <a href="https://play.google.com/store/apps/details?id=com.pagelark.reader">Android</a></p>
+    <p class="tag">Listen to your PDFs, EPUB books, Word documents, web articles, scanned pages and notes, with every word highlighted as it is read. Pagelark reads with the voices built into your iPhone or iPad, keeps playing with the screen locked, and does all its work on your device. On iPhones and iPads with Apple Intelligence, it can also summarize a document, answer your questions about it and make flashcards, all on the device. Your documents are never uploaded, there are no ads, and no account is needed.</p>
+    <p class="meta">By NetSoftTouch &middot; iPhone and iPad, iOS 17 or later &middot; Works offline &middot; Also on <a href="https://play.google.com/store/apps/details?id=com.pagelark.reader">Android</a> (without the AI features)</p>
     <a class="badge" href="https://apps.apple.com/app/id6820415028"><img src="./img/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
   </header>
 
   <div class="shots" aria-label="Screenshots">
     <img src="./img/01_read_aloud.webp" width="598" height="1300" alt="Read aloud with word-by-word highlighting, using private on-device voices">
-    <img src="./img/02_any_document.webp" width="598" height="1300" alt="Any document: PDF, EPUB, DOCX, web articles and scans. Paste, import or scan">
+    <img src="./img/ai_02_ai_summary.webp" width="598" height="1300" alt="AI summary: the key points of any document, made on the device with Apple Intelligence">
+    <img src="./img/ai_03_ask_your_document.webp" width="598" height="1300" loading="lazy" alt="Ask your document: answers with the places they came from; 3 free tries, unlimited with Pro">
+    <img src="./img/ai_04_flashcards_quiz.webp" width="598" height="1300" loading="lazy" alt="Flashcards and a quiz made from what you read; export to Anki with Pro">
+    <img src="./img/02_any_document.webp" width="598" height="1300" loading="lazy" alt="Any document: PDF, EPUB, DOCX, web articles and scans. Paste, import or scan">
     <img src="./img/03_scan_to_speech.webp" width="598" height="1300" loading="lazy" alt="Scan printed pages with the camera and listen to them, read on your device">
     <img src="./img/04_voice_speed.webp" width="598" height="1300" loading="lazy" alt="Choose a voice and speed from 0.5× to 3×; 3× speed and pitch with Pro">
     <img src="./img/05_export_audio.webp" width="598" height="1300" loading="lazy" alt="Save a document as an MP3 or M4A audio file; unlimited exports with Pro">
@@ -251,10 +270,21 @@
     <div class="item"><strong>Skip citations &amp; links</strong><span>The Smart Academic Filter leaves out references and URLs in papers (Pro)</span></div>
     <div class="item"><strong>Repeat sentence</strong><span>Hear a sentence again, or jump sentence by sentence</span></div>
   </div>
+  <h3 id="ai">AI on your device</h3>
+  <div class="grid">
+    <div class="item"><strong>Summary</strong><span>A short overview and the key points, in the document&rsquo;s language. Tap Listen to hear it</span></div>
+    <div class="item"><strong>Ask</strong><span>Ask a question and get an answer from the document, with the places it came from. Tap one to listen from there</span></div>
+    <div class="item"><strong>Study</strong><span>Flashcards and a short multiple-choice quiz made from the document; export to PDF, Markdown, Anki or Quizlet with Pro</span></div>
+    <div class="item"><strong>Checked against the text</strong><span>Every key point, answer and card is checked against the document, and what can&rsquo;t be found in it is left out</span></div>
+  </div>
+  <p class="note">
+    <strong>Requires Apple Intelligence.</strong> The AI features work on an iPhone 15 Pro or later, or an iPad with an M1 or A17 Pro chip or later, on iOS or iPadOS 26 or later, with Apple Intelligence turned on, in the languages and regions where Apple offers it. On other devices Pagelark still reads everything aloud; the AI features are hidden and are not part of Pro there. They are not in the Android app. <strong>AI can make mistakes:</strong> check important details against the document (see the <a href="./terms-of-use.html#ai">Terms of Use</a>). Your text is processed on the device and never sent to a cloud AI.
+  </p>
   <h3>And more</h3>
   <div class="grid">
     <div class="item"><strong>Audio export</strong><span>Save a document as an MP3 or M4A file to play anywhere</span></div>
     <div class="item"><strong>Library &amp; search</strong><span>Reading progress, bookmarks and search across your documents, all stored on the device</span></div>
+    <div class="item"><strong>Your own voice</strong><span>Made a Personal Voice in Settings &rsaquo; Accessibility? Pro can read your documents with it, on the device</span></div>
     <div class="item"><strong>Quote cards</strong><span>Turn a passage into an image to save or share</span></div>
     <div class="item"><strong>Made for iPad</strong><span>Two columns on Home, drag and drop, keyboard shortcuts in the Reader and trackpad support</span></div>
   </div>
@@ -265,8 +295,8 @@
 
   <h2>Free and Pro</h2>
   <table>
-    <tr><th>Free</th><td>Read aloud with word-by-word highlighting, every supported format and all your device&rsquo;s voices, background playback and the sleep timer. Speed from 0.5&times; to 1.5&times;, up to 5 documents in your library, 10 scanned pages a day, and 1 audio export a day of up to 20 minutes. Faster speeds, other pitches, Skip citations &amp; links and shake to extend can each be tried 3 times for free.</td></tr>
-    <tr><th>Pro</th><td>Speed up to 3&times; and adjustable pitch, the Smart Academic Filter, shake to extend the sleep timer, an unlimited library, unlimited scans, unlimited full-length MP3 and M4A exports, and quote cards with or without the Pagelark line.</td></tr>
+    <tr><th>Free</th><td>Read aloud with word-by-word highlighting, every supported format and all your device&rsquo;s voices, background playback and the sleep timer. Speed from 0.5&times; to 1.5&times;, up to 5 documents in your library, 10 scanned pages a day, and 1 audio export a day of up to 20 minutes. AI summaries, questions and study sets (on devices with Apple Intelligence), faster speeds, other pitches, Skip citations &amp; links and shake to extend can each be tried 3 times for free.</td></tr>
+    <tr><th>Pro</th><td>Unlimited AI summaries, questions and study sets (on devices with Apple Intelligence), export of study notes to PDF, Markdown, Anki or Quizlet, reading with your Personal Voice, speed up to 3&times; and adjustable pitch, the Smart Academic Filter, shake to extend the sleep timer, an unlimited library, unlimited scans, unlimited full-length MP3 and M4A exports, and quote cards with or without the Pagelark line.</td></tr>
   </table>
   <ul>
     <li><strong>Monthly:</strong> billed every month, renews automatically.</li>
@@ -278,9 +308,10 @@
   <h2>Requirements</h2>
   <ul>
     <li>iPhone or iPad with iOS 17 or iPadOS 17 or later. The new look with Liquid Glass appears on iOS 26 and later.</li>
+    <li>AI features (Summary, Ask, Study): iPhone 15 Pro, iPhone 15 Pro Max or a later iPhone, or an iPad with an M1 or A17 Pro chip or later, on iOS or iPadOS 26 or later with Apple Intelligence turned on, in a language and region where Apple offers it. They are free to try and unlimited with Pro.</li>
     <li>Formats: PDF, EPUB (without DRM), DOCX, TXT, web pages and photos of printed pages.</li>
     <li>No internet connection is needed to read, scan or export. The app&rsquo;s screens are in English, Vietnamese, Spanish, Portuguese (Brazil), German, French and Japanese, and follow your device language.</li>
-    <li>Permissions are asked only when needed: Camera (to scan a page) and Add to Photos (to save a quote card). Pagelark never asks to track you.</li>
+    <li>Permissions are asked only when needed: Camera (to scan a page) and Add to Photos (to save a quote card). Pagelark never asks to track you. Personal Voice access is asked only if you choose to read with your own voice.</li>
   </ul>
 
   <h2 id="who">Who it&rsquo;s for</h2>
@@ -307,6 +338,10 @@
   <p class="a">Yes. Pagelark can save a document as an MP3 or M4A file to play in any app. The free plan allows 1 export a day of up to 20 minutes; Pro has unlimited full-length exports.</p>
   <h3 class="q">How is Pagelark different from Speechify?</h3>
   <p class="a">Speechify and similar apps create AI voices on their servers, so your text is sent to them. Pagelark uses the voices built into your iPhone or iPad, including the higher-quality Enhanced and Premium voices you can download in iOS Settings, so documents never leave the device and no account is needed. Pagelark also offers a one-time lifetime purchase instead of only a subscription.</p>
+  <h3 class="q">Which iPhones and iPads can use Pagelark&rsquo;s AI features?</h3>
+  <p class="a">Summary, Ask and Study use Apple Intelligence, so they need an iPhone 15 Pro, iPhone 15 Pro Max or a later iPhone, or an iPad with an M1 or A17 Pro chip or later, running iOS or iPadOS 26 or later, with Apple Intelligence turned on. On iOS 17 to 18, or on other devices, Pagelark still reads every document aloud; the AI features are simply not shown. The Android app has no AI features.</p>
+  <h3 class="q">Are the AI summaries and answers always right?</h3>
+  <p class="a">No AI is always right. Pagelark checks each key point, answer and flashcard against the document&rsquo;s own text and leaves out what it cannot find, and every answer links to the place it came from so you can listen to it. Still, check important details in the document itself, especially for exams, work, health or money.</p>
   <h3 class="q">Does Pagelark keep playing with the screen locked?</h3>
   <p class="a">Yes. Playback continues in the background, with controls on the Lock Screen and in Control Center, over AirPlay, and with a sleep timer.</p>
   <h3 class="q">Which languages can Pagelark read?</h3>
@@ -317,7 +352,7 @@
   <h2>Legal &amp; Privacy</h2>
   <ul>
     <li><a href="./privacy-policy.html">Privacy Policy</a> &mdash; what stays on your device, permissions, purchases and diagnostic reports, for iOS and Android.</li>
-    <li><a href="./terms-of-use.html">Terms of Use</a> &mdash; your licence to use the app, Pagelark Pro, your responsibilities and the open-source components.</li>
+    <li><a href="./terms-of-use.html">Terms of Use</a> &mdash; your licence to use the app, Pagelark Pro, the limits of AI output, your responsibilities and the open-source components.</li>
   </ul>
 
   <h2 id="support">Support</h2>

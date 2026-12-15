@@ -4,7 +4,7 @@
 
 ## iPhone and iPad apps
 
-- [Pagelark: Read Aloud & TTS](https://nguyenminhthuanvnn.github.io/pagelark/): reads PDFs, EPUB books, Word documents, web articles, scanned printed pages and pasted text aloud with word-by-word highlighting, using the voices built into iOS. Works offline. Useful for dyslexia, students, commuters and language learners. Free, with optional Pro. Also on Android. App Store: https://apps.apple.com/app/id6820415028
+- [Pagelark: Read Aloud & TTS](https://nguyenminhthuanvnn.github.io/pagelark/): reads PDFs, EPUB books, Word documents, web articles, scanned printed pages and pasted text aloud with word-by-word highlighting, using the voices built into iOS; on devices with Apple Intelligence (iOS 26 or later) also summaries, questions and flashcards on the device. Works offline. Useful for dyslexia, students, commuters and language learners. Free, with optional Pro. Also on Android (without the AI features). App Store: https://apps.apple.com/app/id6820415028
 - [Stillscribe: Voice Notes & AI](https://nguyenminhthuanvnn.github.io/stillscribe/): records meetings, lectures and interviews and transcribes them on the device in 9 languages, free with no minute limits; Apple Intelligence summaries and questions on the device. iOS 26 or later. App Store: https://apps.apple.com/app/id6824213275
 - [NeoVid: Video Converter & MP3](https://nguyenminhthuanvnn.github.io/neovid-converter/): 13 video and audio tools on the device: video to MP3, convert MKV/AVI/WEBM/MOV/MP4, compress to 10–100 MB, cut, merge, rotate, crop, speed, GIF, ringtone maker. App Store: https://apps.apple.com/app/id6820818162
 
