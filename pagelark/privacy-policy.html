@@ -42,6 +42,10 @@
     font-size: 0.95rem;
   }
   .note strong { color: var(--fg); }
+  .apps { overflow-x: auto; margin: 16px 0; }
+  .apps table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+  .apps th, .apps td { text-align: left; vertical-align: top; padding: 9px 8px; border-bottom: 1px solid var(--border); }
+  .apps td { color: var(--muted); }
   footer {
     margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
     color: var(--muted); font-size: 0.9rem;
@@ -57,13 +61,37 @@
   <header>
     <h1>Privacy Policy</h1>
     <p class="tag">How Pagelark collects, uses, and protects your information.</p>
-    <p class="meta">Effective date: December 26, 2026 &middot; Application: <strong>Pagelark</strong> for Android and iOS (<code>com.pagelark.reader</code>) &middot; Developer: <strong>NetSoftTouch</strong> (Nguyen Minh Thuan)</p>
+    <p class="meta">Effective date: December 27, 2026 &middot; Application: <strong>Pagelark</strong> for Android and iOS (<code>com.pagelark.reader</code>) &middot; Developer: <strong>NetSoftTouch</strong> (Nguyen Minh Thuan)</p>
   </header>
 
-  <p>This policy covers Pagelark on both Android (Google Play) and iPhone and iPad (the App Store). The two apps work the same way, except that the AI features (Section 2D), Personal Voice (Section 2E), looking up and translating (Section 2F) and the backup of your library (Section 2G) are only on iOS. Where they differ, the text says so with <strong>On Android</strong> or <strong>On iOS</strong>. A <a href="#vi">short summary in Vietnamese</a> is at the end.</p>
+  <p>This policy covers two apps that share the name Pagelark: the <strong>Android app</strong> (Google Play) and the <strong>iPhone and iPad app</strong> (the App Store). They do not have the same features. Text marked <strong>On Android</strong> or <strong>Android only</strong> is about the Android app, and text marked <strong>On iOS</strong> or <strong>iOS only</strong> is about the iPhone and iPad app. Everything else applies to both. A <a href="#vi">short summary in Vietnamese</a> is at the end.</p>
+
+  <h2 id="apps">Which parts apply to your app</h2>
+  <div class="apps">
+    <table>
+      <tr><th></th><th>Android app</th><th>iPhone and iPad app</th></tr>
+      <tr><th>Data the app sends on its own</th><td>Technical diagnostics from Google ML Kit, never your documents, images or text (Section 2B)</td><td>None</td></tr>
+      <tr><th>Purchases</th><td>Google Play</td><td>App Store</td></tr>
+      <tr><th>AI features</th><td>Not in the app</td><td>On your device (Section 2D)</td></tr>
+      <tr><th>Personal Voice</th><td>Not in the app</td><td>Only if you allow it (Section 2E)</td></tr>
+      <tr><th>Look up and translate</th><td>Not in the app</td><td>On your device (Section 2F)</td></tr>
+      <tr><th>Backup of your library</th><td>Not in the app</td><td>Off until you turn it on (Section 2G)</td></tr>
+      <tr><th>Highlights, notes, Listen later, widget, Siri</th><td>Not in the app</td><td>On your device (Sections 1 and 3)</td></tr>
+      <tr><th>Trial and study reminders</th><td>Not in the app</td><td>Only if you allow notifications (Section 4)</td></tr>
+      <tr><th>Crash reports you choose to send</th><td>Not in the app</td><td>By email, from Settings (Section 2C)</td></tr>
+      <tr><th>Device permissions</th><td>Section 4, On Android</td><td>Section 4, On iOS</td></tr>
+    </table>
+  </div>
+  <p>The Android column describes version 1.3, and the iPhone and iPad column describes version 1.6. An earlier version may have fewer of these features; a part about a feature your version does not have does not apply to you.</p>
 
   <div class="note">
-    <strong>Summary:</strong> Pagelark has no ads, no analytics, no tracking and no user accounts. Your documents, scanned pages and audio exports are processed and stored on your device and are never uploaded to us. <strong>On iOS</strong>, you can choose to keep a backup of your library in a folder you pick, for example in your iCloud Drive (Section 2G); it is off until you turn it on. <strong>On iOS</strong>, the app collects no data. <strong>On Android</strong>, the only data that leaves the device is the limited technical diagnostics Google ML Kit sends to Google (Section 2B); it never includes your documents, images or text. <strong>On iOS</strong>, the AI features (summaries, answers and study sets) run on your device with Apple Intelligence: your documents are never sent to a cloud AI. This policy describes Pagelark 1.3.0 and later; earlier versions showed ads and used Google AdMob and Firebase.
+    <strong>Summary</strong>
+    <ul>
+      <li><strong>Both apps:</strong> no ads, no analytics, no tracking and no user accounts. Your documents, scanned pages and audio exports are processed and stored on your device and are never uploaded to us.</li>
+      <li><strong>Android app:</strong> the only data the app sends on its own is the limited technical diagnostics Google ML Kit sends to Google (Section 2B). It never includes your documents, images or text.</li>
+      <li><strong>iPhone and iPad app:</strong> the app collects no data. The AI features (summaries, answers and study sets) run on your device with Apple Intelligence: your documents are never sent to a cloud AI. You can choose to keep a backup of your library in a folder you pick, for example in your iCloud Drive (Section 2G); it is off until you turn it on.</li>
+    </ul>
+    This policy describes Pagelark 1.3.0 and later; earlier versions showed ads and used Google AdMob and Firebase.
   </div>
 
   <h2>1. Information We Do Not Collect</h2>
@@ -71,7 +99,7 @@
     <li><strong>Document content and text:</strong> files you open or import (PDF, EPUB, DOCX, TXT), text you paste and pages you scan are parsed, stored and displayed only on your device, unless you make a backup on iOS (Section 2G).</li>
     <li><strong>Text-to-speech audio:</strong> speech is generated on your device by its built-in text-to-speech engine. <strong>On Android</strong>, this is the system engine (such as Google Text-to-Speech), and Pagelark only picks voices that the engine reports as working offline. <strong>On iOS</strong>, Pagelark uses Apple&rsquo;s built-in voices, which run on the device. The text being read is never sent to a cloud speech service.</li>
     <li><strong>Accounts:</strong> Pagelark has no registration or login and never asks for your name, email address or password.</li>
-    <li><strong>Your library, reading progress and searches:</strong> documents, bookmarks, reading positions, favourites and the words you search for stay in the app&rsquo;s private database on your device. <strong>On iOS</strong>, so do your highlights and notes and your Listen later list. Highlights leave the app only when you share or copy them yourself, or as part of a backup you make (Section 2G).</li>
+    <li><strong>Your library, reading progress and searches:</strong> documents, reading positions, favourites and the words you search for stay in the app&rsquo;s private database on your device. <strong>On iOS</strong>, so do your highlights and notes and your Listen later list. They leave the app only when you share or copy them yourself, or as part of a backup you make (Section 2G).</li>
     <li><strong>Usage and advertising data:</strong> Pagelark contains no advertising, analytics or crash-reporting SDK. It does not read your device&rsquo;s advertising identifier, does not track you across apps or websites, and does not send usage statistics to us. The only exception is the ML Kit diagnostics on Android described in Section 2B.</li>
   </ul>
 
@@ -85,9 +113,10 @@
   <p>Like other Google SDKs, ML Kit sends Google limited technical information to monitor and improve the SDK &mdash; device model and OS version, app package name and version, a per-installation identifier, which ML Kit feature was used, and performance and error metrics. It never includes your images or text, is not used for advertising, and there is no setting to turn it off. See Google&rsquo;s <a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">ML Kit data disclosure</a>.</p>
   <p><strong>On iOS</strong>, Pagelark does not use ML Kit. Pages are read with Apple&rsquo;s Vision framework, and Tesseract with the same bundled <code>tessdata_fast</code> models handles languages Vision does not cover. A document&rsquo;s language is detected with Apple&rsquo;s Natural Language framework. All of this runs on your device; no image or text is sent anywhere.</p>
 
-  <h3>C. Crash Reports You Choose to Send</h3>
+  <h3>C. Crash Reports You Choose to Send (iOS only)</h3>
   <p><strong>On iOS</strong>, when the app crashes or freezes, iOS may give Pagelark a technical report (through Apple&rsquo;s MetricKit). Pagelark keeps it on your device. It contains stack traces and device details such as the model and iOS version, never your documents, titles or file names. Nothing is sent automatically: if you choose <em>Settings &rarr; Send diagnostic report</em>, your Mail app opens with the reports attached and you decide whether to send the email. Reports you send are used only to fix the problem and are deleted from your device once sent.</p>
   <p>Separately, if you have turned on <em>Share iPhone Analytics</em> / <em>Share With App Developers</em> in iOS Settings, Apple may share anonymous crash logs with developers through Apple&rsquo;s own systems. That is controlled by Apple&rsquo;s settings and privacy policy, not by Pagelark.</p>
+  <p><strong>On Android</strong>, Pagelark makes no crash reports. If you have chosen to share usage and diagnostics data with Google in Android Settings, Google Play may show developers anonymous crash statistics. That is controlled by Google&rsquo;s settings and privacy policy, not by Pagelark.</p>
 
   <h3 id="ai">D. On-Device AI: Summary, Ask, Study, Explain and Simplify (iOS only)</h3>
   <p>On iPhone and iPad with Apple Intelligence, Pagelark can summarize a document, answer your questions about it, make flashcards and a quiz from it, and explain or simplify a sentence you hold. The document&rsquo;s text and your questions are processed by Apple&rsquo;s on-device language model through Apple&rsquo;s Foundation Models framework, <strong>on your device</strong>. Pagelark does not send them to Apple&rsquo;s servers, to NetSoftTouch or to any cloud AI service, and the features work without an internet connection.</p>
@@ -96,7 +125,7 @@
     <li><strong>Free tries:</strong> to count the free tries of Pro features (including the AI features), Pagelark keeps a small record of how many tries have been used for each feature &mdash; numbers only, no content and no identifier &mdash; in the iOS Keychain, on this device only. It is not synced to iCloud, is not included in backups to other devices, is readable only by Pagelark, and is never sent to us. Unlike the App&rsquo;s other data, iOS may keep this record after the App is deleted, so reinstalling does not reset the free tries.</li>
     <li>Turning Apple Intelligence on or off, and downloading its model, is controlled by Apple in iOS Settings and covered by Apple&rsquo;s privacy policy, not by Pagelark.</li>
   </ul>
-  <p>The Android app has no AI features.</p>
+  <p><strong>On Android</strong>, there are no AI features. The count of free tries of the other Pro features is kept in the app&rsquo;s private storage and is deleted with the app.</p>
 
   <h3>E. Personal Voice (iOS only)</h3>
   <p>If you have created a Personal Voice in <em>Settings &rarr; Accessibility &rarr; Personal Voice</em>, Pagelark can read documents with it after you allow access when iOS asks. The voice is created, stored and used by iOS on your device; Pagelark never receives a copy of it or of your recordings, and the text it reads is not sent anywhere. It is used only for listening in the app, never in exported audio files. You can withdraw access at any time in iOS Settings.</p>
@@ -123,7 +152,7 @@
     <li><strong>Languages for translation (iOS only):</strong> downloaded by iOS from Apple, after it asks you (Section 2F).</li>
     <li><strong>ML Kit diagnostics (Android only):</strong> the technical information described in Section 2B.</li>
   </ul>
-  <p>Camera OCR, reading aloud, audio export and the AI features never use the network.</p>
+  <p>Camera OCR, reading aloud, audio export and, on iOS, the AI features never need the network.</p>
 
   <h3>Information shown to other parts of your device</h3>
   <p>These stay on your device and your own connected accessories, and are not sent to us:</p>
@@ -151,25 +180,25 @@
     <li><code>android.permission.INTERNET</code> and <code>android.permission.ACCESS_NETWORK_STATE</code>: fetching web articles you ask for, verifying Pro purchases, and the ML Kit diagnostics in Section 2B.</li>
     <li><code>android.permission.CAMERA</code>: only when you use Camera OCR. A captured page is kept temporarily in the app&rsquo;s private cache while its text is read on the device, then deleted. It is never uploaded or shared.</li>
     <li><code>android.permission.POST_NOTIFICATIONS</code> and <code>android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>: media controls in the notification drawer and on the lock screen during background playback.</li>
-    <li><code>android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING</code>: lets an audio export you started finish, with a progress notification, if you leave the app.</li>
-    <li><code>android.permission.FOREGROUND_SERVICE</code>: required by Android for the two foreground services above.</li>
+    <li><code>android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING</code> and, on Android 14 and older, <code>android.permission.FOREGROUND_SERVICE_DATA_SYNC</code>: let an audio export you started finish, with a progress notification, if you leave the app. Despite the name of the second one, nothing is synced or sent.</li>
+    <li><code>android.permission.FOREGROUND_SERVICE</code>: required by Android for the playback and the export above.</li>
     <li><code>android.permission.WAKE_LOCK</code>: keeps the device awake while audio is playing.</li>
     <li><code>android.permission.VIBRATE</code>: a short vibration to confirm that shaking the phone extended the sleep timer.</li>
     <li><code>com.android.vending.BILLING</code>: required by Google Play Billing to sell and verify Pagelark Pro.</li>
-    <li><strong>Storage / document access:</strong> Pagelark uses the Android system file picker, so you choose specific files without granting access to your whole storage.</li>
+    <li><strong>Storage / document access:</strong> Pagelark uses the Android system file picker, so you choose specific files without granting access to your whole storage. On Android 10 and later, a quote card you save goes to your <code>Pictures/Pagelark</code> folder, which needs no permission.</li>
   </ul>
 
   <h2>5. Children's Privacy (COPPA Compliance)</h2>
   <p>Pagelark is not directed at children under the age of 13 (or under 16 in the European Economic Area). We do not knowingly collect or solicit personal information from children. If you believe a child has provided us with personal information, please contact us at <a href="mailto:nguyenminhthuanvnn@gmail.com">nguyenminhthuanvnn@gmail.com</a> so we can take immediate corrective action.</p>
 
   <h2>6. Data Retention and Deletion</h2>
-  <p>Your documents, their text, your reading progress, bookmarks, highlights, notes, search history and settings are stored on your device and, if you made a backup on iOS, in the folder you chose for it. We never receive them, so we hold no copy to delete:</p>
+  <p>Your documents, their text, your reading progress, favourites, search history and settings, and on iOS your highlights, notes and AI results, are stored on your device. If you made a backup on iOS, a copy is also in the folder you chose for it. We never receive them, so we hold no copy to delete:</p>
   <ul>
-    <li>You can delete any document from the Pagelark library at any time within the app. Its highlights, notes and AI results are deleted with it.</li>
-    <li><strong>On Android</strong>, clearing the app&rsquo;s data in Android Settings or uninstalling Pagelark permanently removes all locally stored documents, reading progress and settings. Exported audio files in <code>Music/Pagelark</code> are ordinary files on your device and stay until you delete them.</li>
+    <li>You can delete any document from the Pagelark library at any time within the app. On iOS, its highlights, notes and AI results are deleted with it.</li>
+    <li><strong>On Android</strong>, clearing the app&rsquo;s data in Android Settings or uninstalling Pagelark permanently removes all locally stored documents, reading progress and settings. Exported audio files in <code>Music/Pagelark</code> and quote cards saved in <code>Pictures/Pagelark</code> are ordinary files on your device and stay until you delete them.</li>
     <li><strong>On iOS</strong>, deleting Pagelark from your iPhone or iPad removes everything it stored, including your library, reading progress, highlights and notes, AI summaries, answers and study sets, settings, kept crash reports and the audio files in its <code>Exports</code> folder. The only exceptions are the count of free tries used, which iOS may keep in the Keychain (Section 2D), and a backup you made, which stays in its folder until you delete it (Section 2G). Move any export you want to keep to another folder in the Files app first.</li>
     <li><strong>Device backups:</strong> like most apps, Pagelark&rsquo;s storage may be included when you back up your device (iCloud or a computer on iOS). Those backups are made by Apple or Google and you, are covered by their privacy policies, and are never sent to us. On Android, your documents and library are excluded from Android cloud backup.</li>
-    <li><strong>Emails you send us</strong> (feedback or a diagnostic report) are kept in our mailbox only as long as needed to answer you and fix the problem. Ask us at any time to delete them.</li>
+    <li><strong>Emails you send us</strong> (feedback or, on iOS, a diagnostic report) are kept in our mailbox only as long as needed to answer you and fix the problem. When you write to us from the app&rsquo;s Settings, the email already contains the app version, your device model and system version, your plan and, if you bought Pro, the store&rsquo;s order number. You can remove any of it before you send. Ask us at any time to delete them.</li>
   </ul>
 
   <h3>How Data Is Protected</h3>
@@ -180,7 +209,7 @@
   </ul>
 
   <h2>7. Your Privacy Rights (GDPR &amp; CCPA/CPRA)</h2>
-  <p>Depending on where you live, you may have rights to access, correct, delete or restrict the processing of your personal information, and to opt out of its sale or sharing. Pagelark does not collect, sell or share personal information: your documents and reading data exist only on your device and, if you made a backup, in the folder you chose for it, where you can view and delete them directly. If you have emailed us, you can ask us to access or delete that correspondence. You are welcome to contact us with any privacy question.</p>
+  <p>Depending on where you live, you may have rights to access, correct, delete or restrict the processing of your personal information, and to opt out of its sale or sharing. Pagelark does not collect, sell or share personal information: your documents and reading data exist only on your device and, if you made a backup on iOS, in the folder you chose for it, where you can view and delete them directly. <strong>On Android</strong>, Google receives the ML Kit diagnostics described in Section 2B; we do not receive them. If you have emailed us, you can ask us to access or delete that correspondence. You are welcome to contact us with any privacy question.</p>
 
   <h2>8. Changes to This Privacy Policy</h2>
   <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date. We encourage you to review this page periodically.</p>
@@ -199,15 +228,17 @@
   <div lang="vi">
     <p>Đây là bản tóm tắt cho tiện đọc. Nếu có khác biệt, bản tiếng Anh ở trên là bản chính thức.</p>
     <ul>
+      <li><strong>App Android và app iPhone/iPad là hai app khác nhau, tính năng không giống nhau.</strong> Mục ghi &ldquo;chỉ iOS&rdquo; không có trong app Android. Hiện app Android không có: AI, Personal Voice, tra từ và dịch câu, sao lưu Thư viện, tô sáng và ghi chú, Nghe sau, widget, Siri, nhắc ôn thẻ và nhắc hết hạn dùng thử.</li>
       <li><strong>Không quảng cáo, không phân tích, không theo dõi, không tài khoản người dùng.</strong> Trên iOS, app không thu thập dữ liệu. Trên Android, chỉ có thông tin kỹ thuật mà Google ML Kit gửi về Google (mẫu máy, phiên bản, mã cài đặt, số liệu hiệu năng), không bao giờ gồm tài liệu, ảnh hay chữ của bạn.</li>
       <li><strong>AI trên máy (chỉ iOS):</strong> tóm tắt, hỏi đáp và thẻ học/trắc nghiệm chạy bằng Apple Intelligence ngay trên iPhone/iPad, không gửi lên cloud AI nào. App còn giải thích hoặc viết lại dễ hiểu một câu bạn chọn, cũng ngay trên máy. Kết quả lưu trong app, xóa khi xóa tài liệu hoặc xóa app. Số lượt dùng thử miễn phí (chỉ là con số) được lưu trong Keychain của máy và có thể còn lại sau khi xóa app. App Android không có tính năng AI.</li>
-      <li><strong>Tài liệu của bạn không rời khỏi máy, trừ khi bạn tự sao lưu.</strong> Mở file (PDF, EPUB, DOCX, TXT), nhận dạng chữ khi chụp trang, đọc bằng giọng nói và xuất file âm thanh đều chạy trên thiết bị. Nội dung tài liệu không bao giờ bị tải lên máy chủ.</li>
+      <li><strong>Tài liệu của bạn không rời khỏi máy, trừ khi bạn tự sao lưu (chỉ iOS).</strong> Mở file (PDF, EPUB, DOCX, TXT), nhận dạng chữ khi chụp trang, đọc bằng giọng nói và xuất file âm thanh đều chạy trên thiết bị. Nội dung tài liệu không bao giờ bị tải lên máy chủ.</li>
       <li><strong>Sao lưu (chỉ iOS, mặc định tắt):</strong> nếu bạn bật, app giữ một bản sao Thư viện (tài liệu, chỗ đang đọc, phần tô sáng, ghi chú, tóm tắt, thẻ ghi nhớ, hỏi đáp) trong thư mục bạn chọn, ví dụ trong iCloud Drive hoặc ổ USB. Chúng tôi không có máy chủ và không xem được. Bản sao lưu không được mã hóa: ai mở được thư mục đó đều đọc được. Bạn tắt hoặc xóa bản sao lưu trong <em>Cài đặt &rarr; Sao lưu</em>. Xóa app không xóa bản sao lưu.</li>
       <li><strong>Tra từ và dịch câu (chỉ iOS):</strong> dùng từ điển và bộ dịch của Apple ngay trên máy, không gửi chữ đi đâu. Lần đầu dịch sang một ngôn ngữ, iOS hỏi rồi mới tải ngôn ngữ đó từ Apple.</li>
-      <li><strong>Kết nối mạng:</strong> app hoạt động offline. Chỉ kết nối khi bạn nhập một bài báo từ link (kết nối thẳng tới trang web đó), khi iOS tải ngôn ngữ để dịch, và khi mua, khôi phục gói Pro qua Google Play hoặc App Store.</li>
+      <li><strong>Kết nối mạng:</strong> app hoạt động offline. Chỉ kết nối khi bạn nhập một bài báo từ link (kết nối thẳng tới trang web đó), khi mua hoặc khôi phục gói Pro qua Google Play hoặc App Store, và trên iOS khi hệ thống tải ngôn ngữ để dịch. Trên Android còn có thông tin kỹ thuật của Google ML Kit nói ở trên.</li>
       <li><strong>Báo cáo lỗi (iOS):</strong> báo cáo lỗi hoặc treo do iOS cung cấp được giữ trên máy, chỉ có thông tin kỹ thuật. Chỉ gửi khi bạn chọn <em>Settings &rarr; Send diagnostic report</em> và tự bấm gửi email.</li>
       <li><strong>Thanh toán:</strong> Google Play (Android) hoặc App Store (iOS) xử lý toàn bộ thanh toán. Chúng tôi chỉ biết bạn có Pro hay không.</li>
       <li><strong>Quyền trên iOS:</strong> camera (chỉ khi chụp trang; ảnh được đọc trên máy rồi xóa ngay), thêm vào Ảnh (chỉ khi lưu thẻ trích dẫn), Personal Voice (chỉ khi bạn chọn đọc bằng giọng của mình) và thông báo (hỏi một lần, khi bạn bắt đầu dùng thử Pro để nhắc 2 ngày trước khi hết hạn, hoặc khi bạn bật nhắc ôn thẻ; lịch nhắc nằm trên máy và không ghi tên tài liệu). App không bao giờ hỏi quyền theo dõi.</li>
+      <li><strong>Quyền trên Android:</strong> camera (chỉ khi chụp trang; ảnh được đọc trên máy rồi xóa) và thông báo (nút điều khiển khi đang nghe, tiến độ khi xuất file âm thanh). Mở tài liệu bằng trình chọn file của Android nên không cần quyền truy cập bộ nhớ.</li>
       <li><strong>Xóa dữ liệu:</strong> xóa app là xóa toàn bộ thư viện, tiến độ đọc, cài đặt và báo cáo lỗi đã lưu (trên iOS gồm cả thư mục <code>Exports</code>).</li>
       <li><strong>Liên hệ:</strong> <a href="mailto:nguyenminhthuanvnn@gmail.com">nguyenminhthuanvnn@gmail.com</a></li>
     </ul>

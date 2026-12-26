@@ -42,6 +42,10 @@
     font-size: 0.95rem;
   }
   .note strong { color: var(--fg); }
+  .apps { overflow-x: auto; margin: 16px 0; }
+  .apps table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+  .apps th, .apps td { text-align: left; vertical-align: top; padding: 9px 8px; border-bottom: 1px solid var(--border); }
+  .apps td { color: var(--muted); }
   footer {
     margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
     color: var(--muted); font-size: 0.9rem;
@@ -57,11 +61,25 @@
   <header>
     <h1>Terms of Use</h1>
     <p class="tag">Terms and conditions governing the use of Pagelark.</p>
-    <p class="meta">Effective date: December 26, 2026 &middot; Application: <strong>Pagelark</strong> for Android and iOS (<code>com.pagelark.reader</code>) &middot; Developer: <strong>NetSoftTouch</strong> (Nguyen Minh Thuan)</p>
+    <p class="meta">Effective date: December 27, 2026 &middot; Application: <strong>Pagelark</strong> for Android and iOS (<code>com.pagelark.reader</code>) &middot; Developer: <strong>NetSoftTouch</strong> (Nguyen Minh Thuan)</p>
   </header>
 
   <h2>1. Acceptance of Terms</h2>
   <p>By downloading, installing, or using Pagelark (&ldquo;the App&rdquo;), provided by NetSoftTouch (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), you agree to be bound by these Terms of Use. If you do not agree with any part of these terms, please do not download, install, or use the App.</p>
+  <h3 id="apps">1.1 The Android app and the iPhone and iPad app are different</h3>
+  <p>These Terms cover two apps that share the name Pagelark: the <strong>Android app</strong> (Google Play) and the <strong>iPhone and iPad app</strong> (the App Store). They do not have the same features. Text marked <strong>On Android</strong> applies only to the Android app, and text marked <strong>On iOS</strong> or <strong>iOS only</strong> applies only to the iPhone and iPad app. Everything else applies to both.</p>
+  <div class="apps">
+    <table>
+      <tr><th></th><th>Android app</th><th>iPhone and iPad app</th></tr>
+      <tr><th>Purchases</th><td>Google Play, for one Google account (Section 4)</td><td>App Store, with your Apple Account (Section 4)</td></tr>
+      <tr><th>Apple&rsquo;s Standard EULA</th><td>Does not apply</td><td>Applies (Section 2.1)</td></tr>
+      <tr><th>AI features</th><td>Not in the app, and not part of Pro</td><td>On supported devices (Section 6)</td></tr>
+      <tr><th>Looking up and translating</th><td>Not in the app</td><td>Available (Section 6.1)</td></tr>
+      <tr><th>Backup of your library</th><td>Not in the app</td><td>Available (Section 6.2)</td></tr>
+      <tr><th>Reading with your Personal Voice</th><td>Not in the app</td><td>Available (Section 3)</td></tr>
+    </table>
+  </div>
+  <p>The features you get, free or with Pagelark Pro, are those of the app and version you installed. A feature described for one app is not a promise that the other app has it or will have it.</p>
 
   <h2>2. License and Scope of Use</h2>
   <p>We grant you a personal, revocable, non-exclusive, non-transferable, limited license to download, install, and use Pagelark on Android devices, or on iPhone and iPad devices, that you own or control. This license is granted strictly in accordance with these Terms and with the terms of the store you obtained the App from: the Google Play Terms of Service, or the Apple Media Services Terms and Conditions.</p>
@@ -83,14 +101,15 @@
   <p><strong>App Intellectual Property:</strong> All rights, title, and interest in and to the Pagelark software, design, interface, code, and documentation (excluding open-source components and your user content) are and will remain the exclusive property of NetSoftTouch.</p>
 
   <h2>4. Subscriptions and In-App Purchases (Pagelark Pro)</h2>
-  <p>Pagelark Pro is offered as auto-renewing subscriptions (such as monthly or yearly), which may include a free trial, and as a one-time lifetime purchase. The plans, prices and trial length on offer are shown in the App before you buy.</p>
+  <p>Pagelark Pro is offered as auto-renewing subscriptions (such as monthly or yearly), which may include a free trial, and as a one-time lifetime purchase. The plans, prices and trial length on offer, and what Pro unlocks, can differ between the Android app and the iPhone and iPad app. They are shown in the App before you buy.</p>
   <ul>
     <li><strong>Payment Processing:</strong> All in-app purchases and subscriptions for Pagelark Pro are processed by the store you installed the App from. <strong>On Android</strong>, that is Google Play Billing. <strong>On iOS</strong>, it is the App Store, and payment is charged to your Apple Account when you confirm the purchase. Pricing is displayed in your local currency before you confirm.</li>
-    <li><strong>Subscriptions &amp; Auto-Renewal:</strong> A subscription renews automatically at the end of each billing period, at the same price and for the same period, unless auto-renewal is turned off at least 24 hours before the end of the current period. Your account is charged for the renewal within the 24 hours before the current period ends.</li>
-    <li><strong>Free Trials:</strong> If a plan includes a free trial, the subscription starts and you are charged when the trial ends, unless you cancel at least 24 hours before it ends. On iOS, any unused part of a free trial is forfeited when you purchase a subscription. If you allow notifications, the iOS App reminds you two days before a free trial ends; the reminder is a courtesy, and the renewal does not depend on it.</li>
+    <li><strong>Subscriptions &amp; Auto-Renewal:</strong> A subscription renews automatically at the end of each billing period, at the same price and for the same period, until you cancel it. <strong>On Android</strong>, cancel in Google Play before the current period ends. Google Play charges the renewal at the start of the next period, and may place a hold for the amount on your payment method before that. <strong>On iOS</strong>, turn off auto-renewal at least 24 hours before the end of the current period. Your Apple Account is charged for the renewal within the 24 hours before the current period ends.</li>
+    <li><strong>Free Trials:</strong> If a plan includes a free trial, the subscription starts and you are charged when the trial ends, unless you cancel in time. <strong>On Android</strong>, cancel in Google Play before the trial ends. The Android App does not remind you. <strong>On iOS</strong>, cancel at least 24 hours before the trial ends. Any unused part of a free trial is forfeited when you purchase a subscription. If you allow notifications, the iOS App reminds you two days before a free trial ends; the reminder is a courtesy, and the renewal does not depend on it.</li>
     <li><strong>Changing Plans:</strong> Switching from a subscription to a longer one (for example, monthly to yearly) takes effect right away; the store ends the current plan and refunds or credits the unused part. Buying the lifetime purchase does not cancel an active subscription: cancel it in your store account so it does not renew.</li>
     <li><strong>Managing &amp; Cancelling Subscriptions:</strong> You can manage or cancel your subscription at any time in your store account. <strong>On Android</strong>, go to <em>Google Play Store &rarr; Profile &rarr; Payments &amp; subscriptions &rarr; Subscriptions</em>. <strong>On iOS</strong>, go to <em>Settings &rarr; [your name] &rarr; Subscriptions</em>, or use the Manage subscription link on the App&rsquo;s Pro screen. Cancelling stops the next renewal, and Pro stays active until the end of the period you have paid for. Deleting the App does not cancel a subscription.</li>
     <li><strong>Restoring Purchases:</strong> Pro is tied to your Google or Apple account, not to the device. On a new device, or after reinstalling, use <em>Restore purchases</em> on the App&rsquo;s Pro screen.</li>
+    <li><strong>Android and iOS Are Separate:</strong> Pro bought in the Android app does not unlock Pro in the iPhone and iPad app, and Pro bought in the iPhone and iPad app does not unlock Pro in the Android app. Google Play and the App Store do not share purchases with each other, so to use Pro on both you need to buy it in both.</li>
     <li><strong>One Account per Purchase:</strong> <strong>On Android</strong>, a purchase of Pro, including the lifetime purchase, is for one Google account, on every Android device signed in to it. Google Play does not share in-app purchases through Family Library, so each family member needs their own purchase. <strong>On iOS</strong>, a purchase can be shared through Apple&rsquo;s Family Sharing only where the App Store offers it for that purchase.</li>
     <li><strong>Refunds:</strong> Refunds are handled by the store, not by NetSoftTouch. On Android, they follow the Google Play Refund Policies. On iOS, you can request one from Apple at <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</li>
   </ul>
@@ -119,7 +138,7 @@
   <p>These permissions apply to modification and debugging for your own use. They are not a licence to redistribute the App or a modified version of it, to remove or alter attribution or licence notices, or to redistribute the proprietary parts of the App — the Pagelark code, design and assets described in Section 3 — and they do not affect the restrictions in Section 5 that Section 5.1 does not expressly override.</p>
 
   <h2 id="ai">6. AI Features: Summaries, Answers, Study Sets and Explanations (iOS only)</h2>
-  <p>On iPhone and iPad, Pagelark offers <strong>Summary</strong> (an overview and key points of a document), <strong>Ask</strong> (answers to your questions about a document, with links to the places in it they came from), <strong>Study</strong> (flashcards and a short quiz made from a document), and <strong>Explain</strong> and <strong>Simplify</strong> (a sentence you hold, explained or said in simpler words). The Android app does not have these features.</p>
+  <p>On iPhone and iPad, Pagelark offers <strong>Summary</strong> (an overview and key points of a document), <strong>Ask</strong> (answers to your questions about a document, with links to the places in it they came from), <strong>Study</strong> (flashcards and a short quiz made from a document), and <strong>Explain</strong> and <strong>Simplify</strong> (a sentence you hold, explained or said in simpler words). The Android app does not have these features, and Pagelark Pro on Android does not include them.</p>
   <ul>
     <li><strong>How they work:</strong> the text is generated by Apple&rsquo;s on-device language model (Apple Intelligence), on your device. Pagelark then checks each key point, answer, card and quiz question against the document&rsquo;s own text and leaves out what it cannot find there. An explanation or a simplified sentence is written in the model&rsquo;s own words and is not checked against the document in this way.</li>
     <li><strong>AI output can be wrong.</strong> Even after that check, a summary, answer, flashcard, quiz question, explanation or simplified sentence can be <strong>incomplete, inaccurate or misleading</strong>: it may leave out important points, misread tables, numbers, names or dates, mix up separate parts of the document, state something the document does not say, or give a quiz answer that is wrong. A place linked to an answer shows where Pagelark found related words, which may not be the passage that supports the answer.</li>
