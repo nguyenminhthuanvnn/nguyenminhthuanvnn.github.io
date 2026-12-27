@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to convert, compress and cut videos and make ringtones on Android — NeoVid guide</title>
+<meta name="description" content="Step by step on Android: turn a video into MP3, change MKV, AVI, MOV or WEBM to MP4, make a video smaller, cut and join clips, make a GIF, and make a ringtone from a song. Done on the phone, without uploading.">
+<link rel="canonical" href="https://nguyenminhthuanvnn.github.io/neovid-converter/android/guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to convert, compress and cut videos and make ringtones on Android — NeoVid guide">
+<meta property="og:description" content="Step by step on Android: turn a video into MP3, change MKV, AVI, MOV or WEBM to MP4, make a video smaller, cut and join clips, make a GIF, and make a ringtone from a song. Done on the phone, without uploading.">
+<meta property="og:url" content="https://nguyenminhthuanvnn.github.io/neovid-converter/android/guide.html">
+<meta property="og:image" content="https://nguyenminhthuanvnn.github.io/neovid-converter/android/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e3e6ea;
+    --fg: #16191d; --muted: #5c636d; --accent: #1a56db;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101317; --surface: #171b21; --border: #272d36;
+      --fg: #e9ecf1; --muted: #9aa3af; --accent: #7aa2f7;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
+  .back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin: 24px 0 36px; }
+  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .brand img { width: 72px; height: 72px; border-radius: 16px; flex: none; }
+  h1 { font-size: 1.9rem; margin: 0; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 2px 0 0; font-size: 1rem; }
+  h2 { font-size: 1.15rem; margin: 40px 0 12px; letter-spacing: -0.01em; }
+  h3 { font-size: 0.8rem; margin: 22px 0 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .tag { color: var(--fg); margin: 0; font-size: 1.05rem; }
+  .meta { color: var(--muted); font-size: 0.88rem; margin-top: 14px; }
+  a { color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .item {
+    border: 1px solid var(--border); background: var(--surface);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .item strong { display: block; font-size: 0.95rem; font-weight: 600; }
+  .item span { color: var(--muted); font-size: 0.88rem; }
+  ul { padding-left: 20px; color: var(--muted); }
+  li { margin: 6px 0; }
+  li strong { color: var(--fg); }
+  .note {
+    border-left: 3px solid var(--accent); background: var(--surface);
+    padding: 12px 16px; margin: 24px 0; border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-weight: 600; }
+  td { color: var(--muted); }
+  .badge { display: inline-block; margin: 8px 0 0 -12px; line-height: 0; }
+  .badge img { height: 74px; width: auto; }
+  .shots {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -20px 8px; padding: 0 20px 12px;
+  }
+  .shots img {
+    flex: none; width: 230px; height: auto; aspect-ratio: 9 / 16;
+    border-radius: 18px; border: 1px solid var(--border); scroll-snap-align: start;
+  }
+  .end { text-align: center; margin-top: 48px; }
+  footer {
+    margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.9rem;
+  }
+  footer a { margin-right: 16px; }
+  h3.q { text-transform: none; letter-spacing: 0; color: var(--fg); font-size: 1rem; margin: 22px 0 4px; }
+  p.a { color: var(--muted); margin: 0; }
+  ol { padding-left: 22px; color: var(--muted); }
+  ol strong, p.a strong { color: var(--fg); }
+  .toc { columns: 2; column-gap: 28px; }
+  @media (max-width: 560px) { .toc { columns: 1; } }
+  h2.q { font-size: 1.15rem; margin: 44px 0 8px; scroll-margin-top: 16px; }
+  h3.q { text-transform: none; letter-spacing: 0; color: var(--fg); font-size: 1rem; margin: 22px 0 4px; }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I turn a video into an MP3 on Android?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open Video to audio in NeoVid Converter, choose the video, pick MP3 and a bitrate, and start. The sound is taken out of the video on your phone; nothing is uploaded."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I change MKV, AVI, MOV or WEBM to MP4?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open Video converter, choose the video, pick MP4 and start. MP4 plays on nearly every phone, TV and computer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I make a video smaller to send it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open Video compressor, choose the video and pick a quality. The estimated size of each one is shown before you start, so you can choose one that fits."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I cut a part out of a video?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open Video cutter, set where the part starts and ends, and save it as a new video. The original stays as it is."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I make a ringtone from a song?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cut the part you like in the Audio cutter, then set it as your ringtone, alarm or notification tone, or as the ringtone of one contact."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I join several videos or songs into one?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open the video Merger or the audio Merger, add the files, put them in order and start."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I turn a video into a GIF?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open GIF, choose a short part of the video, pick a size and start."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="./">&larr; NeoVid Converter for Android</a>
+
+  <header>
+    <h1>How to convert videos and audio on Android</h1>
+    <p class="tag" style="margin-top:12px">Short steps for NeoVid Converter for Android. The work is done on your phone, without uploading your files and without an account.</p>
+    <p class="meta">By NetSoftTouch &middot; NeoVid Converter 1.1 &middot; Updated December 27, 2026</p>
+    <p class="meta">These steps are for the Android app. <a href="../">NeoVid for iPhone and iPad</a> is a separate app.</p>
+  </header>
+
+  <h2>Before you start</h2>
+  <ul>
+    <li>Install NeoVid Converter from <a href="https://play.google.com/store/apps/details?id=com.neovid.converter">Google Play</a>. It needs Android 7.0 or later.</li>
+    <li>The free version has ads and a daily limit: 3 conversions on your first day, then 1 a day. An optional ad adds 2 more, up to 3 times a day. Pro removes both.</li>
+    <li>Convert only files you have the right to use.</li>
+  </ul>
+
+  <h2>On this page</h2>
+  <ul class="toc">
+    <li><a href="#mp3">How do I turn a video into an MP3 on Android?</a></li>
+    <li><a href="#format">How do I change MKV, AVI, MOV or WEBM to MP4?</a></li>
+    <li><a href="#compress">How do I make a video smaller to send it?</a></li>
+    <li><a href="#cut">How do I cut a part out of a video?</a></li>
+    <li><a href="#ringtone">How do I make a ringtone from a song?</a></li>
+    <li><a href="#merge">How do I join several videos or songs into one?</a></li>
+    <li><a href="#gif">How do I turn a video into a GIF?</a></li>
+  </ul>
+
+  <h2 class="q" id="mp3">How do I turn a video into an MP3 on Android?</h2>
+  <p>Open Video to audio in NeoVid Converter, choose the video, pick MP3 and a bitrate, and start. The sound is taken out of the video on your phone; nothing is uploaded.</p>
+  <ol>
+    <li>On <strong>Home</strong>, tap <strong>Video to audio</strong> and choose a video.</li>
+    <li>To keep only a part of it, move the start and the end.</li>
+    <li>Choose <strong>MP3</strong> and a bitrate. 192 kbps is a good choice for music; speech is fine with less. 320 kbps is part of Pro.</li>
+    <li>Tap <strong>Extract audio</strong>. The file is saved in <strong>Music/NeoVidConverter</strong> and in the <strong>Library</strong> of the app.</li>
+  </ol>
+  <p class="a">A higher bitrate than the video had makes a larger file, not a better sound.</p>
+
+  <h2 class="q" id="format">How do I change MKV, AVI, MOV or WEBM to MP4?</h2>
+  <p>Open Video converter, choose the video, pick MP4 and start. MP4 plays on nearly every phone, TV and computer.</p>
+  <ol>
+    <li>On <strong>Home</strong>, tap <strong>Video converter</strong> and choose the video. You can also share it to NeoVid from another app.</li>
+    <li>Under <strong>Target container</strong>, choose <strong>MP4</strong>. MKV, AVI, MOV and WEBM are there too.</li>
+    <li>Keep <strong>Same as source</strong> for the resolution, or choose a smaller one.</li>
+    <li>Tap <strong>Start conversion</strong>. You can leave the app; a notification shows the progress.</li>
+  </ol>
+  <p class="a">A long 4K video takes time and warms up the phone. Keep it on the charger, or choose 1080p.</p>
+
+  <h2 class="q" id="compress">How do I make a video smaller to send it?</h2>
+  <p>Open Video compressor, choose the video and pick a quality. The estimated size of each one is shown before you start, so you can choose one that fits.</p>
+  <ol>
+    <li>On <strong>Home</strong>, tap <strong>Compress</strong> and choose the video.</li>
+    <li>Compare the estimated sizes of <strong>Low</strong>, <strong>Medium</strong> and <strong>High</strong>. Lower quality gives a smaller file.</li>
+    <li>If it is still too large, choose a smaller resolution such as 720p, or cut the video first.</li>
+    <li>Tap <strong>Start compression</strong>. The original video is not changed.</li>
+  </ol>
+  <p class="a">The estimate can be a little off, because it depends on how much moves in the picture.</p>
+
+  <h2 class="q" id="cut">How do I cut a part out of a video?</h2>
+  <p>Open Video cutter, set where the part starts and ends, and save it as a new video. The original stays as it is.</p>
+  <ol>
+    <li>On <strong>Home</strong>, tap <strong>Video cutter</strong> and choose the video.</li>
+    <li>Drag the two handles, or use the buttons to move by 0.1 seconds.</li>
+    <li>Play the part to check it, then tap <strong>Start cutting</strong>.</li>
+  </ol>
+  <p class="a">To put several parts together, cut them one by one and join them in the Merger.</p>
+
+  <h2 class="q" id="ringtone">How do I make a ringtone from a song?</h2>
+  <p>Cut the part you like in the Audio cutter, then set it as your ringtone, alarm or notification tone, or as the ringtone of one contact.</p>
+  <ol>
+    <li>On <strong>Home</strong>, open the audio <strong>Cutter</strong> and choose a song that is stored on your phone.</li>
+    <li>Choose about 30 seconds, and add a fade in and a fade out if you like.</li>
+    <li>Save it, then set it as a tone. The first time, Android asks you to allow the app to change system settings.</li>
+    <li>For one person only, use <strong>Contact ringtone</strong> on <strong>Home</strong> and choose the contact.</li>
+  </ol>
+  <p class="a">To get your old tone back, open <strong>Settings</strong>, then <strong>System sounds</strong>, and tap <strong>Restore</strong>.</p>
+  <p class="a">Songs from a streaming app are locked to that app and cannot be used.</p>
+
+  <h2 class="q" id="merge">How do I join several videos or songs into one?</h2>
+  <p>Open the video Merger or the audio Merger, add the files, put them in order and start.</p>
+  <ol>
+    <li>On <strong>Home</strong>, tap <strong>Merger</strong> under Video tools or Audio tools.</li>
+    <li>Add the files and put them in the right order.</li>
+    <li>For songs, you can trim each track and add a crossfade.</li>
+    <li>Start merging. The result is one new file.</li>
+  </ol>
+  <p class="a">Clips with different shapes, such as one upright and one wide, are fitted into one frame.</p>
+
+  <h2 class="q" id="gif">How do I turn a video into a GIF?</h2>
+  <p>Open GIF, choose a short part of the video, pick a size and start.</p>
+  <ol>
+    <li>On <strong>Home</strong>, tap <strong>GIF</strong> and choose the video.</li>
+    <li>Choose a few seconds. GIF files grow quickly.</li>
+    <li>Pick a size such as 480p or 360p and tap <strong>Start export</strong>.</li>
+  </ol>
+
+  <p>More about formats, Pro and permissions is in the <a href="./#faq">questions and answers</a>. Something missing or unclear? Write to <a href="mailto:nguyenminhthuanvnn@gmail.com?subject=NeoVid%20Converter%20for%20Android%20guide">nguyenminhthuanvnn@gmail.com</a>.</p>
+
+  <footer>
+    <a href="../../">NetSoftTouch</a>
+    <a href="https://nguyenminhthuanvnn.github.io/netsofttouch/privacy.html">Privacy Policy</a>
+    <a href="https://nguyenminhthuanvnn.github.io/netsofttouch/terms.html">Terms of Use</a>
+    <a href="../">NeoVid for iPhone and iPad</a>
+    <div style="margin-top:14px">&copy; 2026 NetSoftTouch</div>
+    <div style="margin-top:6px">Google Play and the Google Play logo are trademarks of Google LLC.</div>
+  </footer>
+
+</div>
+</body>
+</html>

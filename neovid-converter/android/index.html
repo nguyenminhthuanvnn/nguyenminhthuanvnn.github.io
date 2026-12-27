@@ -3,9 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeoVid Converter for Android — NetSoftTouch</title>
-<meta name="description" content="NeoVid Converter is an on-device video and audio converter for Android by NetSoftTouch. Convert, compress, trim, merge and extract audio without uploading your files.">
+<title>NeoVid Converter for Android — video to MP3, video converter and compressor</title>
+<meta name="description" content="Turn a video into MP3, convert MP4, MKV, AVI, MOV and WEBM, make big videos smaller, cut, merge, and make ringtones on Android. Files are converted on your phone and never uploaded.">
 <link rel="canonical" href="https://nguyenminhthuanvnn.github.io/neovid-converter/android/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NeoVid Converter for Android — video to MP3, video converter and compressor">
+<meta property="og:description" content="Turn a video into MP3, convert MP4, MKV, AVI, MOV and WEBM, make big videos smaller, cut, merge, and make ringtones on Android. Files are converted on your phone and never uploaded.">
+<meta property="og:url" content="https://nguyenminhthuanvnn.github.io/neovid-converter/android/">
+<meta property="og:image" content="https://nguyenminhthuanvnn.github.io/neovid-converter/android/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
 <style>
   :root {
     --bg: #ffffff; --surface: #f6f7f9; --border: #e3e6ea;
@@ -26,9 +34,13 @@
   .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
   .back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
   header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin: 24px 0 36px; }
-  h1 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .brand img { width: 72px; height: 72px; border-radius: 16px; flex: none; }
+  h1 { font-size: 1.9rem; margin: 0; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 2px 0 0; font-size: 1rem; }
   h2 { font-size: 1.15rem; margin: 40px 0 12px; letter-spacing: -0.01em; }
-  .tag { color: var(--muted); margin: 0; }
+  h3 { font-size: 0.8rem; margin: 22px 0 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .tag { color: var(--fg); margin: 0; font-size: 1.05rem; }
   .meta { color: var(--muted); font-size: 0.88rem; margin-top: 14px; }
   a { color: var(--accent); }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
@@ -40,16 +52,169 @@
   .item span { color: var(--muted); font-size: 0.88rem; }
   ul { padding-left: 20px; color: var(--muted); }
   li { margin: 6px 0; }
+  li strong { color: var(--fg); }
   .note {
-    border-left: 3px solid var(--border); padding: 2px 0 2px 16px;
-    color: var(--muted); font-size: 0.94rem;
+    border-left: 3px solid var(--accent); background: var(--surface);
+    padding: 12px 16px; margin: 24px 0; border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
   }
+  table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-weight: 600; }
+  td { color: var(--muted); }
+  .badge { display: inline-block; margin: 8px 0 0 -12px; line-height: 0; }
+  .badge img { height: 74px; width: auto; }
+  .shots {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -20px 8px; padding: 0 20px 12px;
+  }
+  .shots img {
+    flex: none; width: 230px; height: auto; aspect-ratio: 9 / 16;
+    border-radius: 18px; border: 1px solid var(--border); scroll-snap-align: start;
+  }
+  .end { text-align: center; margin-top: 48px; }
   footer {
     margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
     color: var(--muted); font-size: 0.9rem;
   }
   footer a { margin-right: 16px; }
+  h3.q { text-transform: none; letter-spacing: 0; color: var(--fg); font-size: 1rem; margin: 22px 0 4px; }
+  p.a { color: var(--muted); margin: 0; }
+  ol { padding-left: 22px; color: var(--muted); }
+  ol strong, p.a strong { color: var(--fg); }
+  .toc { columns: 2; column-gap: 28px; }
+  @media (max-width: 560px) { .toc { columns: 1; } }
+  h2.q { font-size: 1.15rem; margin: 44px 0 8px; scroll-margin-top: 16px; }
+  h3.q { text-transform: none; letter-spacing: 0; color: var(--fg); font-size: 1rem; margin: 22px 0 4px; }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "NeoVid: Video Converter & MP3",
+ "alternateName": "NeoVid Converter for Android",
+ "url": "https://nguyenminhthuanvnn.github.io/neovid-converter/android/",
+ "applicationCategory": "MultimediaApplication",
+ "operatingSystem": "Android 7.0 or later",
+ "downloadUrl": "https://play.google.com/store/apps/details?id=com.neovid.converter",
+ "image": "https://nguyenminhthuanvnn.github.io/neovid-converter/icon.png",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD",
+  "description": "Free to download, with ads and a daily limit; optional Pro subscription or one-time purchase in the app"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Nguyen Minh Thuan",
+  "brand": {
+   "@type": "Brand",
+   "name": "NetSoftTouch"
+  }
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "NetSoftTouch",
+  "url": "https://nguyenminhthuanvnn.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I turn a video into an MP3 on Android?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open Video to audio in NeoVid Converter, choose the video, pick the part you want, then MP3 and a bitrate. The audio is taken out of the video on your phone. AAC, WAV, FLAC, OGG and WMA work too."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are my videos uploaded anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Files are converted on your phone with FFmpeg and are never uploaded. The free version does show ads from Google AdMob, and the app uses Firebase for usage statistics and crash reports. File names and the content of your files are not part of them."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which formats can it convert?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Video: MP4, MKV, AVI, MOV and WEBM. Audio: MP3, AAC (M4A), WAV, OGG and WMA, and FLAC. In the Audio converter, FLAC needs Pro or an optional ad."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I make a video smaller?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open the Video compressor, choose the video and pick Low, Medium or High. The estimated size of each is shown before you start. Ultra, the highest quality, is part of Pro and makes larger files than High."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I set a ringtone for one contact?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Cut the part of the song you want, then use Contact ringtone and choose the person. The app asks for access to your contacts only for this, and explains why first. Your contacts stay on your phone."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is NeoVid Converter free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, with ads and a daily limit: 3 conversions on your first day, then 1 a day. An optional ad adds 2 more, up to 3 times a day. Pro, monthly or as a one-time Lifetime purchase, removes the limit and the ads."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do conversions need an internet connection?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The work is done on your phone. The app goes online for ads in the free version, for usage statistics and crash reports, and to buy or restore Pro through Google Play."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I leave the app while it converts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. A conversion goes on in the background, with its progress in a notification. Android limits how long an app may work in the background each day; if a very long conversion is stopped by that limit, the app tells you and lets you try again."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where are the converted files?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In the Library inside the app, and on your phone in Music/NeoVidConverter for audio and Movies/NeoVidConverter for video. They stay there if you remove the app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which languages is the app in?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "English, Arabic, French, German, Hindi, Indonesian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish and Vietnamese."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this the same app as NeoVid for iPhone and iPad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. They are two separate apps by the same developer and do not have the same features. This page describes the Android app only. Pro bought in one app does not unlock Pro in the other."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -57,30 +222,103 @@
   <a class="back" href="../../">&larr; NetSoftTouch</a>
 
   <header>
-    <h1>NeoVid Converter for Android</h1>
-    <p class="tag">A video and audio converter for Android that runs entirely on your device. Your files are never uploaded, and no account is required.</p>
-    <p class="meta">By NetSoftTouch &middot; Package <code>com.neovid.converter</code></p>
+    <div class="brand">
+      <img src="../icon.png" alt="NeoVid Converter app icon" width="72" height="72">
+      <div>
+        <h1>NeoVid Converter for Android</h1>
+        <p class="sub">Video converter &amp; MP3</p>
+      </div>
+    </div>
+    <p class="tag">Turn videos into MP3, change video and audio formats, make big videos smaller, cut and merge clips, and make ringtones. Everything is converted on your phone: your files are never uploaded, and no account is needed.</p>
+    <p class="meta">By NetSoftTouch &middot; Android 7.0 or later &middot; Package <code>com.neovid.converter</code></p>
+    <p class="meta"><strong>On iPhone or iPad?</strong> This page is about the Android app. NeoVid for iPhone and iPad is a separate app with different features and <a href="../">its own page</a>.</p>
+    <a class="badge" href="https://play.google.com/store/apps/details?id=com.neovid.converter"><img src="./img/google-play-badge.png" width="191" height="74" alt="Get it on Google Play"></a>
   </header>
 
-  <h2>What it does</h2>
-  <div class="grid">
-    <div class="item"><strong>Convert video</strong><span>Between common formats and codecs</span></div>
-    <div class="item"><strong>Compress video</strong><span>Smaller files at a chosen quality</span></div>
-    <div class="item"><strong>Trim &amp; merge</strong><span>Cut clips or join several together</span></div>
-    <div class="item"><strong>Change speed</strong><span>Speed up or slow down video and audio</span></div>
-    <div class="item"><strong>Video to GIF</strong><span>Turn a clip into an animated GIF</span></div>
-    <div class="item"><strong>Extract audio</strong><span>Pull the soundtrack out of a video</span></div>
-    <div class="item"><strong>Audio tools</strong><span>Convert, cut, merge and mix audio</span></div>
-    <div class="item"><strong>Batch processing</strong><span>Queue several files at once</span></div>
+  <div class="shots" aria-label="Screenshots">
+    <img src="./img/01_video_to_mp3.webp" width="720" height="1280" alt="Turn videos into MP3: pick the part you want, then the format and bitrate">
+    <img src="./img/02_video_compressor.webp" width="720" height="1280" alt="Make big videos smaller: see the estimated size of each quality before you start">
+    <img src="./img/03_video_cutter.webp" width="720" height="1280" loading="lazy" alt="Keep only the part you need: set the start and end in 0.1-second steps">
+    <img src="./img/04_audio_converter.webp" width="720" height="1280" loading="lazy" alt="Convert between audio formats: MP3, AAC, WAV, OGG and WMA. FLAC with Pro or an optional ad">
+    <img src="./img/05_ringtones.webp" width="720" height="1280" loading="lazy" alt="Make it your ringtone: ringtone, alarm, notification tone, or one for a contact">
+    <img src="./img/06_audio_merger.webp" width="720" height="1280" loading="lazy" alt="Join audio tracks into one: trim, reorder and crossfade">
+    <img src="./img/07_media_player.webp" width="720" height="1280" loading="lazy" alt="Play your videos and music, or build a queue">
+    <img src="./img/08_all_in_one.webp" width="720" height="1280" loading="lazy" alt="12 video and audio tools in one app, converted on your phone">
   </div>
 
-  <h2>Free use and Pro</h2>
+  <h2>What it does</h2>
+  <h3>Video</h3>
+  <div class="grid">
+    <div class="item"><strong>Video to MP3</strong><span>Take the sound out of a video as MP3, AAC, WAV, FLAC, OGG or WMA, all of it or only a part</span></div>
+    <div class="item"><strong>Video converter</strong><span>MP4, MKV, AVI, MOV and WEBM, with the resolution you choose</span></div>
+    <div class="item"><strong>Video compressor</strong><span>Low, Medium and High, with the estimated size of each before you start. Ultra is Pro</span></div>
+    <div class="item"><strong>Video cutter</strong><span>Keep the part you need, in 0.1-second steps</span></div>
+    <div class="item"><strong>Video merger</strong><span>Join several clips into one video</span></div>
+    <div class="item"><strong>Video speed</strong><span>Slow motion or fast motion, 0.25&times; to 4&times;</span></div>
+    <div class="item"><strong>Video to GIF</strong><span>Turn a clip into an animated GIF</span></div>
+  </div>
+  <h3>Audio</h3>
+  <div class="grid">
+    <div class="item"><strong>Audio converter</strong><span>MP3, AAC, WAV, OGG and WMA. FLAC with Pro or an optional ad</span></div>
+    <div class="item"><strong>Audio cutter</strong><span>Cut a song, fade it in and out, and set the volume</span></div>
+    <div class="item"><strong>Audio merger</strong><span>Join tracks, with an optional crossfade between them</span></div>
+    <div class="item"><strong>Audio mixer</strong><span>Play tracks over each other, with a volume slider for each</span></div>
+    <div class="item"><strong>Audio speed</strong><span>Slower or faster, 0.25&times; to 4&times;</span></div>
+  </div>
+  <h3>And more</h3>
+  <div class="grid">
+    <div class="item"><strong>Ringtones</strong><span>Set a ringtone, alarm or notification tone, or a ringtone for one contact, and go back to the tone you had before</span></div>
+    <div class="item"><strong>Works in the background</strong><span>Leave the app while it converts; a notification shows the progress</span></div>
+    <div class="item"><strong>Library &amp; player</strong><span>Find and play what you converted, and the videos and music on your phone</span></div>
+    <div class="item"><strong>Share to NeoVid</strong><span>Share a video or an audio file from another app to open it in the converter</span></div>
+  </div>
+
   <p class="note">
-    The free version gives you 3 conversions on your first day, then 1 conversion per calendar day.
-    You can add 2 more by watching an optional rewarded ad, up to 3 times a day. Pro (a monthly
-    subscription or a one-time Lifetime purchase) removes the daily limit and the ads. Prices are
-    shown by Google Play before any purchase.
+    <strong>Your files stay on your phone.</strong> Videos, music and contacts are never uploaded. The free version shows ads from Google AdMob, and the app uses Google Firebase for usage statistics and crash reports, which do not contain file names or the content of your files. See the <a href="https://nguyenminhthuanvnn.github.io/netsofttouch/privacy.html">Privacy Policy</a>.
   </p>
+
+  <h2>Free and Pro</h2>
+  <table>
+    <tr><th>Free</th><td>Every tool, with ads. 3 conversions on your first day, then 1 a day. An optional ad adds 2 more, up to 3 times a day.</td></tr>
+    <tr><th>Pro</th><td>Unlimited conversions, no ads, hardware encoding, 320 kbps audio, FLAC in the Audio converter, Ultra quality in the Video compressor, your own video bitrate and frame rate, HEVC on phones that support it, and two conversions at once.</td></tr>
+  </table>
+  <ul>
+    <li><strong>Monthly:</strong> billed every month, renews automatically until you cancel.</li>
+    <li><strong>Lifetime:</strong> one-time purchase, no subscription.</li>
+  </ul>
+  <p class="meta">Google Play shows the price in your currency before you buy. To cancel a subscription, go to <em>Google Play &rarr; Profile &rarr; Payments &amp; subscriptions &rarr; Subscriptions</em>. Full details in the <a href="https://nguyenminhthuanvnn.github.io/netsofttouch/terms.html">Terms of Use</a>.</p>
+
+  <h2>Requirements</h2>
+  <ul>
+    <li>Android 7.0 or later.</li>
+    <li>Free space for the converted files.</li>
+    <li>Permissions are asked when a feature needs them: videos and audio (to list and open your files), notifications (progress), contacts (only to set a ringtone for a contact) and changing system settings (only to set a ringtone, alarm or notification tone).</li>
+  </ul>
+
+  <h2 id="faq">Questions and answers</h2>
+  <p class="a">For step-by-step help, see the <a href="./guide.html">guide: how to convert, compress and cut videos and make ringtones on Android</a>.</p>
+  <h3 class="q">How do I turn a video into an MP3 on Android?</h3>
+  <p class="a">Open <strong>Video to audio</strong> in NeoVid Converter, choose the video, pick the part you want, then MP3 and a bitrate. The audio is taken out of the video on your phone. AAC, WAV, FLAC, OGG and WMA work too. <a href="./guide.html#mp3">Steps</a></p>
+  <h3 class="q">Are my videos uploaded anywhere?</h3>
+  <p class="a">No. Files are converted on your phone with FFmpeg and are never uploaded. The free version does show ads from Google AdMob, and the app uses Firebase for usage statistics and crash reports. File names and the content of your files are not part of them.</p>
+  <h3 class="q">Which formats can it convert?</h3>
+  <p class="a">Video: MP4, MKV, AVI, MOV and WEBM. Audio: MP3, AAC (M4A), WAV, OGG and WMA, and FLAC. In the Audio converter, FLAC needs Pro or an optional ad. <a href="./guide.html#format">Steps</a></p>
+  <h3 class="q">How do I make a video smaller?</h3>
+  <p class="a">Open the Video compressor, choose the video and pick Low, Medium or High. The estimated size of each is shown before you start. Ultra, the highest quality, is part of Pro and makes larger files than High. <a href="./guide.html#compress">Steps</a></p>
+  <h3 class="q">Can I set a ringtone for one contact?</h3>
+  <p class="a">Yes. Cut the part of the song you want, then use Contact ringtone and choose the person. The app asks for access to your contacts only for this, and explains why first. Your contacts stay on your phone. <a href="./guide.html#ringtone">Steps</a></p>
+  <h3 class="q">Is NeoVid Converter free?</h3>
+  <p class="a">Yes, with ads and a daily limit: 3 conversions on your first day, then 1 a day. An optional ad adds 2 more, up to 3 times a day. Pro, monthly or as a one-time Lifetime purchase, removes the limit and the ads.</p>
+  <h3 class="q">Do conversions need an internet connection?</h3>
+  <p class="a">No. The work is done on your phone. The app goes online for ads in the free version, for usage statistics and crash reports, and to buy or restore Pro through Google Play.</p>
+  <h3 class="q">Can I leave the app while it converts?</h3>
+  <p class="a">Yes. A conversion goes on in the background, with its progress in a notification. Android limits how long an app may work in the background each day; if a very long conversion is stopped by that limit, the app tells you and lets you try again.</p>
+  <h3 class="q">Where are the converted files?</h3>
+  <p class="a">In the Library inside the app, and on your phone in <strong>Music/NeoVidConverter</strong> for audio and <strong>Movies/NeoVidConverter</strong> for video. They stay there if you remove the app.</p>
+  <h3 class="q">Which languages is the app in?</h3>
+  <p class="a">English, Arabic, French, German, Hindi, Indonesian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish and Vietnamese.</p>
+  <h3 class="q">Is this the same app as NeoVid for iPhone and iPad?</h3>
+  <p class="a">No. They are two separate apps by the same developer and do not have the same features. This page describes the Android app only. Pro bought in one app does not unlock Pro in the other.</p>
 
   <h2>Legal &amp; Privacy</h2>
   <ul>
@@ -88,15 +326,15 @@
     <li><a href="https://nguyenminhthuanvnn.github.io/netsofttouch/terms.html">Terms of Use</a> &mdash; the free allowance, Pro, your responsibilities and the open-source libraries.</li>
   </ul>
 
-  <h2>Support</h2>
+  <h2 id="support">Support</h2>
   <ul>
-    <li>Email <a href="mailto:nguyenminhthuanvnn@gmail.com">nguyenminhthuanvnn@gmail.com</a> with questions, bug reports or refund enquiries.</li>
+    <li>Email <a href="mailto:nguyenminhthuanvnn@gmail.com?subject=NeoVid%20Converter%20for%20Android%20support">nguyenminhthuanvnn@gmail.com</a> with questions, bug reports or refund enquiries.</li>
     <li>Please include your device model, Android version and the app version from Settings.</li>
   </ul>
 
   <h2>Licensing</h2>
   <ul>
-    <li>NeoVid Converter uses FFmpeg, licensed under the GNU LGPL v3. Full notices are in the app under <em>Settings &rarr; Open Source Licenses</em>.</li>
+    <li>NeoVid Converter uses FFmpeg, licensed under the GNU LGPL v3. Full notices are in the app under <em>Settings &rarr; Open source licenses</em>.</li>
     <li>The corresponding source for the FFmpeg libraries is published at
       <a href="https://github.com/nguyenminhthuanvnn/ffmpeg-kit-next/tree/neovid-8.1.1">github.com/nguyenminhthuanvnn/ffmpeg-kit-next</a>, branch <code>neovid-8.1.1</code>.</li>
     <li>FFmpeg is a trademark of Fabrice Bellard. NetSoftTouch is not affiliated with, nor endorsed by, the FFmpeg project.</li>
@@ -104,10 +342,12 @@
 
   <footer>
     <a href="../../">NetSoftTouch</a>
-    <a href="../">NeoVid Converter for iPhone &amp; iPad</a>
+    <a href="./guide.html">Guide</a>
     <a href="https://nguyenminhthuanvnn.github.io/netsofttouch/privacy.html">Privacy Policy</a>
     <a href="https://nguyenminhthuanvnn.github.io/netsofttouch/terms.html">Terms of Use</a>
+    <a href="../">NeoVid for iPhone and iPad</a>
     <div style="margin-top:14px">&copy; 2026 NetSoftTouch</div>
+    <div style="margin-top:6px">Google Play and the Google Play logo are trademarks of Google LLC.</div>
   </footer>
 
 </div>
