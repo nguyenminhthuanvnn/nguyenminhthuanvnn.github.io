@@ -19,12 +19,12 @@
 <style>
   :root {
     --bg: #ffffff; --surface: #f6f7f9; --border: #e3e6ea;
-    --fg: #16191d; --muted: #5c636d; --accent: #0e7490;
+    --fg: #16191d; --muted: #5c636d; --accent: #3b5f85;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #101317; --surface: #171b21; --border: #272d36;
-      --fg: #e9ecf1; --muted: #9aa3af; --accent: #5ad8e6;
+      --fg: #e9ecf1; --muted: #9aa3af; --accent: #a9cdf5;
     }
   }
   * { box-sizing: border-box; }
@@ -133,7 +133,7 @@
    "name": "Does Pagelark work offline?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. Reading aloud, scanning pages and exporting audio all work without an internet connection. The app only goes online to fetch a web article you ask for, to buy or restore Pro through Google Play, and to open links you tap. Google ML Kit, which reads scanned pages on the phone, also sends Google limited technical diagnostics, never your documents."
+    "text": "Yes. Reading aloud, scanning pages and exporting audio all work without an internet connection. The app only goes online to fetch a web article you ask for, to buy or restore Pro through Google Play, to download a language for translation after you agree, and to open links you tap. Google ML Kit, which reads scanned pages on the phone, also sends Google limited technical diagnostics, never your documents."
    }
   },
   {
@@ -141,7 +141,7 @@
    "name": "Is Pagelark free?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Pagelark is free to download, with no ads. The free plan reads every supported format, at speeds from 0.5× to 1.5×, with background playback and a sleep timer, up to 5 documents in the library, 10 scanned pages a day and 1 audio export a day. Pagelark Pro (monthly, yearly or a one-time lifetime purchase) removes those limits and adds speeds up to 3×, pitch and the Smart Academic Filter."
+    "text": "Pagelark is free to download, with no ads. The free plan reads every supported format, at speeds from 0.5× to 1.5×, with background playback and a sleep timer, up to 5 documents in the library, 10 scanned pages a day and 1 audio export a day. Pagelark Pro (monthly, yearly or a one-time lifetime purchase) removes those limits and adds speeds up to 3×, pitch, the Smart Academic Filter, and Listen and repeat."
    }
   },
   {
@@ -149,7 +149,7 @@
    "name": "Is Pagelark good for dyslexia?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Pagelark highlights the word and the sentence being read and keeps them in view as the text scrolls, which helps readers with dyslexia or ADHD follow along. You can slow the voice down, repeat a sentence, and scan printed worksheets or letters with the camera to hear them."
+    "text": "Pagelark highlights the word and the sentence being read and keeps them in view as the text scrolls, which helps readers with dyslexia or ADHD follow along. In the free plan you can also set the OpenDyslexic font, wider spacing and a soft page color. You can slow the voice down, repeat a sentence, and scan printed worksheets or letters with the camera to hear them."
    }
   },
   {
@@ -224,12 +224,14 @@
   </header>
 
   <div class="shots" aria-label="Screenshots">
-    <img src="./img/01_read_aloud.webp" width="720" height="1280" alt="Read aloud with word-by-word highlighting, using private on-device voices">
-    <img src="./img/02_any_document.webp" width="720" height="1280" alt="Any document: PDF, EPUB, DOCX, web articles and scans. Paste, import or scan">
-    <img src="./img/03_scan_to_speech.webp" width="720" height="1280" loading="lazy" alt="Scan printed pages with the camera and listen to them, read on your device">
-    <img src="./img/04_voice_speed.webp" width="720" height="1280" loading="lazy" alt="Voice and speed: 0.5&times; to 1.5&times; free, up to 3&times; and other pitches with Pro">
-    <img src="./img/05_export_audio.webp" width="720" height="1280" loading="lazy" alt="Save a document as an MP3 or M4A audio file; unlimited exports with Pro">
-    <img src="./img/06_offline_library.webp" width="720" height="1280" loading="lazy" alt="Offline library with reading progress; nothing is uploaded">
+    <img src="./img/01_listen_as_you_read.webp" width="720" height="1280" alt="Listen as you read: every word lights up as it is spoken">
+    <img src="./img/02_open_what_you_read.webp" width="720" height="1280" alt="Open what you read: PDF, EPUB, DOCX, web pages and scans">
+    <img src="./img/03_make_the_page_yours.webp" width="720" height="1280" loading="lazy" alt="Make the page yours: fonts, spacing and page colors">
+    <img src="./img/04_scan_a_printed_page.webp" width="720" height="1280" loading="lazy" alt="Scan a printed page: your camera turns it into audio">
+    <img src="./img/05_keep_the_lines_you_love.webp" width="720" height="1280" loading="lazy" alt="Keep the lines you love: highlight them and add notes">
+    <img src="./img/06_set_your_own_pace.webp" width="720" height="1280" loading="lazy" alt="Set your own pace: 0.5&times; to 1.5&times;, up to 3&times; with Pro">
+    <img src="./img/07_take_it_with_you.webp" width="720" height="1280" loading="lazy" alt="Take it with you: save as MP3 or M4A, unlimited with Pro">
+    <img src="./img/08_your_pocket_library.webp" width="720" height="1280" loading="lazy" alt="Your pocket library: pick up where you stopped">
   </div>
 
   <h2>What it does</h2>
@@ -248,22 +250,33 @@
     <div class="item"><strong>Sleep timer</strong><span>Stop reading after a set time. Shake to extend it is Pro</span></div>
     <div class="item"><strong>Skip citations &amp; links</strong><span>The Smart Academic Filter leaves out references and URLs in papers (Pro)</span></div>
     <div class="item"><strong>Repeat sentence</strong><span>Hear a sentence again, or jump sentence by sentence</span></div>
+    <div class="item"><strong>Listen later</strong><span>Line up documents, or share a page from your browser, and they play one after another</span></div>
+    <div class="item"><strong>Listen and repeat</strong><span>For language learners: Pagelark reads a sentence, then waits while you say it (Pro, 3 free tries)</span></div>
+    <div class="item"><strong>Widget &amp; shortcuts</strong><span>See what you were listening to and play it from the Home screen</span></div>
+  </div>
+  <h3>Read</h3>
+  <div class="grid">
+    <div class="item"><strong>Dyslexia-friendly reading</strong><span>The OpenDyslexic font, wider spacing and soft page colors, in the free plan</span></div>
+    <div class="item"><strong>Highlights and notes</strong><span>Hold a sentence to mark it in one of four colors or write a note. Find them all in one list and share them as Markdown</span></div>
+    <div class="item"><strong>Translate</strong><span>Translate a word or a sentence on your phone, offline after a one-time download. Powered by <a href="https://cloud.google.com/translate" target="_blank" rel="noopener">Google Translate</a></span></div>
+    <div class="item"><strong>Chapter names</strong><span>EPUB books show the names of their chapters</span></div>
   </div>
   <h3>And more</h3>
   <div class="grid">
     <div class="item"><strong>Audio export</strong><span>Save a document as an MP3 or M4A file to play anywhere</span></div>
     <div class="item"><strong>Library &amp; search</strong><span>Reading progress, favourites and search across your documents, all stored on your phone</span></div>
     <div class="item"><strong>Quote cards</strong><span>Turn a passage into an image to save or share</span></div>
+    <div class="item"><strong>Backup</strong><span>Keep a copy of your library in a folder you choose, such as one on an SD card or a USB drive, and bring it back on a new phone. Off until you turn it on</span></div>
   </div>
 
   <p class="note">
-    <strong>Your documents stay on your phone.</strong> Pagelark has no ads, no analytics, no tracking and no account. Documents are opened, scanned and read aloud on your phone. The app connects to the internet only to fetch a web article you ask for, to buy or restore Pro through Google Play, and to open links you tap. One thing is sent without you asking: Google ML Kit, which reads scanned pages and detects languages on the phone, sends Google limited technical diagnostics, never your documents, images or text. See the <a href="./privacy-policy.html">Privacy Policy</a>.
+    <strong>Your documents stay on your phone.</strong> Pagelark has no ads, no analytics, no tracking and no account. Documents are opened, scanned and read aloud on your phone. They leave it only if you back up your library to a folder outside the phone, which we cannot see. The app connects to the internet only to fetch a web article you ask for, to buy or restore Pro through Google Play, to download a language for translation after you agree, and to open links you tap. One thing is sent without you asking: Google ML Kit, which reads scanned pages, detects languages and translates on the phone, sends Google limited technical diagnostics, never your documents, images or text. See the <a href="./privacy-policy.html">Privacy Policy</a>.
   </p>
 
   <h2>Free and Pro</h2>
   <table>
-    <tr><th>Free</th><td>Read aloud with word-by-word highlighting, every supported format, the offline voices of your phone, background playback and the sleep timer. Speed from 0.5&times; to 1.5&times;, up to 5 documents in your library, 10 scanned pages a day, and 1 audio export a day of up to 20 minutes. Faster speeds, other pitches, Skip citations &amp; links and shake to extend can each be tried 3 times for free.</td></tr>
-    <tr><th>Pro</th><td>Speed up to 3&times; and adjustable pitch, the Smart Academic Filter, shake to extend the sleep timer, an unlimited library, unlimited scans, unlimited full-length MP3 and M4A exports, and quote cards with or without the Pagelark line.</td></tr>
+    <tr><th>Free</th><td>Read aloud with word-by-word highlighting, every supported format, the offline voices of your phone, background playback and the sleep timer, Listen later, the widget, highlights and notes, translating, the dyslexia-friendly text settings and the backup. Speed from 0.5&times; to 1.5&times;, up to 5 documents in your library, 10 scanned pages a day, and 1 audio export a day of up to 20 minutes. Faster speeds, other pitches, Skip citations &amp; links, shake to extend and Listen and repeat can each be tried 3 times for free.</td></tr>
+    <tr><th>Pro</th><td>Speed up to 3&times; and adjustable pitch, the Smart Academic Filter, shake to extend the sleep timer, Listen and repeat, an unlimited library, unlimited scans, unlimited full-length MP3 and M4A exports, and quote cards with or without the Pagelark line.</td></tr>
   </table>
   <ul>
     <li><strong>Monthly:</strong> billed every month, renews automatically.</li>
@@ -278,18 +291,18 @@
     <li>A text-to-speech engine with an offline voice for the language you read. Most phones come with Google&rsquo;s; more voices can be downloaded in Android&rsquo;s text-to-speech settings.</li>
     <li>Formats: PDF, EPUB (without DRM), DOCX, TXT, web pages and photos of printed pages.</li>
     <li>The app&rsquo;s screens are in English, Vietnamese, Spanish, Portuguese (Brazil), German, French and Japanese.</li>
-    <li>Permissions are asked only when needed: Camera (to scan a page) and, on Android 13 or later, Notifications (for the playback controls and export progress). Files are chosen with Android&rsquo;s own file picker, so Pagelark never asks for access to your storage.</li>
+    <li>Permissions are asked only when needed: Camera (to scan a page) and, on Android 13 or later, Notifications (for the playback controls and export progress, and a reminder before a free trial ends). Files are chosen with Android&rsquo;s own file picker, so Pagelark never asks for access to your storage.</li>
   </ul>
 
   <h2 id="faq">Questions and answers</h2>
   <h3 class="q">Can Pagelark read PDFs aloud on Android?</h3>
   <p class="a">Yes. Import a PDF from your phone and Pagelark reads it aloud with each word highlighted. It also reads EPUB (without DRM), DOCX, TXT, web articles and photos of printed pages.</p>
   <h3 class="q">Does Pagelark work offline?</h3>
-  <p class="a">Yes. Reading aloud, scanning pages and exporting audio all work without an internet connection. The app only goes online to fetch a web article you ask for, to buy or restore Pro through Google Play, and to open links you tap. Google ML Kit, which reads scanned pages on the phone, also sends Google limited technical diagnostics, never your documents.</p>
+  <p class="a">Yes. Reading aloud, scanning pages and exporting audio all work without an internet connection. The app only goes online to fetch a web article you ask for, to buy or restore Pro through Google Play, to download a language for translation after you agree, and to open links you tap. Google ML Kit, which reads scanned pages on the phone, also sends Google limited technical diagnostics, never your documents.</p>
   <h3 class="q">Is Pagelark free?</h3>
-  <p class="a">Pagelark is free to download, with no ads. The free plan reads every supported format, at speeds from 0.5&times; to 1.5&times;, with background playback and a sleep timer, up to 5 documents in the library, 10 scanned pages a day and 1 audio export a day. Pagelark Pro (monthly, yearly or a one-time lifetime purchase) removes those limits and adds speeds up to 3&times;, pitch and the Smart Academic Filter.</p>
+  <p class="a">Pagelark is free to download, with no ads. The free plan reads every supported format, at speeds from 0.5&times; to 1.5&times;, with background playback and a sleep timer, up to 5 documents in the library, 10 scanned pages a day and 1 audio export a day. Pagelark Pro (monthly, yearly or a one-time lifetime purchase) removes those limits and adds speeds up to 3&times;, pitch, the Smart Academic Filter, and Listen and repeat.</p>
   <h3 class="q">Is Pagelark good for dyslexia?</h3>
-  <p class="a">Pagelark highlights the word and the sentence being read and keeps them in view as the text scrolls, which helps readers with dyslexia or ADHD follow along. You can slow the voice down, repeat a sentence, and scan printed worksheets or letters with the camera to hear them.</p>
+  <p class="a">Pagelark highlights the word and the sentence being read and keeps them in view as the text scrolls, which helps readers with dyslexia or ADHD follow along. In the free plan you can also set the OpenDyslexic font, wider spacing and a soft page color. You can slow the voice down, repeat a sentence, and scan printed worksheets or letters with the camera to hear them.</p>
   <h3 class="q">Can I scan a printed page and have it read aloud?</h3>
   <p class="a">Yes. Photograph a printed page with the camera and Pagelark recognises the text on your phone, then reads it aloud. The free plan includes 10 scanned pages a day; Pro has no limit.</p>
   <h3 class="q">Can I turn a PDF into an MP3 audiobook?</h3>
