@@ -3,127 +3,210 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NetSoftTouch</title>
-  <meta name="description" content="Apps by NetSoftTouch that do their work on the device. For iPhone and iPad: Stillscribe, Pagelark and NeoVid Converter. For Android: Pagelark, NeoVid Converter and Float Video Player.">
-  <link rel="canonical" href="https://nguyenminhthuanvnn.github.io/">
-<style>
-  :root {
-    --bg: #ffffff; --surface: #f6f7f9; --border: #e3e6ea;
-    --fg: #16191d; --muted: #5c636d; --accent: #1a56db;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #101317; --surface: #171b21; --border: #272d36;
-      --fg: #e9ecf1; --muted: #9aa3af; --accent: #7aa2f7;
+<title>NetSoftTouch: apps for iPhone, iPad and Android</title>
+<meta name="description" content="Apps by NetSoftTouch that do their work on the device. For iPhone and iPad: Stillscribe, Pagelark and NeoVid Converter. For Android: Pagelark, NeoVid Converter and Float Video Player.">
+<link rel="canonical" href="https://nguyenminhthuanvnn.github.io/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetSoftTouch">
+<meta property="og:title" content="NetSoftTouch: apps for iPhone, iPad and Android">
+<meta property="og:description" content="Independent software for iPhone, iPad and Android. We build small, focused tools that do their work on the device.">
+<meta property="og:url" content="https://nguyenminhthuanvnn.github.io/">
+<meta property="og:image" content="https://nguyenminhthuanvnn.github.io/home/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NetSoftTouch and the icons of its four apps">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./home/icon.svg" type="image/svg+xml">
+<link rel="icon" href="./home/icon.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="./home/icon.png">
+<link rel="preload" href="./home/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./home/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://nguyenminhthuanvnn.github.io/#website",
+   "url": "https://nguyenminhthuanvnn.github.io/",
+   "name": "NetSoftTouch",
+   "description": "Apps by NetSoftTouch that do their work on the device. For iPhone and iPad: Stillscribe, Pagelark and NeoVid Converter. For Android: Pagelark, NeoVid Converter and Float Video Player.",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://nguyenminhthuanvnn.github.io/#publisher"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://nguyenminhthuanvnn.github.io/#publisher",
+   "name": "NetSoftTouch",
+   "url": "https://nguyenminhthuanvnn.github.io/",
+   "logo": "https://nguyenminhthuanvnn.github.io/home/icon.png"
+  },
+  {
+   "@type": "ItemList",
+   "name": "Apps by NetSoftTouch",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Stillscribe",
+     "url": "https://nguyenminhthuanvnn.github.io/stillscribe/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pagelark",
+     "url": "https://nguyenminhthuanvnn.github.io/pagelark/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "NeoVid Converter",
+     "url": "https://nguyenminhthuanvnn.github.io/neovid-converter/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Pagelark for Android",
+     "url": "https://nguyenminhthuanvnn.github.io/pagelark/android/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "name": "NeoVid Converter for Android",
+     "url": "https://nguyenminhthuanvnn.github.io/neovid-converter/android/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "name": "Float Video Player",
+     "url": "https://nguyenminhthuanvnn.github.io/float-video-player/"
     }
+   ]
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
-  header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 36px; }
-  h1 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: -0.02em; }
-  h2 { font-size: 1.15rem; margin: 40px 0 12px; letter-spacing: -0.01em; }
-  .tag { color: var(--muted); margin: 0; }
-  a { color: var(--accent); }
-  .card {
-    display: block; border: 1px solid var(--border); background: var(--surface);
-    border-radius: 12px; padding: 20px 22px; text-decoration: none; color: inherit;
-  }
-  .card + .card { margin-top: 12px; }
-  .note {
-    border-left: 3px solid var(--border); margin: 20px 0 0; padding: 2px 0 2px 16px;
-    color: var(--muted); font-size: 0.92rem;
-  }
-  h3.os { font-size: 0.95rem; margin: 18px 0 4px; }
-  .card h3 { margin: 0 0 4px; font-size: 1.05rem; }
-  .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
-  .card span { display: inline-block; margin-top: 12px; color: var(--accent); font-size: 0.92rem; }
-  ul { padding-left: 20px; color: var(--muted); }
-  li { margin: 4px 0; }
-  footer {
-    margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
-    color: var(--muted); font-size: 0.9rem;
-  }
-  footer a { margin-right: 16px; }
-</style>
+ ]
+}
+</script>
 </head>
 <body>
-<div class="wrap">
-
-  <header>
-    <h1>NetSoftTouch</h1>
+<header class="wrap">
+  <h1>NetSoftTouch</h1>
+  <div class="under">
     <p class="tag">Independent software for iPhone, iPad and Android. We build small, focused tools that do their work on the device.</p>
-  </header>
+    <nav class="icons" aria-label="Apps">
+      <a href="./stillscribe/"><img src="./stillscribe/icon.png" alt="Stillscribe" width="96" height="96"></a>
+      <a href="./pagelark/"><img src="./pagelark/icon.png" alt="Pagelark" width="96" height="96"></a>
+      <a href="./neovid-converter/"><img src="./neovid-converter/icon.png" alt="NeoVid Converter" width="96" height="96"></a>
+      <a href="./float-video-player/"><img src="./float-video-player/icon.png" alt="Float Video Player" width="96" height="96"></a>
+    </nav>
+  </div>
+</header>
 
-  <h2 id="iphone">iPhone and iPad apps</h2>
-  <a class="card" href="./stillscribe/">
-    <h3>Stillscribe</h3>
-    <p>Private AI voice notes: record, transcribe and summarize meetings, lectures and memos in 9 languages, entirely on the device, with unlimited free transcription.</p>
-    <span>App details and support &rarr;</span>
-  </a>
+<main>
+  <section class="wrap" id="iphone">
+    <h2>iPhone and iPad apps</h2>
+    <div class="cards">
+      <a class="card still" href="./stillscribe/">
+        <div class="about">
+          <img class="icon" src="./stillscribe/icon.png" alt="" width="64" height="64">
+          <h3>Stillscribe</h3>
+          <p>Private AI voice notes: record, transcribe and summarize meetings, lectures and memos in 9 languages, entirely on the device, with unlimited free transcription.</p>
+          <span>App details and support &rarr;</span>
+        </div>
+        <div class="view"><img src="./stillscribe/img/ui-library.webp" alt="" width="620" height="1347" decoding="async"></div>
+      </a>
+      <a class="card lark" href="./pagelark/">
+        <div class="about">
+          <img class="icon" src="./pagelark/icon.png" alt="" width="64" height="64">
+          <h3>Pagelark</h3>
+          <p>Listen to PDFs, EPUB books, Word documents, web articles and scanned pages, with every word highlighted, and AI summaries on devices with Apple Intelligence.</p>
+          <span>App details and support &rarr;</span>
+        </div>
+        <div class="view"><img src="./pagelark/img/ui-home.webp" alt="" width="660" height="1434" decoding="async"></div>
+      </a>
+      <a class="card neo" href="./neovid-converter/">
+        <div class="about">
+          <img class="icon" src="./neovid-converter/icon.png" alt="" width="64" height="64">
+          <h3>NeoVid Converter</h3>
+          <p>Convert, compress, trim, merge and extract audio from video on the device, with no upload and no account.</p>
+          <span>App details and support &rarr;</span>
+        </div>
+        <div class="view"><img src="./neovid-converter/img/ui-merger.webp" alt="" width="620" height="1347" decoding="async"></div>
+      </a>
+    </div>
+  </section>
 
-  <a class="card" href="./pagelark/">
-    <h3>Pagelark</h3>
-    <p>Listen to PDFs, EPUB books, Word documents, web articles and scanned pages, with every word highlighted, and AI summaries on devices with Apple Intelligence.</p>
-    <span>App details and support &rarr;</span>
-  </a>
+  <section class="wrap" id="android">
+    <h2>Android apps</h2>
+    <div class="cards">
+      <a class="card lark-a" href="./pagelark/android/">
+        <div class="about">
+          <img class="icon" src="./pagelark/icon.png" alt="" width="64" height="64">
+          <h3>Pagelark for Android</h3>
+          <p>Listen to PDFs, EPUB books, Word documents, web articles and scanned pages, with every word highlighted, using the voices on your phone.</p>
+          <span>App details and support &rarr;</span>
+        </div>
+        <div class="view"><img src="./pagelark/android/img/ui-highlights.webp" alt="" width="760" height="1330" loading="lazy" decoding="async"></div>
+      </a>
+      <a class="card neo-a" href="./neovid-converter/android/">
+        <div class="about">
+          <img class="icon" src="./neovid-converter/icon.png" alt="" width="64" height="64">
+          <h3>NeoVid Converter for Android</h3>
+          <p>Convert, compress, trim, merge and extract audio from video on the phone, with no upload and no account.</p>
+          <span>App details and support &rarr;</span>
+        </div>
+        <div class="view"><img src="./neovid-converter/android/img/ui-cutter.webp" alt="" width="620" height="1392" loading="lazy" decoding="async"></div>
+      </a>
+      <a class="card float" href="./float-video-player/">
+        <div class="about">
+          <img class="icon" src="./float-video-player/icon.png" alt="" width="64" height="64">
+          <h3>Float Video Player</h3>
+          <p>Watch videos in a movable, resizable window on top of any other app, with subtitles, background audio, playlists and a built-in file browser.</p>
+          <span>App details and support &rarr;</span>
+        </div>
+        <div class="view"><img src="./float-video-player/img/window.webp" alt="" width="1080" height="900" loading="lazy" decoding="async"></div>
+      </a>
+    </div>
+    <p class="note">An app with the same name on both lists is two separate apps: the features differ, and a purchase in one does not carry over to the other.</p>
+  </section>
 
-  <a class="card" href="./neovid-converter/">
-    <h3>NeoVid Converter</h3>
-    <p>Convert, compress, trim, merge and extract audio from video on the device, with no upload and no account.</p>
-    <span>App details and support &rarr;</span>
-  </a>
-
-  <h2 id="android">Android apps</h2>
-  <a class="card" href="./pagelark/android/">
-    <h3>Pagelark for Android</h3>
-    <p>Listen to PDFs, EPUB books, Word documents, web articles and scanned pages, with every word highlighted, using the voices on your phone.</p>
-    <span>App details and support &rarr;</span>
-  </a>
-
-  <a class="card" href="./neovid-converter/android/">
-    <h3>NeoVid Converter for Android</h3>
-    <p>Convert, compress, trim, merge and extract audio from video on the phone, with no upload and no account.</p>
-    <span>App details and support &rarr;</span>
-  </a>
-
-  <a class="card" href="./float-video-player/">
-    <h3>Float Video Player</h3>
-    <p>Watch videos in a movable, resizable window on top of any other app, with subtitles, background audio, playlists and a built-in file browser.</p>
-    <span>App details and support &rarr;</span>
-  </a>
-
-  <p class="note">An app with the same name on both lists is two separate apps: the features differ, and a purchase in one does not carry over to the other.</p>
-
-  <h2>Privacy policies and terms</h2>
-  <h3 class="os">iPhone and iPad</h3>
-  <ul>
+  <section class="wrap papers">
+    <h2>Privacy policies and terms</h2>
+    <div>
+      <h3>iPhone and iPad</h3>
+      <ul>
     <li>Stillscribe: <a href="./stillscribe/privacy-policy.html">privacy policy</a> &middot; <a href="./stillscribe/terms-of-use.html">terms of use</a></li>
     <li>Pagelark: <a href="./pagelark/privacy-policy.html">privacy policy</a> &middot; <a href="./pagelark/terms-of-use.html">terms of use</a></li>
     <li>NeoVid Converter: <a href="./neovid-converter/privacy-policy.html">privacy policy</a> &middot; <a href="./neovid-converter/terms-of-use.html">terms of use</a></li>
-  </ul>
-  <h3 class="os">Android</h3>
-  <ul>
+      </ul>
+    </div>
+    <div>
+      <h3>Android</h3>
+      <ul>
     <li>Pagelark for Android: <a href="./pagelark/android/privacy-policy.html">privacy policy</a> &middot; <a href="./pagelark/android/terms-of-use.html">terms of use</a></li>
     <li>NeoVid Converter for Android: <a href="https://nguyenminhthuanvnn.github.io/netsofttouch/privacy.html">privacy policy</a> &middot; <a href="https://nguyenminhthuanvnn.github.io/netsofttouch/terms.html">terms of use</a></li>
     <li>Float Video Player: <a href="https://nguyenminhthuanvnn.github.io/netsofttouch/privacy-policy.html">privacy policy</a> &middot; <a href="./float-video-player/terms-of-use.html">terms of use</a></li>
-  </ul>
+      </ul>
+    </div>
+  </section>
 
-  <h2>Contact</h2>
-  <ul>
-    <li>Support and general enquiries: <a href="mailto:nguyenminhthuanvnn@gmail.com">nguyenminhthuanvnn@gmail.com</a></li>
-  </ul>
+  <section class="wrap papers">
+    <h2>Contact</h2>
+    <p>Support and general enquiries: <a href="mailto:nguyenminhthuanvnn@gmail.com">nguyenminhthuanvnn@gmail.com</a></p>
+  </section>
+</main>
 
-  <footer>
-    <a href="#iphone">iPhone and iPad apps</a>
-    <a href="#android">Android apps</a>
-    <div style="margin-top:14px">&copy; 2026 NetSoftTouch</div>
-  </footer>
-
-</div>
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="#iphone">iPhone and iPad apps</a>
+      <a href="#android">Android apps</a>
+    </nav>
+    <div>&copy; 2026 NetSoftTouch</div>
+    <div>Apple, iPhone and iPad are trademarks of Apple Inc. Android is a trademark of Google LLC.</div>
+  </div>
+</footer>
 </body>
 </html>
