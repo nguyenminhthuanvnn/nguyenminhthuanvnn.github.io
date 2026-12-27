@@ -3,114 +3,453 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Float Video Player — NetSoftTouch</title>
-<meta name="description" content="Float Video Player is a floating-window video and audio player for Android by NetSoftTouch. Watch in a resizable pop-out window over other apps, with background audio, an equalizer and a built-in file browser.">
+<title>Float Video Player: floating popup video player for Android</title>
+<meta name="description" content="Play videos in a floating window on top of other apps. Move and resize it, open several at once, add subtitles, and listen with the screen off. Free for Android.">
 <link rel="canonical" href="https://nguyenminhthuanvnn.github.io/float-video-player/">
-<style>
-  :root {
-    --bg: #ffffff; --surface: #f6f7f9; --border: #e3e6ea;
-    --fg: #16191d; --muted: #5c636d; --accent: #1a56db;
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#080b22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetSoftTouch">
+<meta property="og:title" content="Float Video Player: floating popup video player for Android">
+<meta property="og:description" content="Play videos in a floating window on top of other apps. Move and resize it, open several at once, add subtitles, and listen with the screen off. Free for Android.">
+<meta property="og:url" content="https://nguyenminhthuanvnn.github.io/float-video-player/">
+<meta property="og:image" content="https://nguyenminhthuanvnn.github.io/float-video-player/img/og.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Float Video Player: a video in a floating window over another app on an Android phone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./icon.png">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="preload" href="./fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<link rel="preload" href="./media/float-poster.webp" as="image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "MobileApplication",
+ "name": "Float Video Player",
+ "alternateName": [
+  "Float Video Player - Popup",
+  "FloatVideoPlayer"
+ ],
+ "url": "https://nguyenminhthuanvnn.github.io/float-video-player/",
+ "description": "Play videos in a floating window on top of other apps. Move and resize it, open several at once, add subtitles, and listen with the screen off. Free for Android.",
+ "applicationCategory": "MultimediaApplication",
+ "applicationSubCategory": "Video player",
+ "operatingSystem": "Android 6.0 or later",
+ "downloadUrl": "https://play.google.com/store/apps/details?id=com.floatvideo.free",
+ "installUrl": "https://play.google.com/store/apps/details?id=com.floatvideo.free",
+ "sameAs": [
+  "https://play.google.com/store/apps/details?id=com.floatvideo.free"
+ ],
+ "image": "https://nguyenminhthuanvnn.github.io/float-video-player/icon.png",
+ "screenshot": [
+  "https://nguyenminhthuanvnn.github.io/float-video-player/img/01_floating_player.webp",
+  "https://nguyenminhthuanvnn.github.io/float-video-player/img/02_window_controls.webp",
+  "https://nguyenminhthuanvnn.github.io/float-video-player/img/03_multi_window.webp",
+  "https://nguyenminhthuanvnn.github.io/float-video-player/img/04_background_audio.webp",
+  "https://nguyenminhthuanvnn.github.io/float-video-player/img/05_equalizer.webp",
+  "https://nguyenminhthuanvnn.github.io/float-video-player/img/06_formats.webp",
+  "https://nguyenminhthuanvnn.github.io/float-video-player/img/07_sleep_timer.webp"
+ ],
+ "featureList": [
+  "Floating, movable and resizable video window on top of other apps",
+  "Several videos at the same time",
+  "Subtitle tracks and SRT, ASS, SSA, VTT and SUB files, with sync",
+  "Audio track selection, remembered for each video",
+  "Background audio with notification and lock-screen controls",
+  "10-band equalizer with presets",
+  "Sleep timer",
+  "A-B repeat and playback speed from 0.25x to 2x",
+  "Screenshots of a video",
+  "Casting to Chromecast and smart TVs",
+  "File browser for internal storage, SD cards and USB drives",
+  "Playlists"
+ ],
+ "inLanguage": [
+  "en",
+  "es",
+  "pt-BR",
+  "id",
+  "hi",
+  "vi",
+  "ru",
+  "de",
+  "fr",
+  "ja",
+  "ko",
+  "zh-TW",
+  "zh-CN",
+  "ar",
+  "tr",
+  "th",
+  "it",
+  "fil"
+ ],
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD",
+  "description": "Free, supported by ads; no in-app purchases"
+ },
+ "video": {
+  "@type": "VideoObject",
+  "name": "Float Video Player - Popup",
+  "description": "A 48-second look at Float Video Player: the floating window, several videos at once, background music, the equalizer and the sleep timer.",
+  "thumbnailUrl": "https://i.ytimg.com/vi/tYkdzTZ6X6o/hqdefault.jpg",
+  "uploadDate": "2026-11-07T05:34:19-08:00",
+  "duration": "PT48S",
+  "embedUrl": "https://www.youtube.com/embed/tYkdzTZ6X6o",
+  "url": "https://www.youtube.com/watch?v=tYkdzTZ6X6o"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Nguyen Minh Thuan",
+  "brand": {
+   "@type": "Brand",
+   "name": "NetSoftTouch"
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #101317; --surface: #171b21; --border: #272d36;
-      --fg: #e9ecf1; --muted: #9aa3af; --accent: #7aa2f7;
-    }
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "NetSoftTouch",
+  "url": "https://nguyenminhthuanvnn.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I play a video in a floating window on Android?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Install Float Video Player, allow it to see your videos and to display over other apps, then tap a video. It opens in a floating window that stays on top while you use other apps. Steps"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can it play several videos at the same time?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Each video opens in its own window, and you can tile or cascade them. How many run smoothly depends on your phone. To keep it to one window, turn on Single Video Mode in Settings. Steps"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which video formats does it play?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "MP4, MKV, AVI, MOV, WMV, FLV, TS, M2TS, WebM and more, up to 4K if your phone can decode it. Playback is based on LibVLC, so most files play without converting them first."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it support subtitles?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Choose a subtitle track inside the video, or load an SRT, ASS, SSA, VTT or SUB file. You can shift the timing in 0.1-second steps and change the size, color, outline and background. Steps"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I listen to a video with the screen off?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Choose “Play as audio” in the menu of the video. The sound goes on with the screen off, with controls in the notification, on the lock screen and on your headset. Steps"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can it float YouTube or a streaming app?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Float Video Player plays video and audio files that are on your phone, on an SD card or USB drive, or shared to it from another app. It does not play, download or convert videos from YouTube or other streaming services."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is it different from picture-in-picture?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Picture-in-picture is offered by each app for its own video, with a small window and few controls. Float Video Player gives your own files a window with a seek bar, speed, subtitles and audio tracks, in the size you want, and more than one at a time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Float Video Player free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. It is supported by ads from Google AdMob. There is no paid version and nothing to buy in the app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does it ask to display over other apps?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Android requires that permission for any window that stays on top of other apps, and the floating window is exactly that. Without it you can still play videos in full screen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are my videos uploaded anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Your files are played on your phone and are not uploaded. The app goes online for ads, and for usage and crash reports that you can turn off in Settings."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I watch on my TV?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You can cast a video to a Chromecast or a supported smart TV on the same Wi-Fi network, from the Cast button of the player. Steps"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which phones and languages does it support?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Phones and tablets with Android 6.0 or later. The app is in 18 languages, among them English, Spanish, Portuguese, Hindi, Indonesian, Arabic, Japanese, Korean, Chinese and Vietnamese. There is no iPhone version."
+   }
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "NetSoftTouch",
+   "item": "https://nguyenminhthuanvnn.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Float Video Player",
+   "item": "https://nguyenminhthuanvnn.github.io/float-video-player/"
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
-  .back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
-  header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin: 24px 0 36px; }
-  h1 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: -0.02em; }
-  h2 { font-size: 1.15rem; margin: 40px 0 12px; letter-spacing: -0.01em; }
-  .tag { color: var(--muted); margin: 0; }
-  .meta { color: var(--muted); font-size: 0.88rem; margin-top: 14px; }
-  a { color: var(--accent); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-  .item {
-    border: 1px solid var(--border); background: var(--surface);
-    border-radius: 10px; padding: 14px 16px;
-  }
-  .item strong { display: block; font-size: 0.95rem; font-weight: 600; }
-  .item span { color: var(--muted); font-size: 0.88rem; }
-  ul { padding-left: 20px; color: var(--muted); }
-  li { margin: 6px 0; }
-  .note {
-    border-left: 3px solid var(--border); padding: 2px 0 2px 16px;
-    color: var(--muted); font-size: 0.94rem;
-  }
-  footer {
-    margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
-    color: var(--muted); font-size: 0.9rem;
-  }
-  footer a { margin-right: 16px; }
-</style>
+ ]
+}
+</script>
 </head>
 <body>
-<div class="wrap">
 
-  <a class="back" href="../">&larr; NetSoftTouch</a>
+<header class="hero">
+  <div class="wrap">
+    <nav class="top" aria-label="Main">
+      <a class="home" href="../">&larr; NetSoftTouch</a>
+      <a href="./guide.html">Guide</a>
+      <a href="#faq">Questions</a>
+      <a href="#support">Support</a>
+    </nav>
+    <div class="hero-in">
+      <div class="intro">
+        <div class="name"><img src="./icon.png" width="60" height="60" alt="Float Video Player app icon">Float Video Player</div>
+        <h1>Watch videos on top of your other apps</h1>
+        <p class="lead">Float Video Player puts your videos in a floating window on your Android phone. Move it, resize it, and keep watching while you chat, read or play a game.</p>
+        <div class="get">
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.floatvideo.free"><img src="./img/google-play-badge.png" width="201" height="78" alt="Get Float Video Player on Google Play"></a>
+          <a href="https://www.youtube.com/watch?v=tYkdzTZ6X6o">Watch the video (48 seconds)</a>
+        </div>
+        <p class="fine">Free, with ads. Android 6.0 or later.</p>
+      </div>
 
-  <header>
-    <h1>Float Video Player</h1>
-    <p class="tag">A floating-window video and audio player for Android. Watch in a movable, resizable window on top of whatever else you are doing, or keep listening with the screen off.</p>
-    <p class="meta">By NetSoftTouch &middot; Package <code>com.floatvideo.free</code></p>
-  </header>
-
-  <h2>What it does</h2>
-  <div class="grid">
-    <div class="item"><strong>Floating window</strong><span>Movable, resizable, over any other app</span></div>
-    <div class="item"><strong>Multi-window</strong><span>Several videos at once, or one at a time</span></div>
-    <div class="item"><strong>Background audio</strong><span>Keep playing with the screen off</span></div>
-    <div class="item"><strong>Music library</strong><span>Browse and play your device audio</span></div>
-    <div class="item"><strong>File browser</strong><span>Internal storage, SD cards and USB drives</span></div>
-    <div class="item"><strong>Playlists</strong><span>Build and manage your own</span></div>
-    <div class="item"><strong>Equalizer &amp; sleep timer</strong><span>Presets, and stop playback on a timer</span></div>
-    <div class="item"><strong>Auto-resume</strong><span>Picks up where you left off</span></div>
+      <div class="stage">
+        <div class="phone"><img src="./img/notes-app.webp" width="600" height="1280" alt=""></div>
+        <button class="btn again" id="fw-again" type="button" hidden>Open the window again</button>
+        <p class="hint">Try it: drag the window, or pull its corner.</p>
+        <div class="fw paused" id="fw" role="group" aria-label="Demo of the floating window">
+          <div class="fw-bar">
+            <span class="fw-title" tabindex="0" role="application" aria-label="Deep Sea Jellyfish.mkv. Move the window with the arrow keys">Deep Sea Jellyfish.mkv</span>
+            <button class="cc" type="button" aria-label="Subtitles" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 11h4M14 11h3M7 15h7M17 15h0"/></svg></button>
+            <button class="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M7 5l12 7-12 7z"/></svg></button>
+            <button class="close" type="button" aria-label="Close the window"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <div class="fw-pic">
+            <video muted loop playsinline preload="metadata" poster="./media/float-poster.webp" width="960" height="540" aria-label="A jellyfish with long tentacles drifting over the sea floor">
+              <source src="./media/float.webm" type="video/webm">
+              <source src="./media/float.mp4" type="video/mp4">
+            </video>
+            <div class="fw-sub">Filmed 3,700 metres below the surface.</div>
+            <div class="fw-seek"><i></i></div>
+            <div class="fw-size"></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
+</header>
 
-  <p class="note">
-    Plays MP4, MKV, FLV, AVI, MOV, WMV, TS, M2TS, WebM and more, from local storage, your file
-    manager, or the Share menu of another app. Playback is controlled from the notification
-    panel, the lock screen, and headset or Bluetooth media buttons.
-  </p>
+<main>
+<section class="wrap pair wide-pic">
+  <div class="pic"><img class="shot" src="./img/window.webp" width="1080" height="900" loading="lazy" alt="The floating window of Float Video Player over a web page, with its title bar, seek bar, and buttons for volume, speed, subtitles, audio track and casting"></div>
+  <div class="text">
+    <h2>A small window with a whole player in it</h2>
+    <p>Tap a video and it opens in its own window. Everything you need is on the window, so you don’t have to go back to the app to pause or skip.</p>
+    <ul class="facts">
+      <li><strong>Any size, anywhere</strong>Drag the window to move it and pull the corner to resize it.</li>
+      <li><strong>Several videos at once</strong>Each one gets its own window. Tile or cascade them, or keep to a single window. How many depends on your phone.</li>
+      <li><strong>Your buttons first</strong>Put the player buttons in your own order, so the ones you use stay visible in a small window.</li>
+    </ul>
+  </div>
+</section>
 
-  <h2>Ads and privacy</h2>
-  <ul>
-    <li>The app is free and supported by ads (Google AdMob). There is no paid tier.</li>
-    <li>Users in the EEA and the UK are asked for consent before any personalised ad is shown, and can change or withdraw that choice at any time from <em>Settings &rarr; Ad Privacy Settings</em> in the app.</li>
-    <li>Anonymous usage and crash reporting can be turned off from <em>Settings &rarr; Usage &amp; crash reporting</em>.</li>
-    <li>Full details are in the <a href="https://nguyenminhthuanvnn.github.io/netsofttouch/privacy-policy.html">Float Video Player privacy policy</a>.</li>
-  </ul>
+<section class="wrap pair">
+  <div class="text">
+    <h2>Subtitles and audio tracks</h2>
+    <p>Films with several languages work the way you expect, in the floating window and in full screen. Your choice is remembered for each video.</p>
+    <ul class="facts">
+      <li><strong>Tracks in the video, or your own file</strong>Load SRT, ASS, SSA, VTT and SUB files. An SRT file with the same name as the video is found for you.</li>
+      <li><strong>Out of sync?</strong>Move the subtitles earlier or later, 0.1 seconds at a time.</li>
+      <li><strong>Easy to read</strong>Set the size, color, outline and background. Text is larger in floating windows, so it stays readable.</li>
+    </ul>
+  </div>
+  <div class="pic tall"><img class="shot" src="./img/subtitles.webp" width="1080" height="1730" loading="lazy" alt="The subtitle list of a floating window: Off, English, Spanish, Vietnamese, load a subtitle file, and sync"></div>
+</section>
 
-  <h2>Support</h2>
-  <ul>
-    <li>Email <a href="mailto:nguyenminhthuanvnn@gmail.com">nguyenminhthuanvnn@gmail.com</a> with questions or bug reports.</li>
-    <li>Please include your device model, Android version and the app version from Settings.</li>
-  </ul>
+<section class="wrap">
+  <h2>Full screen when you want all of it</h2>
+  <div class="full"><img src="./img/fullscreen.webp" width="1616" height="720" loading="lazy" alt="The full-screen player in landscape, with subtitles, audio track, cast, screenshot, A-B repeat and volume buttons"></div>
+  <div class="cols">
+    <div><h3>Skip with a double tap</h3><p>Tap twice on the left or right side to jump 10 seconds.</p></div>
+    <div><h3>Repeat a part</h3><p>Set a point A and a point B to loop a dance step, a riff or a sentence, from 0.25&times; to 2&times; speed.</p></div>
+    <div><h3>Keep a picture</h3><p>Save the frame on screen as an image, subtitles included.</p></div>
+    <div><h3>Play it on the TV</h3><p>Cast to a Chromecast or a supported smart TV on your Wi-Fi.</p></div>
+  </div>
+</section>
 
-  <h2>Licensing</h2>
-  <ul>
-    <li>Float Video Player uses LibVLC for Android <code>3.7.5</code>, licensed under the GNU Lesser General Public License v2.1 or later. LibVLC is used unmodified and linked dynamically.</li>
-    <li>The complete corresponding source for that version is published by VideoLAN at
-      <a href="https://code.videolan.org/videolan/vlc-android">code.videolan.org/videolan/vlc-android</a>.</li>
-    <li>A copy of the corresponding source is also available on request for at least three years from <a href="mailto:netsofttouch@gmail.com">netsofttouch@gmail.com</a>.</li>
-    <li>The full licence texts, and the statement covering your right to relink the app against a modified LibVLC, are shipped inside the app under <em>Settings &rarr; Open Source Licenses</em>. That copy is the authoritative one.</li>
-    <li>VLC&reg; and VideoLAN&reg; are registered trademarks of the VideoLAN non-profit organization. Float Video Player is an independent application and is not affiliated with, endorsed by, or sponsored by VideoLAN.</li>
-  </ul>
+<section class="wrap pair wide-pic">
+  <div class="pic tall"><img class="shot" src="./img/equalizer.webp" width="818" height="1056" loading="lazy" alt="The equalizer of Float Video Player with ten bands, master gain and presets"></div>
+  <div class="text">
+    <h2>Music, and videos you only listen to</h2>
+    <p>Play the songs on your phone, or turn a video into sound only. It goes on with the screen off, and you control it from the notification, the lock screen or your headset.</p>
+    <ul class="facts">
+      <li><strong>10-band equalizer</strong>Use a preset, or draw your own curve and save it.</li>
+      <li><strong>Sleep timer</strong>Choose how long, and the music stops by itself.</li>
+      <li><strong>Playlists and queue</strong>Browse by song, album, artist or genre, and build your own lists.</li>
+    </ul>
+  </div>
+</section>
 
-  <footer>
+<section class="wrap">
+  <h2>It plays the files you already have</h2>
+  <p class="formats"><span>MP4</span> <span>MKV</span> <span>AVI</span> <span>MOV</span> <span>WMV</span> <span>FLV</span> <span>TS</span> <span>M2TS</span> <span>WebM</span></p>
+  <div class="cols">
+    <div><h3>Up to 4K</h3><p>Full HD and 4K files play as they are, if your phone can decode them.</p></div>
+    <div><h3>All your storage</h3><p>Browse the phone, an SD card or a USB drive with the built-in file browser.</p></div>
+    <div><h3>From other apps</h3><p>Open a video from your file manager, or share it to Float Video Player.</p></div>
+    <div><h3>Where you left off</h3><p>Videos longer than 5 minutes start again at the point where you stopped.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="look">
+  <div class="wrap"><h2 id="look">A look inside the app</h2></div>
+  <div class="shots" tabindex="0" role="region" aria-label="Screenshots">
+    <img src="./img/01_floating_player.webp" width="720" height="1280" loading="lazy" alt="A video in a floating window on top of a web page">
+    <img src="./img/02_window_controls.webp" width="720" height="1280" loading="lazy" alt="The controls of the floating window: seek bar, volume, speed and loop">
+    <img src="./img/03_multi_window.webp" width="720" height="1280" loading="lazy" alt="Two videos playing at the same time, each in its own floating window">
+    <img src="./img/04_background_audio.webp" width="720" height="1280" loading="lazy" alt="Music playing in the background, with controls in the notification">
+    <img src="./img/05_equalizer.webp" width="720" height="1280" loading="lazy" alt="The 10-band equalizer with presets">
+    <img src="./img/06_formats.webp" width="720" height="1280" loading="lazy" alt="The file browser with MKV, MP4, MOV and WebM videos">
+    <img src="./img/07_sleep_timer.webp" width="720" height="1280" loading="lazy" alt="The sleep timer, set to 30 minutes">
+  </div>
+</section>
+
+<section class="wrap" id="start">
+  <h2>Your first floating video</h2>
+  <ol class="steps">
+    <li><strong>Install and allow access</strong>Let the app see your videos and display over other apps. Android asks for both the first time.</li>
+    <li><strong>Tap a video</strong>It opens in a floating window. The menu next to a video also has full screen and “Play as audio”.</li>
+    <li><strong>Go on with your day</strong>Open any other app. Drag the window out of the way, or pull its corner to resize it.</li>
+  </ol>
+  <p style="margin-top:28px">More help: <a href="./guide.html">how to float videos, add subtitles, listen with the screen off, and cast</a>.</p>
+</section>
+
+<section class="wrap" id="privacy">
+  <h2>Free, and clear about what it uses</h2>
+  <table>
+    <tr><th scope="row">Price</th><td>Free, supported by ads from Google AdMob. No paid version and nothing to buy in the app.</td></tr>
+    <tr><th scope="row">Your files</th><td>Played on your phone. They are not uploaded, and no account is needed.</td></tr>
+    <tr><th scope="row">Display over other apps</th><td>Needed for the floating window. Full screen works without it.</td></tr>
+    <tr><th scope="row">Videos and audio</th><td>Needed to list and play the files on your phone.</td></tr>
+    <tr><th scope="row">Notifications</th><td>Used for the playback controls while you are in another app.</td></tr>
+    <tr><th scope="row">Ad consent</th><td>In the EEA and the UK the app asks before showing personalised ads. Change your choice at any time in <em>Settings &rarr; Ad Privacy Settings</em>.</td></tr>
+    <tr><th scope="row">Usage and crash reports</th><td>Anonymous. Turn them off in <em>Settings &rarr; Usage &amp; crash reporting</em>.</td></tr>
+  </table>
+  <p style="margin-top:20px">Everything in detail: <a href="https://nguyenminhthuanvnn.github.io/netsofttouch/privacy-policy.html">Float Video Player privacy policy</a> and <a href="./terms-of-use.html">Terms of Use</a>.</p>
+</section>
+
+<section class="wrap" id="faq">
+  <h2>Questions and answers</h2>
+  <div class="qa">
+    <div><h3>How do I play a video in a floating window on Android?</h3><p>Install Float Video Player, allow it to see your videos and to display over other apps, then tap a video. It opens in a floating window that stays on top while you use other apps. <a href="./guide.html#float">Steps</a></p></div>
+    <div><h3>Can it play several videos at the same time?</h3><p>Yes. Each video opens in its own window, and you can tile or cascade them. How many run smoothly depends on your phone. To keep it to one window, turn on Single Video Mode in Settings. <a href="./guide.html#several">Steps</a></p></div>
+    <div><h3>Which video formats does it play?</h3><p>MP4, MKV, AVI, MOV, WMV, FLV, TS, M2TS, WebM and more, up to 4K if your phone can decode it. Playback is based on LibVLC, so most files play without converting them first.</p></div>
+    <div><h3>Does it support subtitles?</h3><p>Yes. Choose a subtitle track inside the video, or load an SRT, ASS, SSA, VTT or SUB file. You can shift the timing in 0.1-second steps and change the size, color, outline and background. <a href="./guide.html#subtitles">Steps</a></p></div>
+    <div><h3>Can I listen to a video with the screen off?</h3><p>Yes. Choose “Play as audio” in the menu of the video. The sound goes on with the screen off, with controls in the notification, on the lock screen and on your headset. <a href="./guide.html#screen-off">Steps</a></p></div>
+    <div><h3>Can it float YouTube or a streaming app?</h3><p>No. Float Video Player plays video and audio files that are on your phone, on an SD card or USB drive, or shared to it from another app. It does not play, download or convert videos from YouTube or other streaming services.</p></div>
+    <div><h3>How is it different from picture-in-picture?</h3><p>Picture-in-picture is offered by each app for its own video, with a small window and few controls. Float Video Player gives your own files a window with a seek bar, speed, subtitles and audio tracks, in the size you want, and more than one at a time.</p></div>
+    <div><h3>Is Float Video Player free?</h3><p>Yes. It is supported by ads from Google AdMob. There is no paid version and nothing to buy in the app.</p></div>
+    <div><h3>Why does it ask to display over other apps?</h3><p>Android requires that permission for any window that stays on top of other apps, and the floating window is exactly that. Without it you can still play videos in full screen.</p></div>
+    <div><h3>Are my videos uploaded anywhere?</h3><p>No. Your files are played on your phone and are not uploaded. The app goes online for ads, and for usage and crash reports that you can turn off in Settings.</p></div>
+    <div><h3>Can I watch on my TV?</h3><p>You can cast a video to a Chromecast or a supported smart TV on the same Wi-Fi network, from the Cast button of the player. <a href="./guide.html#cast">Steps</a></p></div>
+    <div><h3>Which phones and languages does it support?</h3><p>Phones and tablets with Android 6.0 or later. The app is in 18 languages, among them English, Spanish, Portuguese, Hindi, Indonesian, Arabic, Japanese, Korean, Chinese and Vietnamese. There is no iPhone version.</p></div>
+  </div>
+</section>
+
+<div class="end">
+  <div class="wrap">
+    <h2>Put your next video in a window</h2>
+    <p>Free on Google Play, for Android 6.0 or later.</p>
+    <a class="badge" href="https://play.google.com/store/apps/details?id=com.floatvideo.free"><img src="./img/google-play-badge.png" width="201" height="78" alt="Get Float Video Player on Google Play"></a>
+  </div>
+</div>
+
+<div class="wrap small">
+  <div id="support">
+    <h2>Support</h2>
+    <ul>
+      <li>Email <a href="mailto:nguyenminhthuanvnn@gmail.com?subject=Float%20Video%20Player%20support">nguyenminhthuanvnn@gmail.com</a> with questions or bug reports.</li>
+      <li>Please include your device model, Android version and the app version from Settings.</li>
+      <li>By NetSoftTouch &middot; Package <code>com.floatvideo.free</code></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Licensing</h2>
+    <ul>
+      <li>Float Video Player uses LibVLC for Android <code>3.7.6</code>, licensed under the GNU Lesser General Public License v2.1 or later. LibVLC is used unmodified and linked dynamically.</li>
+      <li>The complete corresponding source for that version is published by VideoLAN at <a href="https://code.videolan.org/videolan/vlc-android">code.videolan.org/videolan/vlc-android</a>.</li>
+      <li>A copy of the corresponding source is also available on request for at least three years from <a href="mailto:nguyenminhthuanvnn@gmail.com">nguyenminhthuanvnn@gmail.com</a>.</li>
+      <li>The full licence texts, and the statement covering your right to relink the app against a modified LibVLC, are shipped inside the app under <em>Settings &rarr; Open Source Licenses</em>. That copy is the authoritative one.</li>
+      <li>VLC&reg; and VideoLAN&reg; are registered trademarks of the VideoLAN non-profit organization. Float Video Player is an independent application and is not affiliated with, endorsed by, or sponsored by VideoLAN.</li>
+      <li>Sample footage on this page: NOAA Ocean Exploration, NASA, USGS and U.S. National Park Service (public domain). These agencies do not endorse the app.</li>
+    </ul>
+  </div>
+</div>
+</main>
+
+<footer class="wrap">
+  <nav aria-label="Footer">
     <a href="../">NetSoftTouch</a>
+    <a href="./guide.html">Guide</a>
     <a href="https://nguyenminhthuanvnn.github.io/netsofttouch/privacy-policy.html">Privacy Policy</a>
     <a href="./terms-of-use.html">Terms of Use</a>
-    <div style="margin-top:14px">&copy; 2026 NetSoftTouch</div>
-  </footer>
+  </nav>
+  <div>&copy; 2026 NetSoftTouch</div>
+  <div>Google Play and the Google Play logo are trademarks of Google LLC.</div>
+</footer>
 
-</div>
+<script src="./float.js" defer></script>
 </body>
 </html>
