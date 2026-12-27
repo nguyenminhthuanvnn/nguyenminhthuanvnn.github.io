@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to listen to PDFs, books, web pages and printed pages on Android — Pagelark guide</title>
+<meta name="description" content="Step by step: listen to a PDF without internet, have an EPUB book, a web article or a printed page read aloud, keep playing with the screen off, save a document as MP3, and set up dyslexia-friendly reading in Pagelark for Android.">
+<link rel="canonical" href="https://nguyenminhthuanvnn.github.io/pagelark/android/guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to listen to PDFs, books, web pages and printed pages on Android — Pagelark guide">
+<meta property="og:description" content="Step by step: listen to a PDF without internet, have an EPUB book, a web article or a printed page read aloud, keep playing with the screen off, save a document as MP3, and set up dyslexia-friendly reading in Pagelark for Android.">
+<meta property="og:url" content="https://nguyenminhthuanvnn.github.io/pagelark/android/guide.html">
+<meta property="og:image" content="https://nguyenminhthuanvnn.github.io/pagelark/android/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e3e6ea;
+    --fg: #16191d; --muted: #5c636d; --accent: #3b5f85;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101317; --surface: #171b21; --border: #272d36;
+      --fg: #e9ecf1; --muted: #9aa3af; --accent: #a9cdf5;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
+  .back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin: 24px 0 36px; }
+  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .brand img { width: 72px; height: 72px; border-radius: 16px; flex: none; }
+  h1 { font-size: 1.9rem; margin: 0; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 2px 0 0; font-size: 1rem; }
+  h2 { font-size: 1.15rem; margin: 40px 0 12px; letter-spacing: -0.01em; }
+  h3 { font-size: 0.8rem; margin: 22px 0 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .tag { color: var(--fg); margin: 0; font-size: 1.05rem; }
+  .meta { color: var(--muted); font-size: 0.88rem; margin-top: 14px; }
+  a { color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .item {
+    border: 1px solid var(--border); background: var(--surface);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .item strong { display: block; font-size: 0.95rem; font-weight: 600; }
+  .item span { color: var(--muted); font-size: 0.88rem; }
+  ul { padding-left: 20px; color: var(--muted); }
+  li { margin: 6px 0; }
+  li strong { color: var(--fg); }
+  .note {
+    border-left: 3px solid var(--accent); background: var(--surface);
+    padding: 12px 16px; margin: 24px 0; border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-weight: 600; }
+  td { color: var(--muted); }
+  .badge { display: inline-block; margin: 8px 0 0 -12px; line-height: 0; }
+  .badge img { height: 74px; width: auto; }
+  .shots {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -20px 8px; padding: 0 20px 12px;
+  }
+  .shots img {
+    flex: none; width: 230px; height: auto; aspect-ratio: 9 / 16;
+    border-radius: 18px; border: 1px solid var(--border); scroll-snap-align: start;
+  }
+  .end { text-align: center; margin-top: 48px; }
+  footer {
+    margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.9rem;
+  }
+  footer a { margin-right: 16px; }
+  h3.q { text-transform: none; letter-spacing: 0; color: var(--fg); font-size: 1rem; margin: 22px 0 4px; }
+  p.a { color: var(--muted); margin: 0; }
+  ol { padding-left: 22px; color: var(--muted); }
+  ol strong, p.a strong { color: var(--fg); }
+  .toc { columns: 2; column-gap: 28px; }
+  @media (max-width: 560px) { .toc { columns: 1; } }
+  h2.q { font-size: 1.15rem; margin: 44px 0 8px; scroll-margin-top: 16px; }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I listen to a PDF on Android without an internet connection?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open the PDF in Pagelark and tap Play. The text is taken out of the file and read aloud on the phone, so it also works in airplane mode, once an offline voice for the language is installed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I have an EPUB book read aloud?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Import the EPUB file from your phone and tap Play. Pagelark shows the names of the chapters and remembers the sentence where you stopped. The book must be free of DRM."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I listen to a web article?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Share the page from your browser to Pagelark. It fetches the page once, keeps the text of the article and reads it aloud. After that the article is on your phone and needs no connection."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I have a printed page read aloud?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Photograph the page with Pagelark. The text is recognised on the phone and becomes a document you can listen to. The free plan includes 10 scanned pages a day; Pro has no limit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I keep listening with the screen off?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start reading, then lock the phone or open another app. Pagelark keeps playing, with controls on the lock screen and in the notification."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I save a document as an MP3?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open the document, then choose Export audio in the menu and pick MP3 or M4A. The file is made on your phone. The free plan has 1 export a day of up to 20 minutes; Pro has unlimited full-length exports."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I make a page easier to read with dyslexia?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tap Aa in the Reader and turn on Dyslexia-friendly reading. You can use the OpenDyslexic font, wider spacing and a soft page color, and listen while each word is highlighted. All of this is in the free plan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I change the voice or add a language?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tap the name of the voice in the Reader and choose another one. Pagelark reads with the voices of your phone’s text-to-speech engine, and more can be downloaded in the settings of Android."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use it to learn a language?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Slow the voice down, hold a sentence to translate it or one of its words on the phone, and use Listen and repeat to say each sentence after the voice."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="./">&larr; Pagelark for Android</a>
+
+  <header>
+    <h1>How to listen to what you read on Android</h1>
+    <p class="tag" style="margin-top:12px">Short steps for PDFs, books, web articles and printed pages, with Pagelark for Android. The reading is done on your phone, without an account and without ads.</p>
+    <p class="meta">By NetSoftTouch &middot; Pagelark 1.4.0 &middot; Updated December 27, 2026</p>
+    <p class="meta">These steps are for the Android app. <a href="../">Pagelark for iPhone and iPad</a> is a separate app.</p>
+  </header>
+
+  <h2>Before you start</h2>
+  <ul>
+    <li>Install Pagelark from <a href="https://play.google.com/store/apps/details?id=com.pagelark.reader">Google Play</a>. It needs Android 8.0 or later.</li>
+    <li>Check that your phone has an offline voice for your language. Most phones do; if not, see <a href="#voices">how to add one</a>.</li>
+  </ul>
+
+  <h2>On this page</h2>
+  <ul class="toc">
+    <li><a href="#pdf">How do I listen to a PDF on Android without an internet connection?</a></li>
+    <li><a href="#epub">How do I have an EPUB book read aloud?</a></li>
+    <li><a href="#web">How do I listen to a web article?</a></li>
+    <li><a href="#scan">How do I have a printed page read aloud?</a></li>
+    <li><a href="#background">How do I keep listening with the screen off?</a></li>
+    <li><a href="#mp3">How do I save a document as an MP3?</a></li>
+    <li><a href="#dyslexia">How do I make a page easier to read with dyslexia?</a></li>
+    <li><a href="#voices">How do I change the voice or add a language?</a></li>
+    <li><a href="#language">Can I use it to learn a language?</a></li>
+  </ul>
+
+  <h2 class="q" id="pdf">How do I listen to a PDF on Android without an internet connection?</h2>
+  <p>Open the PDF in Pagelark and tap Play. The text is taken out of the file and read aloud on the phone, so it also works in airplane mode, once an offline voice for the language is installed.</p>
+  <ol>
+    <li>On <strong>Home</strong>, tap <strong>Import file</strong> and choose the PDF. EPUB, DOCX and TXT files open the same way.</li>
+    <li>Tap <strong>Play</strong>. Each word is highlighted as it is spoken, and the page scrolls along.</li>
+    <li>Tap any word to continue from there, or go back or forward one sentence at a time.</li>
+  </ol>
+  <p class="a">If Pagelark says <em>No text layer in that PDF</em>, the pages are pictures. <a href="#scan">Scan the pages</a> instead.</p>
+  <p class="a">A file with a password or DRM cannot be read. An older Word file (.doc) has to be saved as .docx first.</p>
+
+  <h2 class="q" id="epub">How do I have an EPUB book read aloud?</h2>
+  <p>Import the EPUB file from your phone and tap Play. Pagelark shows the names of the chapters and remembers the sentence where you stopped. The book must be free of DRM.</p>
+  <ol>
+    <li>Save the EPUB file on your phone, then tap <strong>Import file</strong> on <strong>Home</strong>.</li>
+    <li>Open the book and choose a chapter, or start at the beginning.</li>
+    <li>Come back later from <strong>Continue reading</strong> on <strong>Home</strong>.</li>
+  </ol>
+  <p class="a">Books from a shop or a library app are often locked with DRM. Pagelark does not remove DRM and cannot open those files.</p>
+
+  <h2 class="q" id="web">How do I listen to a web article?</h2>
+  <p>Share the page from your browser to Pagelark. It fetches the page once, keeps the text of the article and reads it aloud. After that the article is on your phone and needs no connection.</p>
+  <ol>
+    <li>In your browser, tap <strong>Share</strong>, then <strong>Pagelark</strong>. You can also paste the link under <strong>Web page link</strong> in the app.</li>
+    <li>To hear it another time, choose <strong>Listen later</strong> in the share menu. Pages and documents on that list play one after another.</li>
+  </ol>
+  <p class="a">Some pages cannot be read this way, for example those that ask you to sign in. Copy the text and use <strong>Paste text</strong>.</p>
+
+  <h2 class="q" id="scan">How do I have a printed page read aloud?</h2>
+  <p>Photograph the page with Pagelark. The text is recognised on the phone and becomes a document you can listen to. The free plan includes 10 scanned pages a day; Pro has no limit.</p>
+  <ol>
+    <li>On <strong>Home</strong>, tap <strong>Scan a page</strong> and allow the camera.</li>
+    <li>Hold the phone straight above the page in good light and take the picture. Add more pages if you need them.</li>
+    <li>Check the recognised text, then listen.</li>
+  </ol>
+  <p class="a">Pictures you already have work too: open them from the scan screen, or share them to Pagelark from your gallery.</p>
+  <p class="a">If the words come out wrong, set the language of the page on the scan screen and take a clearer picture. Handwriting is not reliable.</p>
+
+  <h2 class="q" id="background">How do I keep listening with the screen off?</h2>
+  <p>Start reading, then lock the phone or open another app. Pagelark keeps playing, with controls on the lock screen and in the notification.</p>
+  <ol>
+    <li>Tap <strong>Play</strong>, then lock the phone.</li>
+    <li>To stop by itself, set the <strong>Sleep timer</strong>, from 5 to 45 minutes. Your place is kept.</li>
+  </ol>
+  <p class="a">If the voice stops after a while, allow Pagelark to run in the background in the battery settings of your phone. Some phones close apps to save power.</p>
+
+  <h2 class="q" id="mp3">How do I save a document as an MP3?</h2>
+  <p>Open the document, then choose Export audio in the menu and pick MP3 or M4A. The file is made on your phone. The free plan has 1 export a day of up to 20 minutes; Pro has unlimited full-length exports.</p>
+  <ol>
+    <li>Open the document and tap <strong>&#8942;</strong>, then <strong>Export audio</strong>.</li>
+    <li>Choose <strong>MP3</strong> or <strong>M4A</strong> and save. The document is read through once to record it, which takes about as long as listening to it.</li>
+    <li>Find the file in <strong>Music/Pagelark</strong> on your phone. Any music player can open it.</li>
+  </ol>
+  <p class="a">Export only text you have the right to copy. The <a href="./terms-of-use.html">Terms of Use</a> say more about voices and exported audio.</p>
+
+  <h2 class="q" id="dyslexia">How do I make a page easier to read with dyslexia?</h2>
+  <p>Tap Aa in the Reader and turn on Dyslexia-friendly reading. You can use the OpenDyslexic font, wider spacing and a soft page color, and listen while each word is highlighted. All of this is in the free plan.</p>
+  <ol>
+    <li>Open a document and tap <strong>Aa</strong>.</li>
+    <li>Turn on <strong>Dyslexia-friendly reading</strong>, or set the font, the size, the spacing and the page color one by one.</li>
+    <li>Lower the speed, and use <strong>Repeat sentence</strong> for a line you want to hear again.</li>
+  </ol>
+  <p class="a">People differ in what helps them, so try the settings one at a time. Pagelark is a reading tool, not a medical product.</p>
+
+  <h2 class="q" id="voices">How do I change the voice or add a language?</h2>
+  <p>Tap the name of the voice in the Reader and choose another one. Pagelark reads with the voices of your phone’s text-to-speech engine, and more can be downloaded in the settings of Android.</p>
+  <ol>
+    <li>Open a document and tap the name of the voice.</li>
+    <li>Choose a voice from the list and listen to a sample with <strong>Test</strong>.</li>
+    <li>If your phone has no voice for the language of the document, Pagelark offers <strong>Download voice</strong> when the engine has one. This needs a connection once.</li>
+  </ol>
+  <p class="a">How natural a voice sounds, and which languages there are, depends on the speech engine of your phone.</p>
+
+  <h2 class="q" id="language">Can I use it to learn a language?</h2>
+  <p>Yes. Slow the voice down, hold a sentence to translate it or one of its words on the phone, and use Listen and repeat to say each sentence after the voice.</p>
+  <ol>
+    <li>Set the speed between 0.5&times; and 0.75&times; for a new text.</li>
+    <li>Hold a sentence and tap <strong>Translate</strong>, for the whole sentence or one word of it. The language is downloaded once, after you agree; the translation itself is done on your phone. Powered by <a href="https://cloud.google.com/translate" target="_blank" rel="noopener">Google Translate</a>.</li>
+    <li>Start <strong>Listen and repeat</strong> from the menu of the Reader for a pause after each sentence. The app does not record you. It is a Pro feature that you can try 3 times for free.</li>
+  </ol>
+  <p class="a">A translation made by a machine can be wrong. Check it before you rely on it.</p>
+
+  <h2>Free and Pro</h2>
+  <p>The free plan has no ads. It reads every supported format at speeds from 0.5&times; to 1.5&times;, with up to 5 documents in the library, 10 scanned pages a day and 1 audio export a day of up to 20 minutes. Pagelark Pro, an in-app purchase, removes those limits and adds speeds up to 3&times;, other pitches, Skip citations &amp; links and Listen and repeat. The <a href="./#faq">questions and answers</a> on the main page and the <a href="./privacy-policy.html">Privacy Policy</a> say more.</p>
+
+  <p>Something missing or unclear? Write to <a href="mailto:nguyenminhthuanvnn@gmail.com?subject=Pagelark%20for%20Android%20guide">nguyenminhthuanvnn@gmail.com</a>.</p>
+
+  <footer>
+    <a href="../../">NetSoftTouch</a>
+    <a href="./privacy-policy.html">Privacy Policy</a>
+    <a href="./terms-of-use.html">Terms of Use</a>
+    <a href="../">Pagelark for iPhone and iPad</a>
+    <div style="margin-top:14px">&copy; 2026 NetSoftTouch</div>
+    <div style="margin-top:6px">Google Play and the Google Play logo are trademarks of Google LLC.</div>
+  </footer>
+
+</div>
+</body>
+</html>
