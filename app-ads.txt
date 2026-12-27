@@ -1,5 +1,5 @@
 # app-ads.txt for NetSoftTouch
-# Developer website: https://nguyenminhthuanvnn.github.io/
+# Developer website: https://netsofttouch.com/
 # Apps: NeoVid Converter (com.neovid.converter)
 #       Float Video Player (com.floatvideo.free)
 #       Pagelark (com.pagelark.reader)
