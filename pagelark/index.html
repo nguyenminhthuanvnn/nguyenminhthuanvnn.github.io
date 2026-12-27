@@ -17,73 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon.png">
-<style>
-  :root {
-    --bg: #ffffff; --surface: #f6f7f9; --border: #e3e6ea;
-    --fg: #16191d; --muted: #5c636d; --accent: #0e7490;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #101317; --surface: #171b21; --border: #272d36;
-      --fg: #e9ecf1; --muted: #9aa3af; --accent: #5ad8e6;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
-  .back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
-  header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin: 24px 0 36px; }
-  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
-  .brand img { width: 72px; height: 72px; border-radius: 16px; flex: none; }
-  h1 { font-size: 1.9rem; margin: 0; letter-spacing: -0.02em; }
-  .sub { color: var(--muted); margin: 2px 0 0; font-size: 1rem; }
-  h2 { font-size: 1.15rem; margin: 40px 0 12px; letter-spacing: -0.01em; }
-  h3 { font-size: 0.8rem; margin: 22px 0 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-  .tag { color: var(--fg); margin: 0; font-size: 1.05rem; }
-  .meta { color: var(--muted); font-size: 0.88rem; margin-top: 14px; }
-  a { color: var(--accent); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-  .item {
-    border: 1px solid var(--border); background: var(--surface);
-    border-radius: 10px; padding: 14px 16px;
-  }
-  .item strong { display: block; font-size: 0.95rem; font-weight: 600; }
-  .item span { color: var(--muted); font-size: 0.88rem; }
-  ul { padding-left: 20px; color: var(--muted); }
-  li { margin: 6px 0; }
-  li strong { color: var(--fg); }
-  .note {
-    border-left: 3px solid var(--accent); background: var(--surface);
-    padding: 12px 16px; margin: 24px 0; border-radius: 0 8px 8px 0;
-    font-size: 0.95rem;
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
-  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { font-weight: 600; }
-  td { color: var(--muted); }
-  .badge { display: inline-block; margin-top: 18px; line-height: 0; }
-  .badge img { height: 50px; width: auto; }
-  .shots {
-    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin: 0 -20px 8px; padding: 0 20px 12px;
-  }
-  .shots img {
-    flex: none; width: 210px; height: auto; aspect-ratio: 598 / 1300;
-    border-radius: 18px; border: 1px solid var(--border); scroll-snap-align: start;
-  }
-  .end { text-align: center; margin-top: 48px; }
-  footer {
-    margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
-    color: var(--muted); font-size: 0.9rem;
-  }
-  footer a { margin-right: 16px; }
-  h3.q { text-transform: none; letter-spacing: 0; color: var(--fg); font-size: 1rem; margin: 22px 0 4px; }
-  p.a { color: var(--muted); margin: 0; }
-</style>
+<link rel="stylesheet" href="./style.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -222,26 +156,56 @@
 }
 </script>
 </head>
-<body>
-<div class="wrap">
-
-  <a class="back" href="../">&larr; NetSoftTouch</a>
-
-  <header>
-    <div class="brand">
-      <img src="./icon.png" alt="Pagelark app icon" width="72" height="72">
-      <div>
+<body class="night">
+<div class="hero">
+  <nav class="top wrap" aria-label="Page">
+    <a class="back" href="../">&larr; NetSoftTouch</a>
+    <a href="#features">Features</a>
+    <a href="#pro">Free and Pro</a>
+    <a href="#faq">Questions</a>
+    <a href="#support">Support</a>
+  </nav>
+<header class="wrap hero-in">
+    <div class="intro">
+      <div class="brand">
+        <img src="./icon.png" alt="Pagelark app icon" width="88" height="88">
         <h1>Pagelark</h1>
         <p class="sub">Read aloud &amp; text to speech</p>
       </div>
+      <p class="meta">By NetSoftTouch &middot; iPhone and iPad, iOS 17 or later &middot; Works offline</p>
+      <a class="badge" href="https://apps.apple.com/app/id6820415028"><img src="./img/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
+      <p class="other" id="android"><strong>On Android?</strong> This page is about the iPhone and iPad app. Pagelark for Android is a separate app with different features and <a href="./android/">its own page</a>.</p>
     </div>
-    <p class="tag">Listen to your PDFs, EPUB books, Word documents, web articles, scanned pages and notes, with every word highlighted as it is read. Pagelark reads with the voices built into your iPhone or iPad, keeps playing with the screen locked, and does all its work on your device. On iPhones and iPads with Apple Intelligence, it can also summarize a document, answer your questions about it and make flashcards, all on the device. Your documents are never uploaded to us, there are no ads, and no account is needed.</p>
-    <p class="meta">By NetSoftTouch &middot; iPhone and iPad, iOS 17 or later &middot; Works offline</p>
-    <p class="meta" id="android"><strong>On Android?</strong> This page is about the iPhone and iPad app. Pagelark for Android is a separate app with different features and <a href="./android/">its own page</a>.</p>
-    <a class="badge" href="https://apps.apple.com/app/id6820415028"><img src="./img/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
-  </header>
+    <div class="stage">
+      <svg class="arcs" viewBox="0 0 200 200" aria-hidden="true"><path d="M62 138A54 54 0 0 0 62 62"/><path d="M92 164A92 92 0 0 0 92 36"/><path d="M122 190A130 130 0 0 0 122 10"/></svg>
+      <div class="sheet" data-page="black">
+        <p class="tag">Listen to your PDFs, EPUB books, Word documents, web articles, scanned pages and notes, with every word highlighted as it is read. Pagelark reads with the voices built into your iPhone or iPad, keeps playing with the screen locked, and does all its work on your device. On iPhones and iPads with Apple Intelligence, it can also summarize a document, answer your questions about it and make flashcards, all on the device. Your documents are never uploaded to us, there are no ads, and no account is needed.</p>
+        <div class="player" role="group" aria-label="Player">
+          <div class="track" aria-hidden="true"><i></i></div>
+          <div class="keys">
+            <button type="button" class="pill speed" aria-label="Speed 1&times;">1&times;</button>
+            <button type="button" class="prev" aria-label="Previous sentence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2.4v12H6zM18.500 6v12L9.500 12z"/></svg></button>
+            <button type="button" class="play" aria-label="Play"></button>
+            <button type="button" class="next" aria-label="Next sentence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.600 6H18v12h-2.400zM5.500 6l9 6-9 6z"/></svg></button>
+            <button type="button" class="pill easy-key" aria-pressed="false" aria-label="Dyslexia-friendly reading">Aa</button>
+          </div>
+          <div class="looks" role="group" aria-label="Page color">
+            <button type="button" data-page="black" aria-pressed="true" aria-label="Page color: Black"><i style="--dot:#000"></i></button>
+            <button type="button" data-page="cream" aria-pressed="false" aria-label="Page color: Cream"><i style="--dot:var(--cream)"></i></button>
+            <button type="button" data-page="peach" aria-pressed="false" aria-label="Page color: Peach"><i style="--dot:var(--peach)"></i></button>
+            <button type="button" data-page="mint" aria-pressed="false" aria-label="Page color: Mint"><i style="--dot:var(--mint)"></i></button>
+            <button type="button" data-page="blue" aria-pressed="false" aria-label="Page color: Blue"><i style="--dot:var(--sky)"></i></button>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Press play and this paragraph is read to you, or tap any word to start from its sentence. The voice here is your browser&rsquo;s; the app uses the voices on your iPhone or iPad.</p>
+    </div>
+</header>
+</div>
 
-  <div class="shots" aria-label="Screenshots">
+<main>
+<div class="strip">
+  <div class="shots" role="region" tabindex="0" aria-label="Screenshots">
     <img src="./img/01_read_aloud.webp" width="598" height="1300" alt="Read aloud with word-by-word highlighting, using private on-device voices">
     <img src="./img/ai_02_ai_summary.webp" width="598" height="1300" alt="AI summary: get the key points of any document; 3 free summaries, unlimited with Pro. Requires Apple Intelligence">
     <img src="./img/ai_03_ask_your_document.webp" width="598" height="1300" loading="lazy" alt="Ask your document: ask a question and hear where the answer is from; 3 free questions, unlimited with Pro. Requires Apple Intelligence">
@@ -253,151 +217,213 @@
     <img src="./img/09_highlights_notes.webp" width="598" height="1300" loading="lazy" alt="Highlights and notes: mark sentences in four colors, write notes and share them as Markdown">
     <img src="./img/10_listen_later.webp" width="598" height="1300" loading="lazy" alt="Listen later: line up documents and they play one after another">
   </div>
+  <p class="meta wrap">The screenshots show the iPhone app.</p>
+</div>
 
-  <p class="meta">The screenshots show the iPhone app.</p>
+<section class="head" id="features"><div class="wrap"><h2>What it does on iPhone and iPad</h2></div></section>
 
-  <h2>What it does on iPhone and iPad</h2>
-  <h3>Bring in anything</h3>
-  <div class="grid">
-    <div class="item"><strong>Documents</strong><span>PDF, EPUB (DRM-free), DOCX and TXT, from Files, another app&rsquo;s Share menu, or dragged onto Home on iPad</span></div>
-    <div class="item"><strong>Web articles</strong><span>Paste a link or share it from Safari; Pagelark keeps the article text and drops the clutter</span></div>
-    <div class="item"><strong>Camera scan</strong><span>Photograph printed pages and listen to them. Text is recognised on your device</span></div>
-    <div class="item"><strong>Pasted text</strong><span>Paste or type anything and hear it straight away</span></div>
+<section>
+  <div class="wrap pair">
+    <div>
+      <h3>Bring in anything</h3>
+      <div class="items">
+        <div><strong>Documents</strong><span>PDF, EPUB (DRM-free), DOCX and TXT, from Files, another app&rsquo;s Share menu, or dragged onto Home on iPad</span></div>
+        <div><strong>Web articles</strong><span>Paste a link or share it from Safari; Pagelark keeps the article text and drops the clutter</span></div>
+        <div><strong>Camera scan</strong><span>Photograph printed pages and listen to them. Text is recognised on your device</span></div>
+        <div><strong>Pasted text</strong><span>Paste or type anything and hear it straight away</span></div>
+      </div>
+    </div>
+    <div class="pic"><img src="./img/ui-home.webp" width="660" height="1434" loading="lazy" alt="Pagelark Home on iPhone, with Paste text, Import file, Scan a page and Web link"></div>
   </div>
-  <h3>Listen</h3>
-  <div class="grid">
-    <div class="item"><strong>Word-by-word highlight</strong><span>The word and sentence being read are marked and kept in view as the text scrolls</span></div>
-    <div class="item"><strong>Voices &amp; speed</strong><span>Every voice installed on your device, 0.5&times;&ndash;1.5&times; free, up to 3&times; and other pitches with Pro</span></div>
-    <div class="item"><strong>Background playback</strong><span>Keep listening with the screen locked, with controls on the Lock Screen, in Control Center and over AirPlay</span></div>
-    <div class="item"><strong>Sleep timer</strong><span>Stop reading after a set time. Shake to extend it is Pro</span></div>
-    <div class="item"><strong>Skip citations &amp; links</strong><span>The Smart Academic Filter leaves out references and URLs in papers (Pro)</span></div>
-    <div class="item"><strong>Repeat sentence</strong><span>Hear a sentence again, or jump sentence by sentence</span></div>
-    <div class="item"><strong>Listen and repeat</strong><span>For language learners: Pagelark reads a sentence, then waits while you say it (Pro, 3 free tries)</span></div>
-    <div class="item"><strong>Listen later</strong><span>Line up documents, or save a page from Safari, and they play one after another</span></div>
-    <div class="item"><strong>Widget &amp; Siri</strong><span>See what you were listening to and play it from the Home Screen or Lock Screen, or say &ldquo;Continue listening in Pagelark&rdquo;</span></div>
+</section>
+
+<section class="line">
+  <div class="wrap pair flip long">
+    <div>
+      <h3>Listen</h3>
+      <div class="items">
+        <div><strong>Word-by-word highlight</strong><span>The word and sentence being read are marked and kept in view as the text scrolls</span></div>
+        <div><strong>Voices &amp; speed</strong><span>Every voice installed on your device, 0.5&times;&ndash;1.5&times; free, up to 3&times; and other pitches with Pro</span></div>
+        <div><strong>Background playback</strong><span>Keep listening with the screen locked, with controls on the Lock Screen, in Control Center and over AirPlay</span></div>
+        <div><strong>Sleep timer</strong><span>Stop reading after a set time. Shake to extend it is Pro</span></div>
+        <div><strong>Skip citations &amp; links</strong><span>The Smart Academic Filter leaves out references and URLs in papers (Pro)</span></div>
+        <div><strong>Repeat sentence</strong><span>Hear a sentence again, or jump sentence by sentence</span></div>
+        <div><strong>Listen and repeat</strong><span>For language learners: Pagelark reads a sentence, then waits while you say it (Pro, 3 free tries)</span></div>
+        <div><strong>Listen later</strong><span>Line up documents, or save a page from Safari, and they play one after another</span></div>
+        <div><strong>Widget &amp; Siri</strong><span>See what you were listening to and play it from the Home Screen or Lock Screen, or say &ldquo;Continue listening in Pagelark&rdquo;</span></div>
+      </div>
+    </div>
+    <div class="pic"><img src="./img/ui-player.webp" width="660" height="1434" loading="lazy" alt="The full-screen player in Pagelark, with speed, sleep timer, voice, up next and export"></div>
   </div>
-  <h3 id="read">Read</h3>
-  <div class="grid">
-    <div class="item"><strong>Dyslexia-friendly reading</strong><span>One switch sets the OpenDyslexic font, wider spacing and a soft page color. Each can also be set on its own</span></div>
-    <div class="item"><strong>Highlights and notes</strong><span>Hold a sentence to mark it in one of four colors or write a note. Find them all in one list and share them as Markdown</span></div>
-    <div class="item"><strong>Look up and translate</strong><span>Hold a sentence to look up a word in your device&rsquo;s dictionaries, or to translate the sentence on the device (iOS 18 or later)</span></div>
-    <div class="item"><strong>Chapter names</strong><span>EPUB books show the names of their chapters, also in search and in your notes</span></div>
+</section>
+
+<section class="tone t-cream" id="read">
+  <div class="wrap pair">
+    <div>
+      <h3>Read</h3>
+      <div class="items">
+        <div><strong>Dyslexia-friendly reading</strong><span>One switch sets the OpenDyslexic font, wider spacing and a soft page color. Each can also be set on its own</span></div>
+        <div><strong>Highlights and notes</strong><span>Hold a sentence to mark it in one of four colors or write a note. Find them all in one list and share them as Markdown</span></div>
+        <div><strong>Look up and translate</strong><span>Hold a sentence to look up a word in your device&rsquo;s dictionaries, or to translate the sentence on the device (iOS 18 or later)</span></div>
+        <div><strong>Chapter names</strong><span>EPUB books show the names of their chapters, also in search and in your notes</span></div>
+      </div>
+    </div>
+    <div class="pic two"><img src="./img/ui-dyslexia.webp" width="660" height="1434" loading="lazy" alt="The Reader with the OpenDyslexic font, wide spacing and a cream page"><img src="./img/ui-highlights.webp" width="660" height="1434" loading="lazy" alt="Highlights and notes in four colors, ready to share as Markdown"></div>
   </div>
-  <h3 id="ai">AI on your device (iPhone and iPad only)</h3>
-  <div class="grid">
-    <div class="item"><strong>Summary</strong><span>A short overview and the key points, in the document&rsquo;s language. Tap Listen to hear it</span></div>
-    <div class="item"><strong>Ask</strong><span>Ask a question and get an answer from the document, with the places it came from. Tap one to listen from there</span></div>
-    <div class="item"><strong>Study</strong><span>Flashcards and a short quiz made from the document, each answer shown with its sentence from the text; export to PDF, Markdown, Anki or Quizlet with Pro. Cards you don&rsquo;t know yet come back after 1, 3 and 7 days</span></div>
-    <div class="item"><strong>Explain or simplify</strong><span>Hold a hard sentence and have it explained, or said in simpler words</span></div>
-    <div class="item"><strong>Based on your document</strong><span>Key points, answers and cards come from its own text, not from the web</span></div>
-  </div>
-  <p class="note">
+</section>
+
+<section id="ai">
+  <div class="wrap">
+    <h3>AI on your device (iPhone and iPad only)</h3>
+    <div class="trio">
+      <div><img src="./img/ui-summary.webp" width="660" height="1434" loading="lazy" alt="AI summary of a document, with an overview, key facts and key points"><strong>Summary</strong><span>A short overview and the key points, in the document&rsquo;s language. Tap Listen to hear it</span></div>
+      <div><img src="./img/ui-ask.webp" width="660" height="1434" loading="lazy" alt="A question about a document and the answer, with the place it came from"><strong>Ask</strong><span>Ask a question and get an answer from the document, with the places it came from. Tap one to listen from there</span></div>
+      <div><img src="./img/ui-study.webp" width="660" height="1434" loading="lazy" alt="A quiz question made from a document, with the answer and its sentence from the text"><strong>Study</strong><span>Flashcards and a short quiz made from the document, each answer shown with its sentence from the text; export to PDF, Markdown, Anki or Quizlet with Pro. Cards you don&rsquo;t know yet come back after 1, 3 and 7 days</span></div>
+    </div>
+    <div class="items">
+        <div><strong>Explain or simplify</strong><span>Hold a hard sentence and have it explained, or said in simpler words</span></div>
+        <div><strong>Based on your document</strong><span>Key points, answers and cards come from its own text, not from the web</span></div>
+      </div>
+    <p class="note">
     <strong>Requires Apple Intelligence.</strong> The AI features work on an iPhone 15 Pro or later, or an iPad with an M1 or A17 Pro chip or later, on iOS or iPadOS 26 or later, with Apple Intelligence turned on, in the languages and regions where Apple offers it. On other devices Pagelark still reads everything aloud; the AI features are hidden and are not part of Pro there. <strong>AI can make mistakes:</strong> check important details against the document (see the <a href="./terms-of-use.html#ai">Terms of Use</a>). Your text is processed on the device and never sent to a cloud AI.
-  </p>
-  <h3>And more</h3>
-  <div class="grid">
-    <div class="item"><strong>Audio export</strong><span>Save a document as an MP3 or M4A file to play anywhere</span></div>
-    <div class="item"><strong>Library &amp; search</strong><span>Reading progress, favourites and search across your documents, all stored on the device</span></div>
-    <div class="item"><strong>Your own voice</strong><span>Made a Personal Voice in Settings &rsaquo; Accessibility? Pagelark can read your documents with it, on the device</span></div>
-    <div class="item"><strong>Quote cards</strong><span>Turn a passage into an image to save or share</span></div>
-    <div class="item"><strong>Backup</strong><span>Keep a copy of your library in a folder you choose, such as iCloud Drive or a USB drive, and bring it back on a new iPhone or iPad. Off until you turn it on</span></div>
-    <div class="item"><strong>Made for iPad</strong><span>The AI and your highlights open beside the text. Two columns on Home, drag and drop, keyboard shortcuts in the Reader and trackpad support</span></div>
+    </p>
   </div>
+</section>
 
-  <p class="note">
+<section class="line">
+  <div class="wrap pair flip">
+    <div>
+      <h3>And more</h3>
+      <div class="items">
+        <div><strong>Audio export</strong><span>Save a document as an MP3 or M4A file to play anywhere</span></div>
+        <div><strong>Library &amp; search</strong><span>Reading progress, favourites and search across your documents, all stored on the device</span></div>
+        <div><strong>Your own voice</strong><span>Made a Personal Voice in Settings &rsaquo; Accessibility? Pagelark can read your documents with it, on the device</span></div>
+        <div><strong>Quote cards</strong><span>Turn a passage into an image to save or share</span></div>
+        <div><strong>Backup</strong><span>Keep a copy of your library in a folder you choose, such as iCloud Drive or a USB drive, and bring it back on a new iPhone or iPad. Off until you turn it on</span></div>
+        <div><strong>Made for iPad</strong><span>The AI and your highlights open beside the text. Two columns on Home, drag and drop, keyboard shortcuts in the Reader and trackpad support</span></div>
+      </div>
+    </div>
+    <div class="pic wide"><img src="./img/ui-ipad.webp" width="1000" height="1333" loading="lazy" alt="The Reader on iPad with highlights and notes open beside the text"></div>
+  </div>
+</section>
+
+<section class="vow">
+  <div class="wrap">
+    <p>
     <strong>Data Not Collected on iPhone and iPad.</strong> Pagelark has no ads, no analytics, no tracking and no account. Documents are opened, scanned and read aloud on your iPhone or iPad. They leave it only if you back up your library to a folder outside the device, such as one in your iCloud Drive, which we cannot see. The app connects to the internet only to fetch a web article you ask for, to buy or restore Pro through the App Store, and to open links you tap. See the <a href="./privacy-policy.html">Privacy Policy</a>.
-  </p>
+    </p>
+  </div>
+</section>
 
-  <h2>Free and Pro</h2>
-  <table>
-    <tr><th>Free</th><td>Read aloud with word-by-word highlighting, every supported format and the voices your device offers to apps, background playback and the sleep timer, Listen later, the widget, highlights and notes, looking up and translating, reading with your Personal Voice, and the dyslexia-friendly text settings. Speed from 0.5&times; to 1.5&times;, up to 5 documents in your library, 10 scanned pages a day, and 1 audio export a day of up to 20 minutes. AI summaries, questions, study sets and explained sentences (on devices with Apple Intelligence), listen and repeat, faster speeds, other pitches, Skip citations &amp; links and shake to extend can each be tried 3 times for free.</td></tr>
-    <tr><th>Pro</th><td>Unlimited AI summaries, questions, study sets and explained sentences (on devices with Apple Intelligence), listen and repeat, export of study notes to PDF, Markdown, Anki or Quizlet, speed up to 3&times; and adjustable pitch, the Smart Academic Filter, shake to extend the sleep timer, an unlimited library, unlimited scans, unlimited full-length MP3 and M4A exports, and quote cards with or without the Pagelark line.</td></tr>
-  </table>
-  <ul>
+<section id="pro">
+  <div class="wrap">
+    <h2>Free and Pro</h2>
+    <div class="plans">
+      <div class="plan"><h3>Free</h3><p>Read aloud with word-by-word highlighting, every supported format and the voices your device offers to apps, background playback and the sleep timer, Listen later, the widget, highlights and notes, looking up and translating, reading with your Personal Voice, and the dyslexia-friendly text settings. Speed from 0.5&times; to 1.5&times;, up to 5 documents in your library, 10 scanned pages a day, and 1 audio export a day of up to 20 minutes. AI summaries, questions, study sets and explained sentences (on devices with Apple Intelligence), listen and repeat, faster speeds, other pitches, Skip citations &amp; links and shake to extend can each be tried 3 times for free.</p></div>
+      <div class="plan pro"><h3>Pro</h3><p>Unlimited AI summaries, questions, study sets and explained sentences (on devices with Apple Intelligence), listen and repeat, export of study notes to PDF, Markdown, Anki or Quizlet, speed up to 3&times; and adjustable pitch, the Smart Academic Filter, shake to extend the sleep timer, an unlimited library, unlimited scans, unlimited full-length MP3 and M4A exports, and quote cards with or without the Pagelark line.</p></div>
+    </div>
+    <ul class="terms">
     <li><strong>Monthly:</strong> billed every month, renews automatically.</li>
     <li><strong>Yearly:</strong> billed every year, renews automatically. Eligible new subscribers may get a free trial. A monthly subscriber can switch to Yearly in the app.</li>
     <li><strong>Lifetime:</strong> one-time purchase, no subscription.</li>
   </ul>
-  <p class="meta">The App Store shows the price in your currency, and any free trial, before you buy. Payment is charged to your Apple Account. Subscriptions renew unless cancelled at least 24 hours before the end of the current period. Manage or cancel in <em>Settings &rarr; [your name] &rarr; Subscriptions</em>. Full details in the <a href="./terms-of-use.html">Terms of Use</a>.</p>
+    <p class="meta">The App Store shows the price in your currency, and any free trial, before you buy. Payment is charged to your Apple Account. Subscriptions renew unless cancelled at least 24 hours before the end of the current period. Manage or cancel in <em>Settings &rarr; [your name] &rarr; Subscriptions</em>. Full details in the <a href="./terms-of-use.html">Terms of Use</a>.</p>
+  </div>
+</section>
 
-  <h2>Requirements</h2>
-  <ul>
+<section class="line" id="who">
+  <div class="wrap side">
+    <h2>Who it&rsquo;s for</h2>
+    <div class="items">
+        <div><strong>People with dyslexia or reading fatigue</strong><span>Hear the text while every word is highlighted, so eyes and ears follow the same line, in the OpenDyslexic font with wider spacing if you like.</span></div>
+        <div><strong>Students</strong><span>Listen to lecture notes, papers and textbooks in PDF or EPUB; the Smart Academic Filter (Pro) skips citations and links in papers.</span></div>
+        <div><strong>Commuters and people on the move</strong><span>Turn articles and documents into listening time, with the screen locked, over AirPlay or as an MP3 file.</span></div>
+        <div><strong>Language learners</strong><span>Hear a text read by your device&rsquo;s voice for that language, slow it down to 0.5&times;, translate a sentence, and say each one after the voice with Listen and repeat (Pro).</span></div>
+        <div><strong>Anyone who cares about privacy</strong><span>Contracts, medical letters or work documents stay on the iPhone: nothing is sent to a server to be read aloud.</span></div>
+      </div>
+  </div>
+</section>
+
+<section class="line">
+  <div class="wrap side">
+    <h2>Requirements</h2>
+    <ul>
     <li>iPhone or iPad with iOS 17 or iPadOS 17 or later. The new look with Liquid Glass appears on iOS 26 and later.</li>
     <li>AI features (Summary, Ask, Study, Explain, Simplify): iPhone 15 Pro, iPhone 15 Pro Max or a later iPhone, or an iPad with an M1 or A17 Pro chip or later, on iOS or iPadOS 26 or later with Apple Intelligence turned on, in a language and region where Apple offers it. They are free to try and unlimited with Pro.</li>
     <li>Formats: PDF, EPUB (without DRM), DOCX, TXT, web pages and photos of printed pages.</li>
     <li>No internet connection is needed to read, scan or export. The app&rsquo;s screens are in English, Vietnamese, Spanish, Portuguese (Brazil), German, French and Japanese, and follow your device language.</li>
     <li>Permissions are asked only when needed: Camera (to scan a page), Add to Photos (to save a quote card) and Notifications (for a reminder before a free trial ends, or when flashcards are due if you turn that on). Pagelark never asks to track you. Personal Voice access is asked only if you choose to read with your own voice.</li>
   </ul>
-
-  <h2 id="who">Who it&rsquo;s for</h2>
-  <div class="grid">
-    <div class="item"><strong>People with dyslexia or reading fatigue</strong><span>Hear the text while every word is highlighted, so eyes and ears follow the same line, in the OpenDyslexic font with wider spacing if you like.</span></div>
-    <div class="item"><strong>Students</strong><span>Listen to lecture notes, papers and textbooks in PDF or EPUB; the Smart Academic Filter (Pro) skips citations and links in papers.</span></div>
-    <div class="item"><strong>Commuters and people on the move</strong><span>Turn articles and documents into listening time, with the screen locked, over AirPlay or as an MP3 file.</span></div>
-    <div class="item"><strong>Language learners</strong><span>Hear a text read by your device&rsquo;s voice for that language, slow it down to 0.5&times;, translate a sentence, and say each one after the voice with Listen and repeat (Pro).</span></div>
-    <div class="item"><strong>Anyone who cares about privacy</strong><span>Contracts, medical letters or work documents stay on the iPhone: nothing is sent to a server to be read aloud.</span></div>
   </div>
+</section>
 
-  <h2 id="faq">Questions and answers</h2>
-  <h3 class="q">Can Pagelark read PDFs aloud on iPhone?</h3>
-  <p class="a">Yes. Open a PDF from Files, another app&rsquo;s Share menu or by dragging it onto Home on iPad, and Pagelark reads it aloud with each word highlighted. It also reads EPUB (without DRM), DOCX, TXT, web articles and photos of printed pages.</p>
-  <h3 class="q">Is there a Pagelark app for Android?</h3>
-  <p class="a">Yes, on Google Play. It is a separate app by the same developer, with different features and <a href="./android/">its own page</a>, Privacy Policy and Terms of Use. This page describes the iPhone and iPad app only. Pro bought in one app does not unlock Pro in the other.</p>
-  <h3 class="q">Does Pagelark work offline?</h3>
-  <p class="a">Yes. Reading aloud, scanning pages and exporting audio all work without an internet connection. The app only goes online to fetch a web article you ask for, to buy or restore Pro, and to open links you tap.</p>
-  <h3 class="q">Is Pagelark free?</h3>
-  <p class="a">Pagelark is free to download, with no ads. The free plan reads every supported format with the voices your device offers to apps, speeds from 0.5&times; to 1.5&times;, background playback and a sleep timer, with up to 5 documents in the library, 10 scanned pages a day and 1 audio export a day. Pagelark Pro (monthly, yearly or a one-time lifetime purchase) removes those limits and adds speeds up to 3&times;, pitch and the Smart Academic Filter.</p>
-  <h3 class="q">Is Pagelark good for dyslexia?</h3>
-  <p class="a">Pagelark highlights the word and the sentence being read and keeps them in view as the text scrolls, which helps readers with dyslexia or ADHD follow along. On iPhone and iPad, one switch in the Reader sets the OpenDyslexic font, wider spacing and a soft page color, in the free plan. You can slow the voice down, repeat a sentence, and scan printed worksheets or letters with the camera to hear them.</p>
-  <h3 class="q">Can I scan a printed page and have it read aloud?</h3>
-  <p class="a">Yes. Photograph a printed page with the camera and Pagelark recognises the text on the device, then reads it aloud. The free plan includes 10 scanned pages a day; Pro has no limit.</p>
-  <h3 class="q">Can I turn a PDF into an MP3 audiobook?</h3>
-  <p class="a">Yes. Pagelark can save a document as an MP3 or M4A file to play in any app. The free plan allows 1 export a day of up to 20 minutes; Pro has unlimited full-length exports.</p>
-  <h3 class="q">Which iPhones and iPads can use Pagelark&rsquo;s AI features?</h3>
-  <p class="a">Summary, Ask and Study use Apple Intelligence, so they need an iPhone 15 Pro, iPhone 15 Pro Max or a later iPhone, or an iPad with an M1 or A17 Pro chip or later, running iOS or iPadOS 26 or later, with Apple Intelligence turned on. On iOS 17 to 18, or on other devices, Pagelark still reads every document aloud; the AI features are simply not shown.</p>
-  <h3 class="q">Are the AI summaries and answers always right?</h3>
-  <p class="a">No AI is always right. Pagelark checks each key point, answer and flashcard against the document&rsquo;s own text and leaves out what it cannot find, and every answer links to the place it came from so you can listen to it. Still, check important details in the document itself, especially for exams, work, health or money.</p>
-  <h3 class="q">Does Pagelark keep playing with the screen locked?</h3>
-  <p class="a">Yes. Playback continues in the background, with controls on the Lock Screen and in Control Center, over AirPlay, and with a sleep timer.</p>
-  <h3 class="q">Which languages can Pagelark read?</h3>
-  <p class="a">Pagelark reads any language your device has a voice for. Its own screens are in English, Vietnamese, Spanish, Portuguese (Brazil), German, French and Japanese.</p>
-  <h3 class="q">Does Pagelark collect my data?</h3>
-  <p class="a">No. The App Store privacy label is Data Not Collected: no analytics, no tracking, no ads and no account. Documents are opened, scanned and read on the device.</p>
+<section class="line" id="faq">
+  <div class="wrap">
+  <h2>Questions and answers</h2>
+  <div class="qa">
+    <div><h3>Can Pagelark read PDFs aloud on iPhone?</h3><p>Yes. Open a PDF from Files, another app&rsquo;s Share menu or by dragging it onto Home on iPad, and Pagelark reads it aloud with each word highlighted. It also reads EPUB (without DRM), DOCX, TXT, web articles and photos of printed pages.</p></div>
+    <div><h3>Is there a Pagelark app for Android?</h3><p>Yes, on Google Play. It is a separate app by the same developer, with different features and <a href="./android/">its own page</a>, Privacy Policy and Terms of Use. This page describes the iPhone and iPad app only. Pro bought in one app does not unlock Pro in the other.</p></div>
+    <div><h3>Does Pagelark work offline?</h3><p>Yes. Reading aloud, scanning pages and exporting audio all work without an internet connection. The app only goes online to fetch a web article you ask for, to buy or restore Pro, and to open links you tap.</p></div>
+    <div><h3>Is Pagelark free?</h3><p>Pagelark is free to download, with no ads. The free plan reads every supported format with the voices your device offers to apps, speeds from 0.5&times; to 1.5&times;, background playback and a sleep timer, with up to 5 documents in the library, 10 scanned pages a day and 1 audio export a day. Pagelark Pro (monthly, yearly or a one-time lifetime purchase) removes those limits and adds speeds up to 3&times;, pitch and the Smart Academic Filter.</p></div>
+    <div><h3>Is Pagelark good for dyslexia?</h3><p>Pagelark highlights the word and the sentence being read and keeps them in view as the text scrolls, which helps readers with dyslexia or ADHD follow along. On iPhone and iPad, one switch in the Reader sets the OpenDyslexic font, wider spacing and a soft page color, in the free plan. You can slow the voice down, repeat a sentence, and scan printed worksheets or letters with the camera to hear them.</p></div>
+    <div><h3>Can I scan a printed page and have it read aloud?</h3><p>Yes. Photograph a printed page with the camera and Pagelark recognises the text on the device, then reads it aloud. The free plan includes 10 scanned pages a day; Pro has no limit.</p></div>
+    <div><h3>Can I turn a PDF into an MP3 audiobook?</h3><p>Yes. Pagelark can save a document as an MP3 or M4A file to play in any app. The free plan allows 1 export a day of up to 20 minutes; Pro has unlimited full-length exports.</p></div>
+    <div><h3>Which iPhones and iPads can use Pagelark&rsquo;s AI features?</h3><p>Summary, Ask and Study use Apple Intelligence, so they need an iPhone 15 Pro, iPhone 15 Pro Max or a later iPhone, or an iPad with an M1 or A17 Pro chip or later, running iOS or iPadOS 26 or later, with Apple Intelligence turned on. On iOS 17 to 18, or on other devices, Pagelark still reads every document aloud; the AI features are simply not shown.</p></div>
+    <div><h3>Are the AI summaries and answers always right?</h3><p>No AI is always right. Pagelark checks each key point, answer and flashcard against the document&rsquo;s own text and leaves out what it cannot find, and every answer links to the place it came from so you can listen to it. Still, check important details in the document itself, especially for exams, work, health or money.</p></div>
+    <div><h3>Does Pagelark keep playing with the screen locked?</h3><p>Yes. Playback continues in the background, with controls on the Lock Screen and in Control Center, over AirPlay, and with a sleep timer.</p></div>
+    <div><h3>Which languages can Pagelark read?</h3><p>Pagelark reads any language your device has a voice for. Its own screens are in English, Vietnamese, Spanish, Portuguese (Brazil), German, French and Japanese.</p></div>
+    <div><h3>Does Pagelark collect my data?</h3><p>No. The App Store privacy label is Data Not Collected: no analytics, no tracking, no ads and no account. Documents are opened, scanned and read on the device.</p></div>
+  </div>
+  </div>
+</section>
 
-  <h2>Legal &amp; Privacy</h2>
-  <ul>
+<section class="line">
+  <div class="wrap small">
+    <div>
+      <h2>Legal &amp; Privacy</h2>
+      <ul>
     <li><a href="./privacy-policy.html">Privacy Policy</a> &mdash; what stays on your device, permissions, purchases and diagnostic reports.</li>
     <li><a href="./terms-of-use.html">Terms of Use</a> &mdash; your licence to use the app, Pagelark Pro, the limits of AI output, your responsibilities and the open-source components.</li>
   </ul>
-
-  <h2 id="support">Support</h2>
-  <ul>
+    </div>
+    <div id="support">
+      <h2>Support</h2>
+      <ul>
     <li>Email <a href="mailto:nguyenminhthuanvnn@gmail.com?subject=Pagelark%20support">nguyenminhthuanvnn@gmail.com</a> with questions, feature suggestions or bug reports.</li>
     <li>Please include your device model, its iOS or iPadOS version and the app version shown in Settings.</li>
     <li>After a crash or freeze, <em>Settings &rarr; Send diagnostic report</em> attaches the technical report iOS kept for the app. It never contains your documents, and nothing is sent unless you send the email.</li>
     <li>To cancel a subscription, go to <em>Settings &rarr; [your name] &rarr; Subscriptions</em>. To get Pro back on a new device, use <em>Restore purchases</em> in the app.</li>
   </ul>
-
-  <h2>Licensing</h2>
-  <ul>
+    </div>
+    <div>
+      <h2>Licensing</h2>
+      <ul>
     <li>Pagelark writes MP3 files with LAME 3.100, licensed under the GNU LGPL v2. It is unmodified and bundled as a separate library so that you can replace it; see Section 5.1 of the <a href="./terms-of-use.html">Terms of Use</a>. Source: <a href="https://lame.sourceforge.io">lame.sourceforge.io</a>.</li>
     <li>Scanned pages that Apple&rsquo;s Vision framework cannot read are recognised with Tesseract OCR and the tessdata_fast language models (Apache License 2.0), bundled in the app.</li>
     <li>Full notices are in the app under <em>Settings &rarr; Open-source licenses</em>.</li>
   </ul>
-
-  <div class="end">
-    <p class="meta">Free to download, with no ads.</p>
-    <a class="badge" href="https://apps.apple.com/app/id6820415028"><img src="./img/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
+    </div>
   </div>
+</section>
+</main>
 
-  <footer>
-    <a href="../">NetSoftTouch</a>
-    <a href="./privacy-policy.html">Privacy Policy</a>
-    <a href="./terms-of-use.html">Terms of Use</a>
-    <a href="./android/">Pagelark for Android</a>
-    <div style="margin-top:14px">&copy; 2026 NetSoftTouch</div>
-  </footer>
-
+<div class="end">
+  <p class="meta">Free to download, with no ads.</p>
+  <a class="badge" href="https://apps.apple.com/app/id6820415028"><img src="./img/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
 </div>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="../">NetSoftTouch</a>
+      <a href="./privacy-policy.html">Privacy Policy</a>
+      <a href="./terms-of-use.html">Terms of Use</a>
+      <a href="./android/">Pagelark for Android</a>
+    </nav>
+    <div>&copy; 2026 NetSoftTouch</div>
+    <div>Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</div>
+  </div>
+</footer>
+<script src="./read.js" defer></script>
 </body>
 </html>

@@ -16,73 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
-<style>
-  :root {
-    --bg: #ffffff; --surface: #f6f7f9; --border: #e3e6ea;
-    --fg: #16191d; --muted: #5c636d; --accent: #3b5f85;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #101317; --surface: #171b21; --border: #272d36;
-      --fg: #e9ecf1; --muted: #9aa3af; --accent: #a9cdf5;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
-  .back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
-  header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin: 24px 0 36px; }
-  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
-  .brand img { width: 72px; height: 72px; border-radius: 16px; flex: none; }
-  h1 { font-size: 1.9rem; margin: 0; letter-spacing: -0.02em; }
-  .sub { color: var(--muted); margin: 2px 0 0; font-size: 1rem; }
-  h2 { font-size: 1.15rem; margin: 40px 0 12px; letter-spacing: -0.01em; }
-  h3 { font-size: 0.8rem; margin: 22px 0 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-  .tag { color: var(--fg); margin: 0; font-size: 1.05rem; }
-  .meta { color: var(--muted); font-size: 0.88rem; margin-top: 14px; }
-  a { color: var(--accent); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-  .item {
-    border: 1px solid var(--border); background: var(--surface);
-    border-radius: 10px; padding: 14px 16px;
-  }
-  .item strong { display: block; font-size: 0.95rem; font-weight: 600; }
-  .item span { color: var(--muted); font-size: 0.88rem; }
-  ul { padding-left: 20px; color: var(--muted); }
-  li { margin: 6px 0; }
-  li strong { color: var(--fg); }
-  .note {
-    border-left: 3px solid var(--accent); background: var(--surface);
-    padding: 12px 16px; margin: 24px 0; border-radius: 0 8px 8px 0;
-    font-size: 0.95rem;
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
-  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { font-weight: 600; }
-  td { color: var(--muted); }
-  .badge { display: inline-block; margin: 8px 0 0 -12px; line-height: 0; }
-  .badge img { height: 74px; width: auto; }
-  .shots {
-    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin: 0 -20px 8px; padding: 0 20px 12px;
-  }
-  .shots img {
-    flex: none; width: 230px; height: auto; aspect-ratio: 9 / 16;
-    border-radius: 18px; border: 1px solid var(--border); scroll-snap-align: start;
-  }
-  .end { text-align: center; margin-top: 48px; }
-  footer {
-    margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
-    color: var(--muted); font-size: 0.9rem;
-  }
-  footer a { margin-right: 16px; }
-  h3.q { text-transform: none; letter-spacing: 0; color: var(--fg); font-size: 1rem; margin: 22px 0 4px; }
-  p.a { color: var(--muted); margin: 0; }
-</style>
+<link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -244,26 +178,56 @@
 }
 </script>
 </head>
-<body>
-<div class="wrap">
-
-  <a class="back" href="../../">&larr; NetSoftTouch</a>
-
-  <header>
-    <div class="brand">
-      <img src="../icon.png" alt="Pagelark app icon" width="72" height="72">
-      <div>
+<body class="day">
+<div class="hero">
+  <nav class="top wrap" aria-label="Page">
+    <a class="back" href="../../">&larr; NetSoftTouch</a>
+    <a href="#features">Features</a>
+    <a href="#pro">Free and Pro</a>
+    <a href="#faq">Questions</a>
+    <a href="#support">Support</a>
+  </nav>
+<header class="wrap hero-in">
+    <div class="intro">
+      <div class="brand">
+        <img src="../icon.png" alt="Pagelark app icon" width="88" height="88">
         <h1>Pagelark for Android</h1>
         <p class="sub">Read aloud &amp; text to speech</p>
       </div>
+      <p class="meta">By NetSoftTouch &middot; Android 8.0 or later &middot; Works offline</p>
+      <a class="badge" href="https://play.google.com/store/apps/details?id=com.pagelark.reader"><img src="./img/google-play-badge.png" width="191" height="74" alt="Get it on Google Play"></a>
+      <p class="other"><strong>On iPhone or iPad?</strong> This page is about the Android app. Pagelark for iPhone and iPad is a separate app with different features and <a href="../">its own page</a>.</p>
     </div>
-    <p class="tag">Listen to your PDFs, EPUB books, Word documents, web articles, scanned pages and notes, with every word highlighted as it is read. Pagelark reads with the voices on your phone, keeps playing with the screen locked, and does its work on your phone. Your documents are never uploaded to us, there are no ads, and no account is needed.</p>
-    <p class="meta">By NetSoftTouch &middot; Android 8.0 or later &middot; Works offline</p>
-    <p class="meta"><strong>On iPhone or iPad?</strong> This page is about the Android app. Pagelark for iPhone and iPad is a separate app with different features and <a href="../">its own page</a>.</p>
-    <a class="badge" href="https://play.google.com/store/apps/details?id=com.pagelark.reader"><img src="./img/google-play-badge.png" width="191" height="74" alt="Get it on Google Play"></a>
-  </header>
+    <div class="stage">
+      <svg class="arcs" viewBox="0 0 200 200" aria-hidden="true"><path d="M62 138A54 54 0 0 0 62 62"/><path d="M92 164A92 92 0 0 0 92 36"/><path d="M122 190A130 130 0 0 0 122 10"/></svg>
+      <div class="sheet" data-page="cream">
+        <p class="tag">Listen to your PDFs, EPUB books, Word documents, web articles, scanned pages and notes, with every word highlighted as it is read. Pagelark reads with the voices on your phone, keeps playing with the screen locked, and does its work on your phone. Your documents are never uploaded to us, there are no ads, and no account is needed.</p>
+        <div class="player" role="group" aria-label="Player">
+          <div class="track" aria-hidden="true"><i></i></div>
+          <div class="keys">
+            <button type="button" class="pill speed" aria-label="Speed 1&times;">1&times;</button>
+            <button type="button" class="prev" aria-label="Previous sentence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2.4v12H6zM18.500 6v12L9.500 12z"/></svg></button>
+            <button type="button" class="play" aria-label="Play"></button>
+            <button type="button" class="next" aria-label="Next sentence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.600 6H18v12h-2.400zM5.500 6l9 6-9 6z"/></svg></button>
+            <button type="button" class="pill easy-key" aria-pressed="false" aria-label="Dyslexia-friendly reading">Aa</button>
+          </div>
+          <div class="looks" role="group" aria-label="Page color">
+            <button type="button" data-page="white" aria-pressed="false" aria-label="Page color: White"><i style="--dot:#fff"></i></button>
+            <button type="button" data-page="cream" aria-pressed="true" aria-label="Page color: Cream"><i style="--dot:var(--cream)"></i></button>
+            <button type="button" data-page="peach" aria-pressed="false" aria-label="Page color: Peach"><i style="--dot:var(--peach)"></i></button>
+            <button type="button" data-page="mint" aria-pressed="false" aria-label="Page color: Mint"><i style="--dot:var(--mint)"></i></button>
+            <button type="button" data-page="blue" aria-pressed="false" aria-label="Page color: Blue"><i style="--dot:var(--sky)"></i></button>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Press play and this paragraph is read to you, or tap any word to start from its sentence. The voice here is your browser&rsquo;s; the app uses the voices on your phone.</p>
+    </div>
+</header>
+</div>
 
-  <div class="shots" aria-label="Screenshots">
+<main>
+<div class="strip">
+  <div class="shots" role="region" tabindex="0" aria-label="Screenshots">
     <img src="./img/01_listen_as_you_read.webp" width="720" height="1280" alt="Listen as you read: every word lights up as it is spoken">
     <img src="./img/02_open_what_you_read.webp" width="720" height="1280" alt="Open what you read: PDF, EPUB, DOCX, web pages and scans">
     <img src="./img/03_make_the_page_yours.webp" width="720" height="1280" loading="lazy" alt="Make the page yours: fonts, spacing and page colors">
@@ -273,130 +237,178 @@
     <img src="./img/07_take_it_with_you.webp" width="720" height="1280" loading="lazy" alt="Take it with you: save as MP3 or M4A, unlimited with Pro">
     <img src="./img/08_your_pocket_library.webp" width="720" height="1280" loading="lazy" alt="Your pocket library: pick up where you stopped">
   </div>
+</div>
 
-  <h2>What it does</h2>
-  <h3>Bring in anything</h3>
-  <div class="grid">
-    <div class="item"><strong>Documents</strong><span>PDF, EPUB (DRM-free), DOCX and TXT, picked with Android&rsquo;s own file picker</span></div>
-    <div class="item"><strong>Web articles</strong><span>Paste a link or share it from your browser; Pagelark keeps the article text and drops the clutter</span></div>
-    <div class="item"><strong>Camera scan</strong><span>Photograph printed pages, or share pictures of them to Pagelark, and listen. Text is recognised on your phone</span></div>
-    <div class="item"><strong>Pasted text</strong><span>Paste or type anything and hear it straight away</span></div>
-  </div>
-  <h3>Listen</h3>
-  <div class="grid">
-    <div class="item"><strong>Word-by-word highlight</strong><span>The word and sentence being read are marked and kept in view as the text scrolls</span></div>
-    <div class="item"><strong>Voices &amp; speed</strong><span>The offline voices of your phone&rsquo;s text-to-speech engine, 0.5&times;&ndash;1.5&times; free, up to 3&times; and other pitches with Pro</span></div>
-    <div class="item"><strong>Background playback</strong><span>Keep listening with the screen locked or in other apps, with controls on the lock screen and in the notification</span></div>
-    <div class="item"><strong>Sleep timer</strong><span>Stop reading after a set time. Shake to extend it is Pro</span></div>
-    <div class="item"><strong>Skip citations &amp; links</strong><span>The Smart Academic Filter leaves out references and URLs in papers (Pro)</span></div>
-    <div class="item"><strong>Repeat sentence</strong><span>Hear a sentence again, or jump sentence by sentence</span></div>
-    <div class="item"><strong>Listen later</strong><span>Line up documents, or share a page from your browser, and they play one after another</span></div>
-    <div class="item"><strong>Listen and repeat</strong><span>For language learners: Pagelark reads a sentence, then waits while you say it (Pro, 3 free tries)</span></div>
-    <div class="item"><strong>Widget &amp; shortcuts</strong><span>See what you were listening to and play it from the Home screen</span></div>
-  </div>
-  <h3>Read</h3>
-  <div class="grid">
-    <div class="item"><strong>Dyslexia-friendly reading</strong><span>The OpenDyslexic font, wider spacing and soft page colors, in the free plan</span></div>
-    <div class="item"><strong>Highlights and notes</strong><span>Hold a sentence to mark it in one of four colors or write a note. Find them all in one list and share them as Markdown</span></div>
-    <div class="item"><strong>Translate</strong><span>Translate a word or a sentence on your phone, offline after a one-time download. Powered by <a href="https://cloud.google.com/translate" target="_blank" rel="noopener">Google Translate</a></span></div>
-    <div class="item"><strong>Chapter names</strong><span>EPUB books show the names of their chapters</span></div>
-  </div>
-  <h3>And more</h3>
-  <div class="grid">
-    <div class="item"><strong>Audio export</strong><span>Save a document as an MP3 or M4A file to play anywhere</span></div>
-    <div class="item"><strong>Library &amp; search</strong><span>Reading progress, favourites and search across your documents, all stored on your phone</span></div>
-    <div class="item"><strong>Quote cards</strong><span>Turn a passage into an image to save or share</span></div>
-    <div class="item"><strong>Backup</strong><span>Keep a copy of your library in a folder you choose, such as one on an SD card or a USB drive, and bring it back on a new phone. Off until you turn it on</span></div>
-  </div>
+<section class="head" id="features"><div class="wrap"><h2>What it does</h2></div></section>
 
-  <p class="note">
+<section class="tone t-mint">
+  <div class="wrap pair">
+    <div>
+      <h3>Bring in anything</h3>
+      <div class="items">
+        <div><strong>Documents</strong><span>PDF, EPUB (DRM-free), DOCX and TXT, picked with Android&rsquo;s own file picker</span></div>
+        <div><strong>Web articles</strong><span>Paste a link or share it from your browser; Pagelark keeps the article text and drops the clutter</span></div>
+        <div><strong>Camera scan</strong><span>Photograph printed pages, or share pictures of them to Pagelark, and listen. Text is recognised on your phone</span></div>
+        <div><strong>Pasted text</strong><span>Paste or type anything and hear it straight away</span></div>
+      </div>
+    </div>
+    <div class="pic two"><img src="./img/ui-home.webp" width="760" height="1337" loading="lazy" alt="Pagelark Home on Android, with Paste text, Import file, Scan a page and Web link"><img src="./img/ui-scan.webp" width="760" height="1164" loading="lazy" alt="A printed page in the scan screen, with Scan and Listen buttons"></div>
+  </div>
+</section>
+
+<section class="tone t-cream">
+  <div class="wrap pair flip long">
+    <div>
+      <h3>Listen</h3>
+      <div class="items">
+        <div><strong>Word-by-word highlight</strong><span>The word and sentence being read are marked and kept in view as the text scrolls</span></div>
+        <div><strong>Voices &amp; speed</strong><span>The offline voices of your phone&rsquo;s text-to-speech engine, 0.5&times;&ndash;1.5&times; free, up to 3&times; and other pitches with Pro</span></div>
+        <div><strong>Background playback</strong><span>Keep listening with the screen locked or in other apps, with controls on the lock screen and in the notification</span></div>
+        <div><strong>Sleep timer</strong><span>Stop reading after a set time. Shake to extend it is Pro</span></div>
+        <div><strong>Skip citations &amp; links</strong><span>The Smart Academic Filter leaves out references and URLs in papers (Pro)</span></div>
+        <div><strong>Repeat sentence</strong><span>Hear a sentence again, or jump sentence by sentence</span></div>
+        <div><strong>Listen later</strong><span>Line up documents, or share a page from your browser, and they play one after another</span></div>
+        <div><strong>Listen and repeat</strong><span>For language learners: Pagelark reads a sentence, then waits while you say it (Pro, 3 free tries)</span></div>
+        <div><strong>Widget &amp; shortcuts</strong><span>See what you were listening to and play it from the Home screen</span></div>
+      </div>
+    </div>
+    <div class="pic"><img src="./img/ui-speed.webp" width="760" height="1027" loading="lazy" alt="Playback speed from 0.5&times; to 3&times;, with a preview"></div>
+  </div>
+</section>
+
+<section class="tone t-sky">
+  <div class="wrap pair">
+    <div>
+      <h3>Read</h3>
+      <div class="items">
+        <div><strong>Dyslexia-friendly reading</strong><span>The OpenDyslexic font, wider spacing and soft page colors, in the free plan</span></div>
+        <div><strong>Highlights and notes</strong><span>Hold a sentence to mark it in one of four colors or write a note. Find them all in one list and share them as Markdown</span></div>
+        <div><strong>Translate</strong><span>Translate a word or a sentence on your phone, offline after a one-time download. Powered by <a href="https://cloud.google.com/translate" target="_blank" rel="noopener">Google Translate</a></span></div>
+        <div><strong>Chapter names</strong><span>EPUB books show the names of their chapters</span></div>
+      </div>
+    </div>
+    <div class="pic"><img src="./img/ui-highlights.webp" width="760" height="1330" loading="lazy" alt="Sentences highlighted in yellow, pink and blue in the Reader"></div>
+  </div>
+</section>
+
+<section class="tone t-peach">
+  <div class="wrap pair flip">
+    <div>
+      <h3>And more</h3>
+      <div class="items">
+        <div><strong>Audio export</strong><span>Save a document as an MP3 or M4A file to play anywhere</span></div>
+        <div><strong>Library &amp; search</strong><span>Reading progress, favourites and search across your documents, all stored on your phone</span></div>
+        <div><strong>Quote cards</strong><span>Turn a passage into an image to save or share</span></div>
+        <div><strong>Backup</strong><span>Keep a copy of your library in a folder you choose, such as one on an SD card or a USB drive, and bring it back on a new phone. Off until you turn it on</span></div>
+      </div>
+    </div>
+    <div class="pic"><img src="./img/ui-export.webp" width="760" height="1063" loading="lazy" alt="Save as audio: MP3 or M4A, made on the phone"></div>
+  </div>
+</section>
+
+<section class="vow">
+  <div class="wrap">
+    <p>
     <strong>Your documents stay on your phone.</strong> Pagelark has no ads, no analytics, no tracking and no account. Documents are opened, scanned and read aloud on your phone. They leave it only if you back up your library to a folder outside the phone, which we cannot see. The app connects to the internet only to fetch a web article you ask for, to buy or restore Pro through Google Play, to download a language for translation after you agree, and to open links you tap. One thing is sent without you asking: Google ML Kit, which reads scanned pages, detects languages and translates on the phone, sends Google limited technical diagnostics, never your documents, images or text. See the <a href="./privacy-policy.html">Privacy Policy</a>.
-  </p>
+    </p>
+  </div>
+</section>
 
-  <h2>Free and Pro</h2>
-  <table>
-    <tr><th>Free</th><td>Read aloud with word-by-word highlighting, every supported format, the offline voices of your phone, background playback and the sleep timer, Listen later, the widget, highlights and notes, translating, the dyslexia-friendly text settings and the backup. Speed from 0.5&times; to 1.5&times;, up to 5 documents in your library, 10 scanned pages a day, and 1 audio export a day of up to 20 minutes. Faster speeds, other pitches, Skip citations &amp; links, shake to extend and Listen and repeat can each be tried 3 times for free.</td></tr>
-    <tr><th>Pro</th><td>Speed up to 3&times; and adjustable pitch, the Smart Academic Filter, shake to extend the sleep timer, Listen and repeat, an unlimited library, unlimited scans, unlimited full-length MP3 and M4A exports, and quote cards with or without the Pagelark line.</td></tr>
-  </table>
-  <ul>
+<section id="pro">
+  <div class="wrap">
+    <h2>Free and Pro</h2>
+    <div class="plans">
+      <div class="plan"><h3>Free</h3><p>Read aloud with word-by-word highlighting, every supported format, the offline voices of your phone, background playback and the sleep timer, Listen later, the widget, highlights and notes, translating, the dyslexia-friendly text settings and the backup. Speed from 0.5&times; to 1.5&times;, up to 5 documents in your library, 10 scanned pages a day, and 1 audio export a day of up to 20 minutes. Faster speeds, other pitches, Skip citations &amp; links, shake to extend and Listen and repeat can each be tried 3 times for free.</p></div>
+      <div class="plan pro"><h3>Pro</h3><p>Speed up to 3&times; and adjustable pitch, the Smart Academic Filter, shake to extend the sleep timer, Listen and repeat, an unlimited library, unlimited scans, unlimited full-length MP3 and M4A exports, and quote cards with or without the Pagelark line.</p></div>
+    </div>
+    <ul class="terms">
     <li><strong>Monthly:</strong> billed every month, renews automatically.</li>
     <li><strong>Yearly:</strong> billed every year, renews automatically. Eligible new subscribers may get a free trial.</li>
     <li><strong>Lifetime:</strong> one-time purchase, no subscription.</li>
   </ul>
-  <p class="meta">Google Play shows the plans, the price in your currency and any free trial before you buy. Payment is charged to your Google account. Subscriptions renew unless you cancel before the current period or the trial ends, in <em>Google Play &rarr; Profile &rarr; Payments &amp; subscriptions &rarr; Subscriptions</em>. Pro is for one Google account, on all its Android devices; Google Play does not share in-app purchases through Family Library. Full details in the <a href="./terms-of-use.html#pro">Terms of Use</a>.</p>
+    <p class="meta">Google Play shows the plans, the price in your currency and any free trial before you buy. Payment is charged to your Google account. Subscriptions renew unless you cancel before the current period or the trial ends, in <em>Google Play &rarr; Profile &rarr; Payments &amp; subscriptions &rarr; Subscriptions</em>. Pro is for one Google account, on all its Android devices; Google Play does not share in-app purchases through Family Library. Full details in the <a href="./terms-of-use.html#pro">Terms of Use</a>.</p>
+  </div>
+</section>
 
-  <h2>Requirements</h2>
-  <ul>
+<section class="line">
+  <div class="wrap side">
+    <h2>Requirements</h2>
+    <ul>
     <li>Android 8.0 or later.</li>
     <li>A text-to-speech engine with an offline voice for the language you read. Most phones come with Google&rsquo;s; more voices can be downloaded in Android&rsquo;s text-to-speech settings.</li>
     <li>Formats: PDF, EPUB (without DRM), DOCX, TXT, web pages and photos of printed pages.</li>
     <li>The app&rsquo;s screens are in English, Vietnamese, Spanish, Portuguese (Brazil), German, French and Japanese.</li>
     <li>Permissions are asked only when needed: Camera (to scan a page) and, on Android 13 or later, Notifications (for the playback controls and export progress, and a reminder before a free trial ends). Files are chosen with Android&rsquo;s own file picker, so Pagelark never asks for access to your storage.</li>
   </ul>
+  </div>
+</section>
 
-  <h2 id="faq">Questions and answers</h2>
-  <p class="a">For step-by-step help, see the <a href="./guide.html">guide: how to listen to PDFs, books, web pages and printed pages</a>.</p>
-  <h3 class="q">Can Pagelark read PDFs aloud on Android?</h3>
-  <p class="a">Yes. Import a PDF from your phone and Pagelark reads it aloud with each word highlighted. It also reads EPUB (without DRM), DOCX, TXT, web articles and photos of printed pages.</p>
-  <h3 class="q">Can I listen to a PDF offline, without an account?</h3>
-  <p class="a">Yes. Pagelark takes the text out of the PDF and reads it aloud on your phone, with the offline voices of the phone. No account is needed and the file is not uploaded. PDFs that are only pictures of pages have to be scanned with the camera first. <a href="./guide.html#pdf">Steps</a></p>
-  <h3 class="q">Can Pagelark read a web page aloud?</h3>
-  <p class="a">Yes. Share the page from your browser to Pagelark, or paste the link. The app fetches the page once and keeps the text of the article, so you can listen later without a connection. <a href="./guide.html#web">Steps</a></p>
-  <h3 class="q">Can it read EPUB books aloud?</h3>
-  <p class="a">Yes, EPUB files without DRM. Pagelark shows the names of the chapters, highlights each word as it is spoken and remembers where you stopped. Books locked with DRM cannot be opened. <a href="./guide.html#epub">Steps</a></p>
-  <h3 class="q">Does Pagelark send my documents to an AI service?</h3>
-  <p class="a">No. Documents are read with the text-to-speech voices on your phone. Recognising text in pictures and translating are done on the phone too, with Google ML Kit, which sends Google limited technical diagnostics, never your documents, images or text.</p>
-  <h3 class="q">Can Pagelark help me learn a language?</h3>
-  <p class="a">Yes. You can slow the voice down, translate a word or a sentence on your phone, and use Listen and repeat, which waits after each sentence while you say it. Listen and repeat is a Pro feature with 3 free tries. <a href="./guide.html#language">Steps</a></p>
-  <h3 class="q">Does Pagelark work offline?</h3>
-  <p class="a">Yes. Reading aloud, scanning pages and exporting audio all work without an internet connection. The app only goes online to fetch a web article you ask for, to buy or restore Pro through Google Play, to download a language for translation after you agree, and to open links you tap. Google ML Kit, which reads scanned pages on the phone, also sends Google limited technical diagnostics, never your documents.</p>
-  <h3 class="q">Is Pagelark free?</h3>
-  <p class="a">Pagelark is free to download, with no ads. The free plan reads every supported format, at speeds from 0.5&times; to 1.5&times;, with background playback and a sleep timer, up to 5 documents in the library, 10 scanned pages a day and 1 audio export a day. Pagelark Pro (monthly, yearly or a one-time lifetime purchase) removes those limits and adds speeds up to 3&times;, pitch, the Smart Academic Filter, and Listen and repeat.</p>
-  <h3 class="q">Is Pagelark good for dyslexia?</h3>
-  <p class="a">Pagelark highlights the word and the sentence being read and keeps them in view as the text scrolls, which helps readers with dyslexia or ADHD follow along. In the free plan you can also set the OpenDyslexic font, wider spacing and a soft page color. You can slow the voice down, repeat a sentence, and scan printed worksheets or letters with the camera to hear them.</p>
-  <h3 class="q">Can I scan a printed page and have it read aloud?</h3>
-  <p class="a">Yes. Photograph a printed page with the camera and Pagelark recognises the text on your phone, then reads it aloud. The free plan includes 10 scanned pages a day; Pro has no limit.</p>
-  <h3 class="q">Can I turn a PDF into an MP3 audiobook?</h3>
-  <p class="a">Yes. Pagelark can save a document as an MP3 or M4A file to play in any app. The free plan allows 1 export a day of up to 20 minutes; Pro has unlimited full-length exports.</p>
-  <h3 class="q">Does Pagelark keep playing with the screen locked?</h3>
-  <p class="a">Yes. Playback continues in the background, with controls on the lock screen and in the notification, and with a sleep timer. If your phone stops it, allow Pagelark to run in the background in the phone&rsquo;s battery settings: some phone makers close apps to save battery.</p>
-  <h3 class="q">Which languages can Pagelark read?</h3>
-  <p class="a">Pagelark reads any language your phone&rsquo;s text-to-speech engine has an offline voice for. Its own screens are in English, Vietnamese, Spanish, Portuguese (Brazil), German, French and Japanese.</p>
-  <h3 class="q">Does Pagelark collect my data?</h3>
-  <p class="a">We receive nothing: there are no ads, no analytics, no tracking and no account, and your documents are opened, scanned and read on your phone. Google ML Kit, which recognises text and languages on the phone, sends Google limited technical diagnostics, such as the phone model and app version, never your documents, images or text.</p>
-  <h3 class="q">Is this the same app as Pagelark for iPhone and iPad?</h3>
-  <p class="a">No. They are two separate apps by the same developer and do not have the same features. This page describes the Android app only. Pro bought in one app does not unlock Pro in the other.</p>
+<section class="line" id="faq">
+  <div class="wrap">
+  <h2>Questions and answers</h2>
+  <p class="lead">For step-by-step help, see the <a href="./guide.html">guide: how to listen to PDFs, books, web pages and printed pages</a>.</p>
+  <div class="qa">
+    <div><h3>Can Pagelark read PDFs aloud on Android?</h3><p>Yes. Import a PDF from your phone and Pagelark reads it aloud with each word highlighted. It also reads EPUB (without DRM), DOCX, TXT, web articles and photos of printed pages.</p></div>
+    <div><h3>Can I listen to a PDF offline, without an account?</h3><p>Yes. Pagelark takes the text out of the PDF and reads it aloud on your phone, with the offline voices of the phone. No account is needed and the file is not uploaded. PDFs that are only pictures of pages have to be scanned with the camera first. <a href="./guide.html#pdf">Steps</a></p></div>
+    <div><h3>Can Pagelark read a web page aloud?</h3><p>Yes. Share the page from your browser to Pagelark, or paste the link. The app fetches the page once and keeps the text of the article, so you can listen later without a connection. <a href="./guide.html#web">Steps</a></p></div>
+    <div><h3>Can it read EPUB books aloud?</h3><p>Yes, EPUB files without DRM. Pagelark shows the names of the chapters, highlights each word as it is spoken and remembers where you stopped. Books locked with DRM cannot be opened. <a href="./guide.html#epub">Steps</a></p></div>
+    <div><h3>Does Pagelark send my documents to an AI service?</h3><p>No. Documents are read with the text-to-speech voices on your phone. Recognising text in pictures and translating are done on the phone too, with Google ML Kit, which sends Google limited technical diagnostics, never your documents, images or text.</p></div>
+    <div><h3>Can Pagelark help me learn a language?</h3><p>Yes. You can slow the voice down, translate a word or a sentence on your phone, and use Listen and repeat, which waits after each sentence while you say it. Listen and repeat is a Pro feature with 3 free tries. <a href="./guide.html#language">Steps</a></p></div>
+    <div><h3>Does Pagelark work offline?</h3><p>Yes. Reading aloud, scanning pages and exporting audio all work without an internet connection. The app only goes online to fetch a web article you ask for, to buy or restore Pro through Google Play, to download a language for translation after you agree, and to open links you tap. Google ML Kit, which reads scanned pages on the phone, also sends Google limited technical diagnostics, never your documents.</p></div>
+    <div><h3>Is Pagelark free?</h3><p>Pagelark is free to download, with no ads. The free plan reads every supported format, at speeds from 0.5&times; to 1.5&times;, with background playback and a sleep timer, up to 5 documents in the library, 10 scanned pages a day and 1 audio export a day. Pagelark Pro (monthly, yearly or a one-time lifetime purchase) removes those limits and adds speeds up to 3&times;, pitch, the Smart Academic Filter, and Listen and repeat.</p></div>
+    <div><h3>Is Pagelark good for dyslexia?</h3><p>Pagelark highlights the word and the sentence being read and keeps them in view as the text scrolls, which helps readers with dyslexia or ADHD follow along. In the free plan you can also set the OpenDyslexic font, wider spacing and a soft page color. You can slow the voice down, repeat a sentence, and scan printed worksheets or letters with the camera to hear them.</p></div>
+    <div><h3>Can I scan a printed page and have it read aloud?</h3><p>Yes. Photograph a printed page with the camera and Pagelark recognises the text on your phone, then reads it aloud. The free plan includes 10 scanned pages a day; Pro has no limit.</p></div>
+    <div><h3>Can I turn a PDF into an MP3 audiobook?</h3><p>Yes. Pagelark can save a document as an MP3 or M4A file to play in any app. The free plan allows 1 export a day of up to 20 minutes; Pro has unlimited full-length exports.</p></div>
+    <div><h3>Does Pagelark keep playing with the screen locked?</h3><p>Yes. Playback continues in the background, with controls on the lock screen and in the notification, and with a sleep timer. If your phone stops it, allow Pagelark to run in the background in the phone&rsquo;s battery settings: some phone makers close apps to save battery.</p></div>
+    <div><h3>Which languages can Pagelark read?</h3><p>Pagelark reads any language your phone&rsquo;s text-to-speech engine has an offline voice for. Its own screens are in English, Vietnamese, Spanish, Portuguese (Brazil), German, French and Japanese.</p></div>
+    <div><h3>Does Pagelark collect my data?</h3><p>We receive nothing: there are no ads, no analytics, no tracking and no account, and your documents are opened, scanned and read on your phone. Google ML Kit, which recognises text and languages on the phone, sends Google limited technical diagnostics, such as the phone model and app version, never your documents, images or text.</p></div>
+    <div><h3>Is this the same app as Pagelark for iPhone and iPad?</h3><p>No. They are two separate apps by the same developer and do not have the same features. This page describes the Android app only. Pro bought in one app does not unlock Pro in the other.</p></div>
+  </div>
+  </div>
+</section>
 
-  <h2>Legal &amp; Privacy</h2>
-  <ul>
+<section class="line">
+  <div class="wrap small">
+    <div>
+      <h2>Legal &amp; Privacy</h2>
+      <ul>
     <li><a href="./privacy-policy.html">Privacy Policy for Android</a> &mdash; what stays on your phone, what Google ML Kit sends, permissions and purchases.</li>
     <li><a href="./terms-of-use.html">Terms of Use for Android</a> &mdash; your licence to use the app, Pagelark Pro, your responsibilities and the open-source components.</li>
   </ul>
-
-  <h2 id="support">Support</h2>
-  <ul>
+    </div>
+    <div id="support">
+      <h2>Support</h2>
+      <ul>
     <li>Email <a href="mailto:nguyenminhthuanvnn@gmail.com?subject=Pagelark%20for%20Android%20support">nguyenminhthuanvnn@gmail.com</a> with questions, feature suggestions or bug reports.</li>
     <li>Please include your phone model, Android version and the app version. <em>Settings &rarr; Feedback &amp; support</em> in the app fills them in for you.</li>
     <li>To cancel a subscription, go to <em>Google Play &rarr; Profile &rarr; Payments &amp; subscriptions &rarr; Subscriptions</em>. To get Pro back on a new phone, use <em>Restore purchases</em> in the app.</li>
   </ul>
-
-  <h2>Licensing</h2>
-  <ul>
+    </div>
+    <div>
+      <h2>Licensing</h2>
+      <ul>
     <li>Pagelark writes MP3 files with LAME 3.100, licensed under the GNU LGPL v2. It is unmodified and bundled as a separate library so that you can replace it; see Section 5.1 of the <a href="./terms-of-use.html">Terms of Use</a>. Source: <a href="https://lame.sourceforge.io">lame.sourceforge.io</a>.</li>
     <li>Scanned pages that Google ML Kit cannot read are recognised with Tesseract OCR and the tessdata_fast language models (Apache License 2.0), bundled in the app.</li>
     <li>Full notices are in the app under <em>Settings &rarr; Open-source licences</em>.</li>
   </ul>
+    </div>
+  </div>
+</section>
+</main>
 
-  <footer>
-    <a href="../../">NetSoftTouch</a>
-    <a href="./guide.html">Guide</a>
-    <a href="./privacy-policy.html">Privacy Policy</a>
-    <a href="./terms-of-use.html">Terms of Use</a>
-    <a href="../">Pagelark for iPhone and iPad</a>
-    <div style="margin-top:14px">&copy; 2026 NetSoftTouch</div>
-    <div style="margin-top:6px">Google Play and the Google Play logo are trademarks of Google LLC.</div>
-  </footer>
-
-</div>
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="../../">NetSoftTouch</a>
+      <a href="./guide.html">Guide</a>
+      <a href="./privacy-policy.html">Privacy Policy</a>
+      <a href="./terms-of-use.html">Terms of Use</a>
+      <a href="../">Pagelark for iPhone and iPad</a>
+    </nav>
+    <div>&copy; 2026 NetSoftTouch</div>
+    <div>Google Play and the Google Play logo are trademarks of Google LLC.</div>
+  </div>
+</footer>
+<script src="../read.js" defer></script>
 </body>
 </html>

@@ -14,78 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
-<style>
-  :root {
-    --bg: #ffffff; --surface: #f6f7f9; --border: #e3e6ea;
-    --fg: #16191d; --muted: #5c636d; --accent: #3b5f85;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #101317; --surface: #171b21; --border: #272d36;
-      --fg: #e9ecf1; --muted: #9aa3af; --accent: #a9cdf5;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
-  .back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
-  header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin: 24px 0 36px; }
-  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
-  .brand img { width: 72px; height: 72px; border-radius: 16px; flex: none; }
-  h1 { font-size: 1.9rem; margin: 0; letter-spacing: -0.02em; }
-  .sub { color: var(--muted); margin: 2px 0 0; font-size: 1rem; }
-  h2 { font-size: 1.15rem; margin: 40px 0 12px; letter-spacing: -0.01em; }
-  h3 { font-size: 0.8rem; margin: 22px 0 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-  .tag { color: var(--fg); margin: 0; font-size: 1.05rem; }
-  .meta { color: var(--muted); font-size: 0.88rem; margin-top: 14px; }
-  a { color: var(--accent); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-  .item {
-    border: 1px solid var(--border); background: var(--surface);
-    border-radius: 10px; padding: 14px 16px;
-  }
-  .item strong { display: block; font-size: 0.95rem; font-weight: 600; }
-  .item span { color: var(--muted); font-size: 0.88rem; }
-  ul { padding-left: 20px; color: var(--muted); }
-  li { margin: 6px 0; }
-  li strong { color: var(--fg); }
-  .note {
-    border-left: 3px solid var(--accent); background: var(--surface);
-    padding: 12px 16px; margin: 24px 0; border-radius: 0 8px 8px 0;
-    font-size: 0.95rem;
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
-  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { font-weight: 600; }
-  td { color: var(--muted); }
-  .badge { display: inline-block; margin: 8px 0 0 -12px; line-height: 0; }
-  .badge img { height: 74px; width: auto; }
-  .shots {
-    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin: 0 -20px 8px; padding: 0 20px 12px;
-  }
-  .shots img {
-    flex: none; width: 230px; height: auto; aspect-ratio: 9 / 16;
-    border-radius: 18px; border: 1px solid var(--border); scroll-snap-align: start;
-  }
-  .end { text-align: center; margin-top: 48px; }
-  footer {
-    margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
-    color: var(--muted); font-size: 0.9rem;
-  }
-  footer a { margin-right: 16px; }
-  h3.q { text-transform: none; letter-spacing: 0; color: var(--fg); font-size: 1rem; margin: 22px 0 4px; }
-  p.a { color: var(--muted); margin: 0; }
-  ol { padding-left: 22px; color: var(--muted); }
-  ol strong, p.a strong { color: var(--fg); }
-  .toc { columns: 2; column-gap: 28px; }
-  @media (max-width: 560px) { .toc { columns: 1; } }
-  h2.q { font-size: 1.15rem; margin: 44px 0 8px; scroll-margin-top: 16px; }
-</style>
+<link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -167,18 +96,20 @@
 }
 </script>
 </head>
-<body>
-<div class="wrap">
-
-  <a class="back" href="./">&larr; Pagelark for Android</a>
-
-  <header>
+<body class="day doc">
+<div class="hero">
+  <nav class="top wrap" aria-label="Page">
+    <a class="back" href="./">&larr; Pagelark for Android</a>
+  </nav>
+<header class="wrap hero-in">
     <h1>How to listen to what you read on Android</h1>
-    <p class="tag" style="margin-top:12px">Short steps for PDFs, books, web articles and printed pages, with Pagelark for Android. The reading is done on your phone, without an account and without ads.</p>
+    <p class="lede">Short steps for PDFs, books, web articles and printed pages, with Pagelark for Android. The reading is done on your phone, without an account and without ads.</p>
     <p class="meta">By NetSoftTouch &middot; Pagelark 1.4.0 &middot; Updated December 27, 2026</p>
     <p class="meta">These steps are for the Android app. <a href="../">Pagelark for iPhone and iPad</a> is a separate app.</p>
-  </header>
+</header>
+</div>
 
+<main class="wrap">
   <h2>Before you start</h2>
   <ul>
     <li>Install Pagelark from <a href="https://play.google.com/store/apps/details?id=com.pagelark.reader">Google Play</a>. It needs Android 8.0 or later.</li>
@@ -283,16 +214,19 @@
   <p>The free plan has no ads. It reads every supported format at speeds from 0.5&times; to 1.5&times;, with up to 5 documents in the library, 10 scanned pages a day and 1 audio export a day of up to 20 minutes. Pagelark Pro, an in-app purchase, removes those limits and adds speeds up to 3&times;, other pitches, Skip citations &amp; links and Listen and repeat. The <a href="./#faq">questions and answers</a> on the main page and the <a href="./privacy-policy.html">Privacy Policy</a> say more.</p>
 
   <p>Something missing or unclear? Write to <a href="mailto:nguyenminhthuanvnn@gmail.com?subject=Pagelark%20for%20Android%20guide">nguyenminhthuanvnn@gmail.com</a>.</p>
+</main>
 
-  <footer>
-    <a href="../../">NetSoftTouch</a>
-    <a href="./privacy-policy.html">Privacy Policy</a>
-    <a href="./terms-of-use.html">Terms of Use</a>
-    <a href="../">Pagelark for iPhone and iPad</a>
-    <div style="margin-top:14px">&copy; 2026 NetSoftTouch</div>
-    <div style="margin-top:6px">Google Play and the Google Play logo are trademarks of Google LLC.</div>
-  </footer>
-
-</div>
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="../../">NetSoftTouch</a>
+      <a href="./privacy-policy.html">Privacy Policy</a>
+      <a href="./terms-of-use.html">Terms of Use</a>
+      <a href="../">Pagelark for iPhone and iPad</a>
+    </nav>
+    <div>&copy; 2026 NetSoftTouch</div>
+    <div>Google Play and the Google Play logo are trademarks of Google LLC.</div>
+  </div>
+</footer>
 </body>
 </html>
