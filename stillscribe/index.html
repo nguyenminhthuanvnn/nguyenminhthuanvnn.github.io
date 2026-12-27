@@ -17,72 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon.png">
-<style>
-  :root {
-    --bg: #ffffff; --surface: #f6f7f9; --border: #e3e6ea;
-    --fg: #16191d; --muted: #5c636d; --accent: #1a56db;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #101317; --surface: #171b21; --border: #272d36;
-      --fg: #e9ecf1; --muted: #9aa3af; --accent: #7aa2f7;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
-  .back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
-  header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin: 24px 0 36px; }
-  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
-  .brand img { width: 72px; height: 72px; border-radius: 16px; flex: none; }
-  h1 { font-size: 1.9rem; margin: 0; letter-spacing: -0.02em; }
-  .sub { color: var(--muted); margin: 2px 0 0; font-size: 1rem; }
-  h2 { font-size: 1.15rem; margin: 40px 0 12px; letter-spacing: -0.01em; }
-  .tag { color: var(--fg); margin: 0; font-size: 1.05rem; }
-  .meta { color: var(--muted); font-size: 0.88rem; margin-top: 14px; }
-  a { color: var(--accent); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-  .item {
-    border: 1px solid var(--border); background: var(--surface);
-    border-radius: 10px; padding: 14px 16px;
-  }
-  .item strong { display: block; font-size: 0.95rem; font-weight: 600; }
-  .item span { color: var(--muted); font-size: 0.88rem; }
-  ul { padding-left: 20px; color: var(--muted); }
-  li { margin: 6px 0; }
-  li strong { color: var(--fg); }
-  .note {
-    border-left: 3px solid var(--accent); background: var(--surface);
-    padding: 12px 16px; margin: 24px 0; border-radius: 0 8px 8px 0;
-    font-size: 0.95rem;
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
-  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { font-weight: 600; }
-  td { color: var(--muted); }
-  .badge { display: inline-block; margin-top: 18px; line-height: 0; }
-  .badge img { height: 50px; width: auto; }
-  .shots {
-    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin: 0 -20px 8px; padding: 0 20px 12px;
-  }
-  .shots img {
-    flex: none; width: 210px; height: auto; aspect-ratio: 598 / 1300;
-    border-radius: 18px; border: 1px solid var(--border); scroll-snap-align: start;
-  }
-  .end { text-align: center; margin-top: 48px; }
-  footer {
-    margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
-    color: var(--muted); font-size: 0.9rem;
-  }
-  footer a { margin-right: 16px; }
-  h3.q { text-transform: none; letter-spacing: 0; color: var(--fg); font-size: 1rem; margin: 22px 0 4px; }
-  p.a { color: var(--muted); margin: 0; }
-</style>
+<link rel="stylesheet" href="./style.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -214,24 +149,70 @@
 </script>
 </head>
 <body>
-<div class="wrap">
-
-  <a class="back" href="../">&larr; NetSoftTouch</a>
-
-  <header>
-    <div class="brand">
-      <img src="./icon.png" alt="Stillscribe app icon" width="72" height="72">
-      <div>
+<div class="hero">
+<svg class="ink" viewBox="0 0 1700 420" aria-hidden="true"><defs><linearGradient id="ink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6fe6e2" stop-opacity="0"/><stop offset=".3" stop-color="#6fe6e2"/><stop offset=".7" stop-color="#a996fb"/><stop offset="1" stop-color="#a996fb" stop-opacity=".2"/></linearGradient></defs><path d="M-20 330 C 300 400, 520 220, 860 300 S 1330 352, 1720 262" stroke-width="26" opacity="0.3"/><path d="M-20 352 C 300 402, 520 262, 860 322 S 1330 330, 1720 240" stroke-width="9" opacity="0.75"/><path d="M-20 318 C 300 408, 520 188, 860 288 S 1330 378, 1720 288" stroke-width="4" opacity="0.8"/><path d="M-20 368 C 300 404, 520 292, 860 338 S 1330 390, 1720 300" stroke-width="14" opacity="0.34"/><path d="M-20 340 C 300 404, 520 236, 860 310 S 1330 312, 1720 222" stroke-width="3" opacity="0.8"/></svg>
+  <nav class="top wrap" aria-label="Page">
+    <a class="back" href="../">&larr; NetSoftTouch</a>
+    <a href="#features">Features</a>
+    <a href="#pro">Free and Pro</a>
+    <a href="#faq">Questions</a>
+    <a href="#support">Support</a>
+  </nav>
+<header class="wrap hero-in">
+    <div class="intro">
+      <div class="brand">
+        <img src="./icon.png" alt="Stillscribe app icon" width="92" height="92">
         <h1>Stillscribe</h1>
         <p class="sub">Private AI voice notes</p>
       </div>
+      <p class="tag">Record meetings, lectures, interviews and voice memos. Stillscribe turns them into searchable transcripts and clear summaries, all on your iPhone or iPad. Transcription is free and unlimited, with no minute caps, no account and no upload.</p>
+      <p class="meta">By NetSoftTouch &middot; iPhone and iPad, iOS 26 or later &middot; 9 spoken languages</p>
+      <a class="badge" href="https://apps.apple.com/us/app/stillscribe-voice-notes-ai/id6824213275"><img src="./img/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
     </div>
-    <p class="tag">Record meetings, lectures, interviews and voice memos. Stillscribe turns them into searchable transcripts and clear summaries, all on your iPhone or iPad. Transcription is free and unlimited, with no minute caps, no account and no upload.</p>
-    <p class="meta">By NetSoftTouch &middot; iPhone and iPad, iOS 26 or later &middot; 9 spoken languages</p>
-    <a class="badge" href="https://apps.apple.com/us/app/stillscribe-voice-notes-ai/id6824213275"><img src="./img/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
-  </header>
+    <div>
+      <div class="rec" data-tab="transcript" role="group" aria-label="Sample recording">
+        <div class="bar"><span class="dot">How stars form</span><span class="name">Sample lecture</span></div>
+        <div class="level" aria-hidden="true"><i></i></div>
+        <div class="tabs" role="tablist" aria-label="Sample recording"><button type="button" role="tab" data-tab="summary">Summary</button><button type="button" role="tab" data-tab="transcript">Transcript</button></div>
+        <div class="body" tabindex="0" role="region" aria-label="Text of the sample">
+          <div class="sum">
+            <h4>Overview</h4>
+            <p>An astronomy lecture on how stars form, from clouds of gas to the moment hydrogen starts to fuse.</p>
+            <h4>Key points</h4>
+            <ul>
+              <li>Stars form inside giant clouds of gas and dust. <button type="button" class="chip" data-line="1" aria-label="Go to 0:05 in the transcript">&#9654;&#xFE0E; 0:05</button></li>
+              <li>Gravity pulls the dense parts inward. <button type="button" class="chip" data-line="2" aria-label="Go to 0:12 in the transcript">&#9654;&#xFE0E; 0:12</button></li>
+              <li>At about ten million degrees, a star is born. <button type="button" class="chip" data-line="4" aria-label="Go to 0:25 in the transcript">&#9654;&#xFE0E; 0:25</button></li>
+            </ul>
+            <h4>Action items</h4>
+            <ul>
+              <li><span>Read chapter four and bring one question<small>Thursday</small></span> <button type="button" class="chip" data-line="6" aria-label="Go to 0:38 in the transcript">&#9654;&#xFE0E; 0:38</button></li>
+            </ul>
+          </div>
+          <ol class="lines">
+          <li data-at="0.6" data-end="4.6"><time>0:00</time><span>Good morning everyone. Today we&rsquo;re looking at how stars are born.</span></li>
+          <li data-at="5.3" data-end="11.5"><time>0:05</time><span>Stars form inside giant clouds of gas and dust called nebulae. Most of that gas is hydrogen.</span></li>
+          <li data-at="12.2" data-end="18.4"><time>0:12</time><span>When part of a cloud gets dense enough, gravity pulls it inward and it starts to collapse.</span></li>
+          <li data-at="19.1" data-end="24.5"><time>0:19</time><span>As it shrinks, the center heats up. This hot, glowing core is called a protostar.</span></li>
+          <li data-at="25.2" data-end="32.1"><time>0:25</time><span>Once the core reaches about ten million degrees, hydrogen starts fusing into helium. That&rsquo;s when a star is born.</span></li>
+          <li data-at="32.8" data-end="37.6"><time>0:32</time><span>Our Sun formed this way about four and a half billion years ago.</span></li>
+          <li data-at="38.3" data-end="44.1"><time>0:38</time><span>For Thursday, please read chapter four and bring one question about the life cycle of stars.</span></li>
+          </ol>
+        </div>
+        <div class="keys">
+          <button type="button" class="mark" aria-label="Star this line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 17l-5.400 2.900 1.100-6.100-4.500-4.200 6.100-.8z"/></svg></button>
+          <button type="button" class="main"></button>
+          <button type="button" class="hold"></button>
+        </div>
+      </div>
+      <p class="hint">A sample lecture, written on this page: star a line, then stop to see the summary. Nothing is recorded here. In the app, summaries need Apple Intelligence.</p>
+    </div>
+</header>
+</div>
 
-  <div class="shots" aria-label="Screenshots">
+<main>
+<div class="reel">
+  <div class="shots" role="region" tabindex="0" aria-label="Screenshots">
     <img src="./img/01-live.webp" width="598" height="1300" alt="Live transcript while recording a lecture, with no minute limits">
     <img src="./img/02-summary.webp" width="598" height="1300" loading="lazy" alt="AI summary of a meeting with overview, key facts and key points">
     <img src="./img/03-ask.webp" width="598" height="1300" loading="lazy" alt="Asking a recording a question and getting an answer with times">
@@ -240,118 +221,184 @@
     <img src="./img/04-private.webp" width="598" height="1300" loading="lazy" alt="Private: no account, no tracking, and Stillscribe never uploads your audio or text">
     <img src="./img/06-library.webp" width="598" height="1300" loading="lazy" alt="Library of recordings with a folder for each course and project">
   </div>
+</div>
 
-  <h2>What it does</h2>
-  <div class="grid">
-    <div class="item"><strong>Record anywhere</strong><span>Keeps recording with the screen locked; stop or pause from the Lock Screen and Dynamic Island</span></div>
-    <div class="item"><strong>One-tap record button</strong><span>Start recording from the Lock Screen, Control Center, Action button or Home Screen</span></div>
-    <div class="item"><strong>Live transcript</strong><span>Words appear as people speak, and every recording is transcribed on the device</span></div>
-    <div class="item"><strong>9 languages</strong><span>English, Spanish, French, German, Italian, Portuguese, Japanese, Korean and Chinese. Stillscribe tells you when a recording sounds like another language</span></div>
-    <div class="item"><strong>Unlimited and free</strong><span>No minute caps on recording or transcription, even on the free plan</span></div>
-    <div class="item"><strong>AI summaries</strong><span>Overview, key points, decisions and action items, written by Apple Intelligence on the device</span></div>
-    <div class="item"><strong>Listen to key points</strong><span>Hear the moment each key point was said, one after another, and skip between them</span></div>
-    <div class="item"><strong>Ask your recording</strong><span>Ask a question and get an answer from the transcript, with a link to the moment it was said</span></div>
-    <div class="item"><strong>Study</strong><span>Turn a lecture&rsquo;s key points into question cards, then hear the moment each answer was said. Set a reminder to review them, and export to Anki</span></div>
-    <div class="item"><strong>Folders and Exam Review</strong><span>Keep a course or project together, then review the study cards of the whole folder, the ones you don&rsquo;t know yet first</span></div>
-    <div class="item"><strong>Follow-up meetings</strong><span>Record a follow-up and see what was still open last time</span></div>
-    <div class="item"><strong>Templates</strong><span>Meeting, Lecture, Interview and Voice memo, a gallery of ready-made templates, or your own</span></div>
-    <div class="item"><strong>Highlights</strong><span>Star the moment while recording, then jump straight back to it</span></div>
-    <div class="item"><strong>Tap to listen</strong><span>Tap any line of the transcript to hear that moment</span></div>
-    <div class="item"><strong>Fix a word</strong><span>Correct a line of the transcript, and replace the same mistake everywhere, in the title, summary and study cards too</span></div>
-    <div class="item"><strong>Search everything</strong><span>Search all transcripts and open the matching line</span></div>
-    <div class="item"><strong>Import and share</strong><span>Bring in audio and video from Files or Photos, or share from Voice Memos and other apps</span></div>
-    <div class="item"><strong>Siri and Shortcuts</strong><span>Say &ldquo;Record a Meeting in Stillscribe&rdquo; to start recording with the template you pick</span></div>
-    <div class="item"><strong>Reminders</strong><span>Check the action items, edit them if needed, then add the ones you pick to Reminders</span></div>
-    <div class="item"><strong>Export</strong><span>PDF, Markdown, plain text or SRT subtitles, with your questions and answers if you want them</span></div>
-    <div class="item"><strong>Back up and restore</strong><span>Copy everything to a folder you choose, for example in iCloud Drive or on a USB drive, and bring it back on a new iPhone or iPad</span></div>
-    <div class="item"><strong>Share cards</strong><span>Turn a summary or a transcript line into an image to share</span></div>
-    <div class="item"><strong>App lock</strong><span>Keep your recordings behind Face ID or Touch ID</span></div>
+<section id="features">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <div class="group">
+      <div>
+        <h3>Record</h3>
+        <div class="items">
+        <div><strong>Record anywhere</strong><span>Keeps recording with the screen locked; stop or pause from the Lock Screen and Dynamic Island</span></div>
+        <div><strong>One-tap record button</strong><span>Start recording from the Lock Screen, Control Center, Action button or Home Screen</span></div>
+        <div><strong>Live transcript</strong><span>Words appear as people speak, and every recording is transcribed on the device</span></div>
+        <div><strong>9 languages</strong><span>English, Spanish, French, German, Italian, Portuguese, Japanese, Korean and Chinese. Stillscribe tells you when a recording sounds like another language</span></div>
+        <div><strong>Unlimited and free</strong><span>No minute caps on recording or transcription, even on the free plan</span></div>
+      </div>
+      </div>
+      <div class="shot"><img src="./img/ui-library.webp" width="620" height="1347" loading="lazy" alt="The list of recordings in Stillscribe, with the red record button"></div>
+    </div>
   </div>
+</section>
 
-  <p class="note">
+<section class="ai">
+  <div class="wrap ai-in">
+    <div>
+      <h3>Summaries, questions and study</h3>
+      <p class="need">The AI features need a device with Apple Intelligence. See <a href="#requirements">Requirements</a>.</p>
+      <div class="items">
+        <div><strong>AI summaries</strong><span>Overview, key points, decisions and action items, written by Apple Intelligence on the device</span></div>
+        <div><strong>Listen to key points</strong><span>Hear the moment each key point was said, one after another, and skip between them</span></div>
+        <div><strong>Ask your recording</strong><span>Ask a question and get an answer from the transcript, with a link to the moment it was said</span></div>
+        <div><strong>Study</strong><span>Turn a lecture&rsquo;s key points into question cards, then hear the moment each answer was said. Set a reminder to review them, and export to Anki</span></div>
+        <div><strong>Folders and Exam Review</strong><span>Keep a course or project together, then review the study cards of the whole folder, the ones you don&rsquo;t know yet first</span></div>
+        <div><strong>Follow-up meetings</strong><span>Record a follow-up and see what was still open last time</span></div>
+        <div><strong>Templates</strong><span>Meeting, Lecture, Interview and Voice memo, a gallery of ready-made templates, or your own</span></div>
+      </div>
+    </div>
+    <div class="pair"><img src="./img/ui-ask.webp" width="620" height="1347" loading="lazy" alt="Questions about a meeting, answered with the times they were talked about"><img src="./img/ui-study.webp" width="620" height="772" loading="lazy" alt="A study card with its answer and the sentence from the lecture"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="group" style="border:0;margin-top:0;padding-top:0">
+      <div>
+        <h3>The transcript</h3>
+        <div class="items">
+        <div><strong>Highlights</strong><span>Star the moment while recording, then jump straight back to it</span></div>
+        <div><strong>Tap to listen</strong><span>Tap any line of the transcript to hear that moment</span></div>
+        <div><strong>Fix a word</strong><span>Correct a line of the transcript, and replace the same mistake everywhere, in the title, summary and study cards too</span></div>
+        <div><strong>Search everything</strong><span>Search all transcripts and open the matching line</span></div>
+      </div>
+      </div>
+      <div class="shot"><img src="./img/ui-transcript.webp" width="620" height="1347" loading="lazy" alt="A transcript with times, a starred line and the player"></div>
+    </div>
+    <div class="group solo">
+      <div>
+        <h3>Share and keep</h3>
+        <div class="items">
+        <div><strong>Import and share</strong><span>Bring in audio and video from Files or Photos, or share from Voice Memos and other apps</span></div>
+        <div><strong>Siri and Shortcuts</strong><span>Say &ldquo;Record a Meeting in Stillscribe&rdquo; to start recording with the template you pick</span></div>
+        <div><strong>Reminders</strong><span>Check the action items, edit them if needed, then add the ones you pick to Reminders</span></div>
+        <div><strong>Export</strong><span>PDF, Markdown, plain text or SRT subtitles, with your questions and answers if you want them</span></div>
+        <div><strong>Back up and restore</strong><span>Copy everything to a folder you choose, for example in iCloud Drive or on a USB drive, and bring it back on a new iPhone or iPad</span></div>
+        <div><strong>Share cards</strong><span>Turn a summary or a transcript line into an image to share</span></div>
+        <div><strong>App lock</strong><span>Keep your recordings behind Face ID or Touch ID</span></div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vow line">
+  <div class="wrap">
+    <p>
     <strong>Processed on your device.</strong> Recording, transcription and summaries all run on the device, using Apple&rsquo;s on-device speech recognition and Apple Intelligence. Stillscribe has no account, no servers, no analytics and no ads. We never receive your audio, transcripts or summaries: they stay on your device unless you export, share or back them up. See the <a href="./privacy-policy.html">Privacy Policy</a>.
-  </p>
+    </p>
+  </div>
+</section>
 
-  <h2>Free and Pro</h2>
-  <table>
-    <tr><th>Free</th><td>Unlimited recording and transcription, the record button, transcript editing, search, highlights, folders, import, backup and restore, follow-up meetings, 3 AI summaries every 7 days, 2 questions per recording, 1 study set every 7 days, study reminders, Exam Review, summary and quote cards, plain-text export.</td></tr>
-    <tr><th>Pro</th><td>Unlimited AI summaries, questions and study sets, the template gallery and your own templates (sections, length, questions answered after every summary, tasks to check and add to Reminders, and the summary saved to Files automatically), Reminders, PDF/Markdown/SRT export, Anki and Markdown export of study cards, search filters and the app lock.</td></tr>
-  </table>
-  <ul>
+<section class="line" id="pro">
+  <div class="wrap">
+    <h2>Free and Pro</h2>
+    <div class="plans">
+      <div class="plan"><h3>Free</h3><p>Unlimited recording and transcription, the record button, transcript editing, search, highlights, folders, import, backup and restore, follow-up meetings, 3 AI summaries every 7 days, 2 questions per recording, 1 study set every 7 days, study reminders, Exam Review, summary and quote cards, plain-text export.</p></div>
+      <div class="plan pro"><h3>Pro</h3><p>Unlimited AI summaries, questions and study sets, the template gallery and your own templates (sections, length, questions answered after every summary, tasks to check and add to Reminders, and the summary saved to Files automatically), Reminders, PDF/Markdown/SRT export, Anki and Markdown export of study cards, search filters and the app lock.</p></div>
+    </div>
+    <ul class="terms">
     <li><strong>Pro Monthly:</strong> billed every month, renews automatically.</li>
     <li><strong>Pro Yearly:</strong> billed every year, renews automatically. Eligible new subscribers may get a free trial, and the app reminds you a day before it ends if you allow notifications.</li>
     <li><strong>Pro Lifetime:</strong> one-time purchase, no subscription.</li>
   </ul>
-  <p class="meta">The App Store shows the price in your currency, and any free trial, before you buy. Payment is charged to your Apple Account. Subscriptions renew unless cancelled at least 24 hours before the end of the current period. Manage or cancel in <em>Settings &rarr; [your name] &rarr; Subscriptions</em>. Full details in the <a href="./terms-of-use.html#subscriptions">Terms of Use</a>.</p>
+    <p class="meta">The App Store shows the price in your currency, and any free trial, before you buy. Payment is charged to your Apple Account. Subscriptions renew unless cancelled at least 24 hours before the end of the current period. Manage or cancel in <em>Settings &rarr; [your name] &rarr; Subscriptions</em>. Full details in the <a href="./terms-of-use.html#subscriptions">Terms of Use</a>.</p>
+  </div>
+</section>
 
-  <h2>Requirements</h2>
-  <ul>
+<section class="line" id="who">
+  <div class="wrap side">
+    <h2>Who it&rsquo;s for</h2>
+    <div class="items">
+        <div><strong>Students</strong><span>Record a lecture, read the live transcript, then get the key points, and review a whole course before the exam.</span></div>
+        <div><strong>Professionals in meetings</strong><span>Summaries with decisions and action items, sent to Reminders, without sending the meeting to a cloud service.</span></div>
+        <div><strong>Journalists and researchers</strong><span>Transcribe interviews on the device, tap a line to hear that moment again, and export SRT or Markdown.</span></div>
+        <div><strong>Anyone with confidential conversations</strong><span>Doctors&rsquo; notes, legal or HR conversations: transcribed and summarized on the device, never uploaded by Stillscribe.</span></div>
+        <div><strong>People who record a lot</strong><span>Recording and transcription are free and unlimited, even on the free plan.</span></div>
+      </div>
+  </div>
+</section>
+
+<section class="line" id="requirements">
+  <div class="wrap side">
+    <h2>Requirements</h2>
+    <ul>
     <li>iPhone or iPad with iOS 26 or iPadOS 26 or later.</li>
     <li>Spoken languages: English, Spanish, French, German, Italian, Portuguese, Japanese, Korean and Chinese. The app&rsquo;s screens are in 10 languages and follow your device language.</li>
     <li>The first time you use a language, Apple&rsquo;s speech model for it downloads once, which needs an internet connection. After that, recording and transcription in that language work offline. Recordings made before the download are transcribed once you are back online.</li>
     <li>AI summaries, Ask, Study and templates need a device that supports Apple Intelligence, with Apple Intelligence turned on: iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16 or later, or an iPad with M1 or later or iPad mini (A17 Pro). Availability also depends on your language and region. The app shows you how to turn it on. Recording, transcription, search and export work on every supported device.</li>
   </ul>
-
-  <h2 id="who">Who it&rsquo;s for</h2>
-  <div class="grid">
-    <div class="item"><strong>Students</strong><span>Record a lecture, read the live transcript, then get the key points, and review a whole course before the exam.</span></div>
-    <div class="item"><strong>Professionals in meetings</strong><span>Summaries with decisions and action items, sent to Reminders, without sending the meeting to a cloud service.</span></div>
-    <div class="item"><strong>Journalists and researchers</strong><span>Transcribe interviews on the device, tap a line to hear that moment again, and export SRT or Markdown.</span></div>
-    <div class="item"><strong>Anyone with confidential conversations</strong><span>Doctors&rsquo; notes, legal or HR conversations: transcribed and summarized on the device, never uploaded by Stillscribe.</span></div>
-    <div class="item"><strong>People who hate minute caps</strong><span>Recording and transcription are free and unlimited, even on the free plan.</span></div>
   </div>
+</section>
 
-  <h2 id="faq">Questions and answers</h2>
-  <h3 class="q">Is there a free transcription app for iPhone with no time limit?</h3>
-  <p class="a">Stillscribe transcribes recordings on your iPhone or iPad for free, with no minute caps on recording or transcription, even on the free plan. No account is needed.</p>
-  <h3 class="q">Does Stillscribe work offline?</h3>
-  <p class="a">Yes, after a one-time download. The first time you use a language, Apple&rsquo;s speech model for it downloads once; after that, recording and transcription in that language work without internet. AI summaries also run on the device.</p>
-  <h3 class="q">Which languages does Stillscribe transcribe?</h3>
-  <p class="a">English, Spanish, French, German, Italian, Portuguese, Japanese, Korean and Chinese. The app&rsquo;s screens are in 10 languages.</p>
-  <h3 class="q">Can Stillscribe summarize a meeting or lecture?</h3>
-  <p class="a">Yes. On a device with Apple Intelligence, Stillscribe writes an overview, key points, decisions and action items on the device, using templates for meetings, lectures, interviews and voice memos. The free plan includes 3 summaries every 7 days; Pro is unlimited.</p>
-  <h3 class="q">Can I ask questions about a recording?</h3>
-  <p class="a">Yes. Ask a question and Stillscribe answers from the transcript, with a link to the moment it was said. The free plan allows 2 questions per recording; Pro is unlimited.</p>
-  <h3 class="q">Can Stillscribe make flashcards from a lecture?</h3>
-  <p class="a">Yes. Study turns a summary&rsquo;s key points into question cards, made on the device by Apple Intelligence. Think of the answer, then hear the moment it was said in the recording. Set a reminder to review them, or go through the cards of a whole folder with Exam Review. You can edit cards, write your own and export them as plain text, or as an Anki deck or Markdown with Pro. The free plan includes 1 study set every 7 days; Pro is unlimited.</p>
-  <h3 class="q">Which devices support the AI summaries?</h3>
-  <p class="a">AI summaries, Ask, Study and templates need Apple Intelligence: iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16 or later, or an iPad with M1 or later or iPad mini (A17 Pro). Recording, transcription, search and export work on every device with iOS 26 or iPadOS 26.</p>
-  <h3 class="q">Can I transcribe an existing audio or video file?</h3>
-  <p class="a">Yes. Import audio and video from Files or Photos, or share a recording from Voice Memos and other apps into Stillscribe.</p>
-  <h3 class="q">Can I export the transcript?</h3>
-  <p class="a">Plain-text export is free. PDF, Markdown and SRT subtitles are part of Pro.</p>
-  <h3 class="q">Can I back up my recordings or move them to a new iPhone?</h3>
-  <p class="a">Yes, for free. Back Up &amp; Restore copies your recordings, transcripts, summaries, chats and study cards to a folder you choose, for example in iCloud Drive or on a USB drive, and brings them back on a new iPhone or iPad. The backup is not encrypted by the app: anyone who can open that folder can read and play it.</p>
-  <h3 class="q">Does Stillscribe collect my data?</h3>
-  <p class="a">No. Stillscribe has no account, no servers, no analytics and no ads. The developer never receives your audio, transcripts or summaries.</p>
+<section class="line" id="faq">
+  <div class="wrap">
+  <h2>Questions and answers</h2>
+  <div class="qa">
+    <div><h3>Is there a free transcription app for iPhone with no time limit?</h3><p>Stillscribe transcribes recordings on your iPhone or iPad for free, with no minute caps on recording or transcription, even on the free plan. No account is needed.</p></div>
+    <div><h3>Does Stillscribe work offline?</h3><p>Yes, after a one-time download. The first time you use a language, Apple&rsquo;s speech model for it downloads once; after that, recording and transcription in that language work without internet. AI summaries also run on the device.</p></div>
+    <div><h3>Which languages does Stillscribe transcribe?</h3><p>English, Spanish, French, German, Italian, Portuguese, Japanese, Korean and Chinese. The app&rsquo;s screens are in 10 languages.</p></div>
+    <div><h3>Can Stillscribe summarize a meeting or lecture?</h3><p>Yes. On a device with Apple Intelligence, Stillscribe writes an overview, key points, decisions and action items on the device, using templates for meetings, lectures, interviews and voice memos. The free plan includes 3 summaries every 7 days; Pro is unlimited.</p></div>
+    <div><h3>Can I ask questions about a recording?</h3><p>Yes. Ask a question and Stillscribe answers from the transcript, with a link to the moment it was said. The free plan allows 2 questions per recording; Pro is unlimited.</p></div>
+    <div><h3>Can Stillscribe make flashcards from a lecture?</h3><p>Yes. Study turns a summary&rsquo;s key points into question cards, made on the device by Apple Intelligence. Think of the answer, then hear the moment it was said in the recording. Set a reminder to review them, or go through the cards of a whole folder with Exam Review. You can edit cards, write your own and export them as plain text, or as an Anki deck or Markdown with Pro. The free plan includes 1 study set every 7 days; Pro is unlimited.</p></div>
+    <div><h3>Which devices support the AI summaries?</h3><p>AI summaries, Ask, Study and templates need Apple Intelligence: iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16 or later, or an iPad with M1 or later or iPad mini (A17 Pro). Recording, transcription, search and export work on every device with iOS 26 or iPadOS 26.</p></div>
+    <div><h3>Can I transcribe an existing audio or video file?</h3><p>Yes. Import audio and video from Files or Photos, or share a recording from Voice Memos and other apps into Stillscribe.</p></div>
+    <div><h3>Can I export the transcript?</h3><p>Plain-text export is free. PDF, Markdown and SRT subtitles are part of Pro.</p></div>
+    <div><h3>Can I back up my recordings or move them to a new iPhone?</h3><p>Yes, for free. Back Up &amp; Restore copies your recordings, transcripts, summaries, chats and study cards to a folder you choose, for example in iCloud Drive or on a USB drive, and brings them back on a new iPhone or iPad. The backup is not encrypted by the app: anyone who can open that folder can read and play it.</p></div>
+    <div><h3>Does Stillscribe collect my data?</h3><p>No. Stillscribe has no account, no servers, no analytics and no ads. The developer never receives your audio, transcripts or summaries.</p></div>
+  </div>
+  </div>
+</section>
 
-  <h2>Legal &amp; Privacy</h2>
-  <ul>
+<section class="line">
+  <div class="wrap small">
+    <div>
+      <h2>Legal &amp; Privacy</h2>
+      <ul>
     <li><a href="./privacy-policy.html">Privacy Policy</a> &mdash; what the app does with your data (in short: it stays on your device).</li>
     <li><a href="./terms-of-use.html">Terms of Use</a> &mdash; the terms for using Stillscribe and buying Pro.</li>
   </ul>
-
-  <h2 id="support">Support</h2>
-  <ul>
+    </div>
+    <div id="support">
+      <h2>Support</h2>
+      <ul>
     <li>Email <a href="mailto:nguyenminhthuanvnn@gmail.com?subject=Stillscribe%20support">nguyenminhthuanvnn@gmail.com</a> with questions, feature ideas or bug reports.</li>
     <li>Please include your iPhone or iPad model, iOS version and the app version (shown in Stillscribe &rarr; Settings).</li>
     <li>If the app crashed, tap <em>Settings &rarr; Send diagnostic report</em>. It contains technical details only, never your recordings or text, and you see the email and its attachments before anything is sent.</li>
     <li>Summaries not available? Open <em>Settings &rarr; Apple Intelligence</em> in Stillscribe for a step-by-step guide. Apple Intelligence needs an iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16 or later, or an iPad with M1 or later or iPad mini (A17 Pro), and your device language and Siri language must match.</li>
     <li>Moving to a new iPhone or iPad? Bring your recordings over with <em>Settings &rarr; Back Up &amp; Restore</em>, and tap <em>Restore Purchases</em> in Settings to get Pro back.</li>
   </ul>
-
-  <div class="end">
-    <p class="meta">Free to download. Recording and transcription stay free and unlimited.</p>
-    <a class="badge" href="https://apps.apple.com/us/app/stillscribe-voice-notes-ai/id6824213275"><img src="./img/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
+    </div>
   </div>
+</section>
+</main>
 
-  <footer>
-    <a href="../">NetSoftTouch</a>
-    <a href="./privacy-policy.html">Privacy Policy</a>
-    <a href="./terms-of-use.html">Terms of Use</a>
-    <div style="margin-top:14px">&copy; 2026 NetSoftTouch</div>
-  </footer>
-
+<div class="end">
+  <p class="meta">Free to download. Recording and transcription stay free and unlimited.</p>
+  <a class="badge" href="https://apps.apple.com/us/app/stillscribe-voice-notes-ai/id6824213275"><img src="./img/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
 </div>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="../">NetSoftTouch</a>
+      <a href="./privacy-policy.html">Privacy Policy</a>
+      <a href="./terms-of-use.html">Terms of Use</a>
+    </nav>
+    <div>&copy; 2026 NetSoftTouch</div>
+    <div>Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</div>
+  </div>
+</footer>
+<script src="./live.js" defer></script>
 </body>
 </html>
