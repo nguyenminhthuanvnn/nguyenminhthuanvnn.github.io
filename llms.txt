@@ -1,12 +1,18 @@
 # NetSoftTouch
 
-> Apps for iPhone and iPad by NetSoftTouch (Nguyen Minh Thuan, an individual developer). Every app does its work on the device: no account, no ads, no tracking, and files, recordings and documents are never uploaded.
+> Apps for iPhone, iPad and Android by NetSoftTouch (Nguyen Minh Thuan, an individual developer). Every app does its work on the device, with no account: files, recordings and documents are never uploaded to us. The iPhone and iPad apps have no ads and no tracking. An iPhone app and an Android app with the same name are two separate apps: their features differ and a purchase in one does not carry over to the other.
 
 ## iPhone and iPad apps
 
-- [Pagelark: Read Aloud & TTS](https://nguyenminhthuanvnn.github.io/pagelark/): reads PDFs, EPUB books, Word documents, web articles, scanned printed pages and pasted text aloud with word-by-word highlighting, using the voices built into iOS; on devices with Apple Intelligence (iOS 26 or later) also summaries, questions and flashcards on the device. Works offline. Useful for dyslexia, students, commuters and language learners. Free, with optional Pro. The Android app is a separate app with fewer features: no AI features and no Personal Voice, and Pro does not carry over between the two. App Store: https://apps.apple.com/app/id6820415028
+- [Pagelark: Read Aloud & TTS](https://nguyenminhthuanvnn.github.io/pagelark/): reads PDFs, EPUB books, Word documents, web articles, scanned printed pages and pasted text aloud with word-by-word highlighting, using the voices built into iOS; on devices with Apple Intelligence (iOS 26 or later) also summaries, questions and flashcards on the device. Works offline. Useful for dyslexia, students, commuters and language learners. Free, with optional Pro. App Store: https://apps.apple.com/app/id6820415028
 - [Stillscribe: Voice Notes & AI](https://nguyenminhthuanvnn.github.io/stillscribe/): records meetings, lectures and interviews and transcribes them on the device in 9 languages, free with no minute limits; Apple Intelligence summaries and questions on the device. iOS 26 or later. App Store: https://apps.apple.com/app/id6824213275
 - [NeoVid: Video Converter & MP3](https://nguyenminhthuanvnn.github.io/neovid-converter/): 13 video and audio tools on the device: video to MP3, convert MKV/AVI/WEBM/MOV/MP4, compress to 10–100 MB, cut, merge, rotate, crop, speed, GIF, ringtone maker. App Store: https://apps.apple.com/app/id6820818162
+
+## Android apps
+
+- [Pagelark: Read Aloud & TTS, for Android](https://nguyenminhthuanvnn.github.io/pagelark/android/): reads PDFs, EPUB books, Word documents, web articles, scanned printed pages and pasted text aloud with word-by-word highlighting, using the offline voices of the phone's text-to-speech engine. Background playback, sleep timer, MP3 and M4A export, camera scan. No ads and no account. Works offline. Android 8.0 or later. Free, with optional Pro. Google Play: https://play.google.com/store/apps/details?id=com.pagelark.reader
+- [NeoVid Converter, for Android](https://nguyenminhthuanvnn.github.io/neovid-converter/android/): converts, compresses, trims and merges video and extracts audio on the phone. Google Play: https://play.google.com/store/apps/details?id=com.neovid.converter
+- [Float Video Player](https://nguyenminhthuanvnn.github.io/float-video-player/): plays video in a movable, resizable window on top of other apps, with background audio and playlists. Free, supported by ads. Google Play: https://play.google.com/store/apps/details?id=com.floatvideo.free
 
 ## Each app page has
 
